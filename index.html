@@ -59,12 +59,14 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 }
 .nav .menu-link{font-size:max(9px, calc(9.5 * var(--n)))}
 .wa-btn{
-  width:max(28px, calc(35 * var(--n)));height:max(28px, calc(35 * var(--n)));
-  border:1px solid var(--line);border-radius:50%;
-  display:grid;place-items:center;background:transparent;
+  width:max(40px, calc(52 * var(--n)));height:max(40px, calc(52 * var(--n)));
+  border:0;border-radius:50%;
+  display:grid;place-items:center;background:#25D366;color:#fff;
+  box-shadow:0 4px 14px rgba(37,211,102,.45);
+  transition:transform .2s ease,background-color .2s ease;
 }
-.wa-btn svg{width:42%;height:42%}
-.wa-btn:hover{border-color:var(--ink)}
+.wa-btn svg{width:52%;height:52%}
+.wa-btn:hover{background:#1fbf5f;transform:scale(1.06)}
 .label-left{position:absolute;left:calc(46 * var(--n));top:calc(131 * var(--n));z-index:20}
 .label-right{position:absolute;right:calc(38 * var(--n));top:calc(132 * var(--n));text-align:right;z-index:20}
 .label-vert{
@@ -146,6 +148,18 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 .art2{opacity:0;transition:opacity .35s ease}
 .art2.swap{opacity:1}
 .art2.noanim{transition:none}
+.detail-video{
+  position:absolute;left:50%;top:50%;
+  width:calc(400 * var(--u));height:calc(711 * var(--u));
+  margin:calc(-356 * var(--u)) 0 0 calc(-200 * var(--u));
+  z-index:250;opacity:0;pointer-events:none;
+  transition:opacity .4s ease;
+}
+.detail-video video{width:100%;height:100%;object-fit:contain;display:block}
+.hero.detail.has-video .detail-video{opacity:1}
+.hero.detail.has-video .item.open .art,.hero.detail.has-video .item.open .art2{opacity:0 !important}
+.video-bar{position:absolute;left:12%;right:12%;bottom:calc(-16 * var(--u));height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.video-bar span{display:block;height:100%;width:0%;background:var(--ink)}
 .close{
   position:absolute;z-index:300;
   width:calc(44 * var(--u));height:calc(44 * var(--u));
@@ -197,10 +211,18 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 }
 .sw[aria-checked="true"]::after{opacity:.7;transform:scale(1)}
 .order{
-  font-size:max(8px, calc(9.5 * var(--u)));font-weight:500;
-  letter-spacing:.32em;text-transform:uppercase;line-height:1.62;
-  border-bottom:1px solid var(--ink);padding:0 0 4px;
+  display:flex;align-items:center;justify-content:center;gap:calc(10 * var(--u));
+  width:100%;min-height:calc(56 * var(--u));
+  font-size:max(11px, calc(12.5 * var(--u)));font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;line-height:1.4;
+  color:#fff;background:#25D366;border:0;border-radius:999px;
+  padding:calc(14 * var(--u)) calc(20 * var(--u));
+  box-shadow:0 6px 18px rgba(37,211,102,.4);
+  transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1),background-color .2s ease;
 }
+.order:hover{background:#1fbf5f}
+.hero.detail .panel .order:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.order svg{width:calc(20 * var(--u));height:calc(20 * var(--u));min-width:18px;min-height:18px;flex:none}
 
 /* ---------- phone (max-width 820px and min-height 521px) ---------- */
 @media (max-width:820px) and (min-height:521px){
@@ -220,7 +242,9 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
   .p-name{font-size:24px}
   .p-desc{font-size:13px;line-height:1.5}
   .swatches{gap:12px;margin:12px 0 14px}
-  .order{font-size:9px;min-height:44px;display:inline-flex;align-items:center}
+  .order{font-size:12px;min-height:52px;display:flex}
+  .detail-video{width:calc(360 * var(--u));height:calc(640 * var(--u));margin:calc(-320 * var(--u)) 0 0 calc(-180 * var(--u))}
+  .detail-video .video-bar{bottom:calc(8 * var(--u))}
 }
 /* ---------- landscape phone ---------- */
 @media (max-width:820px) and (max-height:520px){
@@ -276,12 +300,16 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
         <path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
       </svg>
     </button>
+    <div class="detail-video" id="detailVideoWrap">
+      <video id="detailVideo" muted playsinline preload="auto" disablepictureinpicture></video>
+      <div class="video-bar"><span id="videoBarFill"></span></div>
+    </div>
     <div class="panel" id="panel">
       <div class="p-cat caps" id="pCat"></div>
       <h2 class="p-name" id="pName"></h2>
       <p class="p-desc" id="pDesc"></p>
       <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour"></div>
-      <button class="order" id="orderBtn">ORDER ON WHATSAPP →</button>
+      <button class="order" id="orderBtn"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 8.1c-.3.8.1 2.3 1.4 3.9 1.3 1.7 3 2.9 4.2 3.1.4.1.9-.1 1.2-.5l.6-.9-1.8-1.1-.5.5c-.6-.4-1.4-1-2-1.7-.6-.7-1-1.4-1.2-2l.6-.5L10 6.9l-.9.4c-.3.1-.5.4-.5.8Z" fill="currentColor"/></svg>ORDER ON WHATSAPP</button>
     </div>
   </div>
 
@@ -436,6 +464,88 @@ function frontIndex() {
   return best;
 }
 
+/* ---------- detail animation video (scroll-scrub) ---------- */
+// Faizan sends the Flow animation video(s); add the file(s) to the repo
+// (videos/ next to index.html) and list them here. "*" is the default
+// video used for every bag without its own entry.
+const DETAIL_VIDEOS = {
+  "ZUNIA-02": "videos/zunia-02.mp4",
+  "*": "",
+};
+const videoWrap = document.getElementById("detailVideoWrap");
+const videoEl = document.getElementById("detailVideo");
+const videoBarFill = document.getElementById("videoBarFill");
+const scrollHintText = document.querySelector("#scrollHint span");
+const INTRO_END = 4; // seconds: autoplay walk-in, then scroll takes over
+const orderBtn = document.getElementById("orderBtn");
+let videoSrc = "", videoReady = false, videoActive = false;
+let videoCur = 0, videoIntroEnd = INTRO_END, scrubProgress = 0;
+let videoPhase = "idle"; // "intro" | "scrub"
+let orderLocked = false;
+function setOrderLocked(locked) {
+  orderLocked = locked;
+  orderBtn.disabled = locked;
+  orderBtn.setAttribute("aria-disabled", locked ? "true" : "false");
+}
+function tryIntroPlay() {
+  videoEl.play().catch(() => {
+    // autoplay blocked: hand over to scroll immediately
+    if (videoPhase === "intro") {
+      videoPhase = "scrub";
+      videoCur = 0; scrubProgress = 0;
+      if (scrollHintText) scrollHintText.textContent = "SCROLL TO ANIMATE";
+    }
+  });
+}
+function videoFor(code) { return DETAIL_VIDEOS[code] || DETAIL_VIDEOS["*"] || ""; }
+function setupDetailVideo(i) {
+  const src = videoFor(state[i].code);
+  videoActive = false; videoReady = false; videoPhase = "idle";
+  videoCur = 0; scrubProgress = 0; videoIntroEnd = INTRO_END;
+  videoBarFill.style.width = "0%";
+  hero.classList.remove("has-video");
+  setOrderLocked(false);
+  if (scrollHintText) scrollHintText.textContent = "SCROLL TO EXPLORE";
+  if (!src) { videoEl.removeAttribute("src"); videoEl.load(); return; }
+  if (src !== videoSrc) { videoSrc = src; videoEl.src = src; }
+  videoEl.currentTime = 0;
+  videoActive = true;
+  hero.classList.add("has-video");
+  setOrderLocked(true);
+  if (reduced) {
+    // no autoplay intro: the whole video is scroll-driven
+    videoPhase = "scrub";
+    videoIntroEnd = 0;
+    if (scrollHintText) scrollHintText.textContent = "SCROLL TO ANIMATE";
+  } else {
+    videoPhase = "intro";
+    tryIntroPlay();
+  }
+}
+videoEl.addEventListener("loadedmetadata", () => {
+  videoReady = true;
+  if (videoActive && videoPhase === "intro" && detail.open) tryIntroPlay();
+});
+videoEl.addEventListener("error", () => {
+  videoReady = false; videoActive = false;
+  hero.classList.remove("has-video");
+  setOrderLocked(false);
+  if (scrollHintText) scrollHintText.textContent = "SCROLL TO EXPLORE";
+});
+function scrubBy(dy) {
+  if (!videoActive || !videoReady) return;
+  // a scroll during the intro skips ahead to the scroll phase
+  if (videoPhase === "intro") {
+    videoEl.pause();
+    videoPhase = "scrub";
+    videoCur = Math.min(videoIntroEnd, videoEl.duration || 0);
+    scrubProgress = 0;
+    if (scrollHintText) scrollHintText.textContent = "SCROLL TO ANIMATE";
+  }
+  if (videoPhase !== "scrub") return;
+  scrubProgress = clamp01(scrubProgress + dy / 1400);
+}
+
 /* ---------- detail view ---------- */
 const detail = { open: false, index: 0, d: 0, anim: null, startPoses: null, lastFocus: null, bounce: 0, bounceT: 0 };
 function detailTarget() {
@@ -506,10 +616,12 @@ function openDetail(i, el) {
   detail.startPoses = items.map((_, k) => ringPose(k, angle + k * STEP));
   detail.anim = { from: 0, to: 1, t0: performance.now(), dur: reduced ? 1 : 560 };
   fillPanel(i);
+  setupDetailVideo(i);
   placeCloseBtn();
   hero.classList.add("detail");
   items.forEach(it => it.el.style.pointerEvents = "none");
   items[i].el.style.pointerEvents = "auto";
+  items[i].el.classList.add("open");
   showIndex(i);
   closeBtn.focus();
 }
@@ -521,6 +633,10 @@ function closeDetail() {
 closeBtn.addEventListener("click", closeDetail);
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && detail.open) closeDetail();
+  if (detail.open && videoActive) {
+    if (e.key === "ArrowDown") { e.preventDefault(); scrubBy(140); }
+    if (e.key === "ArrowUp") { e.preventDefault(); scrubBy(-140); }
+  }
 });
 
 /* ---------- colour variant (CSS-filter preview of the same photo) ---------- */
@@ -595,6 +711,7 @@ document.getElementById("navWa").addEventListener("click", () => {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
 });
 document.getElementById("orderBtn").addEventListener("click", () => {
+  if (orderLocked) return;
   const p = state[detail.index];
   const msg = [
     "Hello ZUNIA! I would like to order:",
@@ -608,6 +725,25 @@ document.getElementById("orderBtn").addEventListener("click", () => {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
 });
 document.getElementById("menuLink").addEventListener("click", e => e.preventDefault());
+
+/* scroll-scrub the detail video with wheel / touch */
+hero.addEventListener("wheel", e => {
+  if (!detail.open || !videoActive) return;
+  e.preventDefault();
+  scrubBy(e.deltaY);
+}, { passive: false });
+let videoTouchY = null;
+hero.addEventListener("touchstart", e => {
+  if (detail.open && videoActive) videoTouchY = e.touches[0].clientY;
+}, { passive: true });
+hero.addEventListener("touchmove", e => {
+  if (!detail.open || !videoActive || videoTouchY === null) return;
+  e.preventDefault();
+  const y = e.touches[0].clientY;
+  scrubBy((videoTouchY - y) * 2);
+  videoTouchY = y;
+}, { passive: false });
+hero.addEventListener("touchend", () => { videoTouchY = null; });
 
 /* ---------- main loop ---------- */
 let loadTime = 0;
@@ -629,9 +765,15 @@ function frame(now) {
       detail.anim = null;
       if (a.to === 0) {
         detail.open = false;
-        items.forEach(it => it.el.style.pointerEvents = "");
+        items.forEach(it => { it.el.style.pointerEvents = ""; it.el.classList.remove("open"); });
         showIndex(0);
         if (detail.lastFocus) detail.lastFocus.focus();
+        videoActive = false; videoReady = false; videoPhase = "idle"; scrubProgress = 0;
+        hero.classList.remove("has-video");
+        videoEl.pause(); videoEl.currentTime = 0;
+        videoBarFill.style.width = "0%";
+        setOrderLocked(false);
+        if (scrollHintText) scrollHintText.textContent = "SCROLL TO EXPLORE";
       }
     }
   }
@@ -660,6 +802,9 @@ function frame(now) {
     const it = items[i];
     it.el.style.transform = `translate(${pose.x * u}px, ${pose.y * u}px) rotate(${pose.rot}deg) scale(${sc})`;
     it.el.style.opacity = pose.op;
+    if (i === detail.index && (detail.open || detail.anim) && videoActive) {
+      videoWrap.style.transform = `translate(${pose.x * u}px, ${pose.y * u}px) rotate(${pose.rot}deg) scale(${sc})`;
+    }
     it.el.style.zIndex = detail.open || detail.anim ? pose.z : pose.z;
     if (!detail.open && !detail.anim) it.el.style.pointerEvents = "";
   }
@@ -671,6 +816,31 @@ function frame(now) {
     shadowEl.style.transform = `translate(${tx}px, ${ty}px) scaleX(${sx})`;
   } else if (shadowEl.style.transform) {
     shadowEl.style.transform = "";
+  }
+  if (videoActive && detail.open) {
+    const dur = videoEl.duration;
+    if (videoPhase === "intro" && videoReady && dur) {
+      // autoplay walk-in: hold at INTRO_END, then hand over to scroll
+      if (videoEl.currentTime >= Math.min(videoIntroEnd, dur - 0.05)) {
+        videoEl.pause();
+        videoPhase = "scrub";
+        videoCur = Math.min(videoIntroEnd, dur);
+        scrubProgress = 0;
+        if (scrollHintText) scrollHintText.textContent = "SCROLL TO ANIMATE";
+      }
+    }
+    if (videoPhase === "scrub" && videoReady && dur) {
+      // smooth, frame-rate independent follow of the scroll target
+      const start = Math.min(videoIntroEnd, dur);
+      const target = start + scrubProgress * Math.max(0, dur - start);
+      videoCur += (target - videoCur) * (1 - Math.exp(-dt * 10));
+      if (Math.abs(videoEl.currentTime - videoCur) > 0.02) videoEl.currentTime = videoCur;
+    }
+    if (videoReady && dur) {
+      videoBarFill.style.width = (clamp01(videoEl.currentTime / dur) * 100).toFixed(1) + "%";
+      // order unlocks only once the video's last second has finished
+      if (orderLocked && videoEl.currentTime >= dur - 0.1) setOrderLocked(false);
+    }
   }
   dotsEl.style.opacity = String(1 - d);
   const fi = frontIndex();
