@@ -473,7 +473,7 @@ function frontIndex() {
 // always match the open product. "*" is the default (empty = no video,
 // static art shows, order unlocked immediately).
 const DETAIL_VIDEOS = {
-  "*": "videos/model-walk.mp4",
+  "ZUNIA-02": "videos/zunia-02.mp4",
 };
 const videoWrap = document.getElementById("detailVideoWrap");
 const videoEl = document.getElementById("detailVideo");
@@ -509,20 +509,21 @@ function setupDetailVideo(i) {
   hero.classList.remove("has-video");
   setOrderLocked(false);
   if (scrollHintText) scrollHintText.textContent = "SCROLL TO EXPLORE";
-  if (!src) { videoEl.removeAttribute("src"); videoEl.load(); return; }
+  if (!src) { videoSrc = ""; videoEl.removeAttribute("src"); videoEl.load(); return; }
   if (src !== videoSrc) { videoSrc = src; videoEl.src = src; }
   videoEl.currentTime = 0;
-  // Same video for every bag: re-opening does not reassign src, so
-  // loadedmetadata does not fire again. If metadata is already loaded
-  // (readyState >= HAVE_METADATA), mark ready now — otherwise the frame
-  // loop's videoReady gates would block the overlay, the 4s intro pause,
-  // the progress bar and the order unlock for every bag after the first.
+  // Re-opening the same bag does not reassign src, so loadedmetadata
+  // does not fire again. If metadata is already loaded (readyState >=
+  // HAVE_METADATA), mark ready now — otherwise the frame loop's
+  // videoReady gates would block the 4s intro pause, the progress bar
+  // and the order unlock.
   if (videoEl.readyState >= 1) videoReady = true;
   videoActive = true;
   hero.classList.add("has-video");
-  // overlay: this bag's cutout follows the model's hand; swatch tint applies to it
-  bagOverlay.src = state[i].photo.replace("cutouts-web/", "cutouts-overlay/");
-  bagOverlay.style.filter = variantFilter(state[i].variant);
+  // No bag overlay: the original video already shows the real pink bag.
+  // (The cutout-overlay experiment is removed — a flat product photo
+  // pasted on the moving model looked fake: toy-sized totes, a giant
+  // poster-like bag in the hold-up, and double handles.)
   bagOverlay.style.display = "none";
   setOrderLocked(true);
   if (reduced) {
@@ -941,10 +942,10 @@ function runEntrance() {
   requestAnimationFrame(frame);
 }
 function boot() {
-  // Preload the shared detail video in the background: the first bag a
-  // visitor opens should play at once instead of waiting on a ~1MB
+  // Preload the ZUNIA-02 detail video in the background: the first time a
+  // visitor opens that bag it should play at once instead of waiting on a
   // download. Muted + not played, so no autoplay is triggered.
-  const shared = DETAIL_VIDEOS["*"];
+  const shared = DETAIL_VIDEOS["ZUNIA-02"];
   if (shared && !videoSrc) { videoSrc = shared; videoEl.src = shared; }
   // wait for the sheet, 2.5 s failsafe
   const img = new Image();
