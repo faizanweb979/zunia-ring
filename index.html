@@ -156,6 +156,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
   transition:opacity .4s ease;
 }
 .detail-video video{width:100%;height:100%;object-fit:contain;display:block}
+#bagOverlay{position:absolute;pointer-events:none;will-change:left,top,width,height,filter;display:none}
 .hero.detail.has-video .detail-video{opacity:1}
 .hero.detail.has-video .item.open .art,.hero.detail.has-video .item.open .art2{opacity:0 !important}
 .video-bar{position:absolute;left:12%;right:12%;bottom:calc(-16 * var(--u));height:2px;background:var(--line);border-radius:2px;overflow:hidden}
@@ -302,6 +303,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
     </button>
     <div class="detail-video" id="detailVideoWrap">
       <video id="detailVideo" muted playsinline preload="auto" disablepictureinpicture></video>
+      <img id="bagOverlay" alt="" draggable="false">
       <div class="video-bar"><span id="videoBarFill"></span></div>
     </div>
     <div class="panel" id="panel">
@@ -348,27 +350,27 @@ const VARIANTS = [
   { name: "Burgundy", filter: "hue-rotate(-30deg) saturate(1.4) brightness(.8) sepia(.25)", hex: "#742F3D" },
 ];
 const PRODUCTS = [
-  { col: 0, row: 0, code: "ZUNIA-01", photo: "https://muse.ai/files/1445584935294333/1481966310575162/n771k7lh0llij5refsfbawrf/pr1.png", colour: "Cream", hex: "#D0B090", name: "Mirror Work Tote",    label: "MIRROR", cat: "Embroidered tote · Signature collection",
+  { col: 0, row: 0, code: "ZUNIA-01", photo: "cutouts-web/pr1.png", colour: "Cream", hex: "#D0B090", name: "Mirror Work Tote",    label: "MIRROR", cat: "Embroidered tote · Signature collection",
     desc: "A cream tote covered in colourful mirror-work embroidery with a matching pouch — a statement piece for festive and everyday looks." },
-  { col: 1, row: 0, code: "ZUNIA-02", photo: "https://muse.ai/files/1445584935294333/3975944329211999/1f6rlal0avqevjos9f12cbqa/pr8.png", colour: "Blush Pink", hex: "#D0B090", name: "Blush Pink Handbag",   label: "BLUSH",  cat: "Structured handbag · Everyday collection",
+  { col: 1, row: 0, code: "ZUNIA-02", photo: "cutouts-web/pr8.png", colour: "Blush Pink", hex: "#D0B090", name: "Blush Pink Handbag",   label: "BLUSH",  cat: "Structured handbag · Everyday collection",
     desc: "A soft blush handbag with a clean structured shape and polished hardware — understated and easy to carry every day." },
-  { col: 2, row: 0, code: "ZUNIA-03", photo: "https://muse.ai/files/1445584935294333/1926161011702269/lx2lwdx5y7czh3pvnwdzgzp3/pr2.png", colour: "Grey", hex: "#909090", name: "Grey Mirror Tote",     label: "MIRROR", cat: "Embroidered tote · Signature collection",
+  { col: 2, row: 0, code: "ZUNIA-03", photo: "cutouts-web/pr2.png", colour: "Grey", hex: "#909090", name: "Grey Mirror Tote",     label: "MIRROR", cat: "Embroidered tote · Signature collection",
     desc: "A grey tote with bold mirror-work embroidery in red, green and gold, complete with a matching pouch." },
-  { col: 3, row: 0, code: "ZUNIA-04", photo: "https://muse.ai/files/1445584935294333/1179165281646106/2mmn23kyuozs0ewmovotcpgv/pr9.png", colour: "White", hex: "#D0D0D0", name: "White Leather Handbag", label: "WHITE", cat: "Structured handbag · Signature collection",
+  { col: 3, row: 0, code: "ZUNIA-04", photo: "cutouts-web/pr9.png", colour: "White", hex: "#D0D0D0", name: "White Leather Handbag", label: "WHITE", cat: "Structured handbag · Signature collection",
     desc: "A crisp white handbag with gold-tone hardware and a textured finish — elegant, minimal and easy to carry." },
-  { col: 4, row: 0, code: "ZUNIA-05", photo: "https://muse.ai/files/1445584935294333/1552179753635039/y42bcffngh3o6wfpc0zmhtaw/pr3.png", colour: "Brown", hex: "#705030", name: "Daisy Jute Tote",      label: "DAISY",  cat: "Embroidered tote · Everyday collection",
+  { col: 4, row: 0, code: "ZUNIA-05", photo: "cutouts-web/pr3.png", colour: "Brown", hex: "#705030", name: "Daisy Jute Tote",      label: "DAISY",  cat: "Embroidered tote · Everyday collection",
     desc: "A natural jute tote embroidered with white daisies — light, roomy and made for sunny days." },
-  { col: 0, row: 1, code: "ZUNIA-06", photo: "https://muse.ai/files/1445584935294333/1812274520041567/ocfre6p84hvd2qtpmv1a7avj/pr10.png", colour: "Taupe", hex: "#B09070", name: "Taupe Bow Handbag",    label: "TAUPE",  cat: "Structured handbag · Everyday collection",
+  { col: 0, row: 1, code: "ZUNIA-06", photo: "cutouts-web/pr10.png", colour: "Taupe", hex: "#B09070", name: "Taupe Bow Handbag",    label: "TAUPE",  cat: "Structured handbag · Everyday collection",
     desc: "A taupe handbag with a woven texture, a front bow and tassel ties — soft, structured and quietly elegant." },
-  { col: 1, row: 1, code: "ZUNIA-07", photo: "https://muse.ai/files/1445584935294333/1147507831522347/nu1j1bad6b9sjofbj5vd44b9/pr4.png", colour: "Maroon", hex: "#701010", name: "Maroon Daisy Tote",    label: "DAISY",  cat: "Embroidered tote · Signature collection",
+  { col: 1, row: 1, code: "ZUNIA-07", photo: "cutouts-web/pr4.png", colour: "Maroon", hex: "#701010", name: "Maroon Daisy Tote",    label: "DAISY",  cat: "Embroidered tote · Signature collection",
     desc: "A deep maroon jute tote with daisy and wildflower embroidery — rich colour, handmade feel." },
-  { col: 2, row: 1, code: "ZUNIA-08", photo: "https://muse.ai/files/1445584935294333/1052486324534243/fwdmtdjgm3glc56s6qulid8s/pr11.png", colour: "Beige", hex: "#D0B090", name: "Beige Charm Handbag",  label: "BEIGE",  cat: "Structured handbag · Signature collection",
+  { col: 2, row: 1, code: "ZUNIA-08", photo: "cutouts-web/pr11.png", colour: "Beige", hex: "#D0B090", name: "Beige Charm Handbag",  label: "BEIGE",  cat: "Structured handbag · Signature collection",
     desc: "A beige handbag with a heart charm and polished hardware — a soft, feminine everyday companion." },
-  { col: 3, row: 1, code: "ZUNIA-09", photo: "https://muse.ai/files/1445584935294333/1520594990037118/3rj92md1epejryqupl6rh0ot/pr5.png", colour: "Tan", hex: "#B09050", name: "Tan Floral Tote",      label: "FLORAL", cat: "Embroidered tote · Everyday collection",
+  { col: 3, row: 1, code: "ZUNIA-09", photo: "cutouts-web/pr5.png", colour: "Tan", hex: "#B09050", name: "Tan Floral Tote",      label: "FLORAL", cat: "Embroidered tote · Everyday collection",
     desc: "A warm tan jute tote with daisy and wildflower embroidery — relaxed, roomy and full of colour." },
-  { col: 4, row: 1, code: "ZUNIA-10", photo: "https://muse.ai/files/1445584935294333/1441064971343719/q55m6cp3yiv59hf8umhpce36/pr7.png", colour: "Black", hex: "#101010", name: "Black Floral Tote",    label: "FLORAL", cat: "Embroidered tote · Signature collection",
+  { col: 4, row: 1, code: "ZUNIA-10", photo: "cutouts-web/pr7.png", colour: "Black", hex: "#101010", name: "Black Floral Tote",    label: "FLORAL", cat: "Embroidered tote · Signature collection",
     desc: "A black tote bursting with colourful embroidered flowers — bold, joyful and impossible to miss." },
-  { col: 0, row: 2, code: "ZUNIA-11", photo: "https://muse.ai/files/1445584935294333/1713607473776443/cvcw05or9n8q2eqloaxzfo5j/pr66.png", colour: "Multicolour", hex: "#101050", name: "Woven Stripe Tote",    label: "WOVEN",  cat: "Embroidered tote · Signature collection",
+  { col: 0, row: 2, code: "ZUNIA-11", photo: "cutouts-web/pr66.png", colour: "Multicolour", hex: "#101050", name: "Woven Stripe Tote",    label: "WOVEN",  cat: "Embroidered tote · Signature collection",
     desc: "A multicolour woven tote with geometric embroidery in red, blue and green — traditional craft, modern shape." },
 ];
 const state = PRODUCTS.map(p => ({ ...p, variant: 0 }));
@@ -465,12 +467,13 @@ function frontIndex() {
 }
 
 /* ---------- detail animation video (scroll-scrub) ---------- */
-// Faizan sends the Flow animation video(s); add the file(s) to the repo
-// (videos/ next to index.html) and list them here. "*" is the default
-// video used for every bag without its own entry.
+// ONE shared model-only video (background removed, pink bag erased) for
+// every bag. The clicked bag is overlaid on the model's hand (see
+// BAG_TRACK) from its cutout PNG, so the bag — and its swatch colour —
+// always match the open product. "*" is the default (empty = no video,
+// static art shows, order unlocked immediately).
 const DETAIL_VIDEOS = {
-  "ZUNIA-02": "videos/zunia-02.mp4",
-  "*": "",
+  "*": "videos/model-walk.mp4",
 };
 const videoWrap = document.getElementById("detailVideoWrap");
 const videoEl = document.getElementById("detailVideo");
@@ -511,6 +514,10 @@ function setupDetailVideo(i) {
   videoEl.currentTime = 0;
   videoActive = true;
   hero.classList.add("has-video");
+  // overlay: this bag's cutout follows the model's hand; swatch tint applies to it
+  bagOverlay.src = state[i].photo.replace("cutouts-web/", "cutouts-overlay/");
+  bagOverlay.style.filter = variantFilter(state[i].variant);
+  bagOverlay.style.display = "none";
   setOrderLocked(true);
   if (reduced) {
     // no autoplay intro: the whole video is scroll-driven
@@ -532,6 +539,45 @@ videoEl.addEventListener("error", () => {
   setOrderLocked(false);
   if (scrollHintText) scrollHintText.textContent = "SCROLL TO EXPLORE";
 });
+const bagOverlay = document.getElementById("bagOverlay");
+// BAG_TRACK: pink-bag bbox per ~0.25s, fractions of the 720x1280 frame.
+// Filled from video-edit/track.json; empty until then (overlay stays hidden).
+const BAG_TRACK = [{"t": 0.0, "x": 0.22, "y": 0.538, "w": 0.164, "h": 0.178}, {"t": 0.25, "x": 0.226, "y": 0.543, "w": 0.157, "h": 0.179}, {"t": 0.5, "x": 0.233, "y": 0.549, "w": 0.148, "h": 0.18}, {"t": 0.75, "x": 0.23, "y": 0.548, "w": 0.145, "h": 0.184}, {"t": 1.0, "x": 0.215, "y": 0.545, "w": 0.15, "h": 0.189}, {"t": 1.25, "x": 0.196, "y": 0.542, "w": 0.161, "h": 0.193}, {"t": 1.5, "x": 0.185, "y": 0.543, "w": 0.171, "h": 0.195}, {"t": 1.75, "x": 0.188, "y": 0.543, "w": 0.174, "h": 0.196}, {"t": 2.0, "x": 0.205, "y": 0.545, "w": 0.17, "h": 0.199}, {"t": 2.25, "x": 0.226, "y": 0.549, "w": 0.161, "h": 0.202}, {"t": 2.5, "x": 0.243, "y": 0.556, "w": 0.152, "h": 0.204}, {"t": 2.75, "x": 0.25, "y": 0.56, "w": 0.147, "h": 0.204}, {"t": 3.0, "x": 0.0, "y": 0.087, "w": 1.0, "h": 0.814}, {"t": 3.25, "x": 0.0, "y": 0.087, "w": 1.0, "h": 0.814}, {"t": 3.5, "x": 0.0, "y": 0.087, "w": 1.0, "h": 0.814}, {"t": 3.75, "x": 0.0, "y": 0.087, "w": 1.0, "h": 0.814}, {"t": 4.0, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 4.25, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 4.5, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 4.75, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 5.0, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 5.25, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 5.5, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 5.75, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 6.0, "x": 0.055, "y": 0.626, "w": 0.631, "h": 0.374}, {"t": 6.25, "x": 0.068, "y": 0.619, "w": 0.625, "h": 0.381}, {"t": 6.5, "x": 0.078, "y": 0.577, "w": 0.648, "h": 0.423}, {"t": 6.75, "x": 0.075, "y": 0.5, "w": 0.699, "h": 0.485}, {"t": 7.0, "x": 0.073, "y": 0.441, "w": 0.75, "h": 0.516}, {"t": 7.25, "x": 0.074, "y": 0.405, "w": 0.777, "h": 0.515}, {"t": 7.5, "x": 0.062, "y": 0.381, "w": 0.804, "h": 0.514}, {"t": 7.75, "x": 0.039, "y": 0.357, "w": 0.838, "h": 0.534}, {"t": 7.958, "x": 0.021, "y": 0.349, "w": 0.861, "h": 0.544}];
+function trackBoxAt(t) {
+  const n = BAG_TRACK.length;
+  if (!n) return null;
+  if (t <= BAG_TRACK[0].t) return BAG_TRACK[0];
+  const last = BAG_TRACK[n - 1];
+  if (t >= last.t) return last;
+  for (let k = 0; k < n - 1; k++) {
+    const a = BAG_TRACK[k], b = BAG_TRACK[k + 1];
+    if (t >= a.t && t <= b.t) {
+      const f = (t - a.t) / Math.max(1e-6, b.t - a.t);
+      return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, w: a.w + (b.w - a.w) * f, h: a.h + (b.h - a.h) * f };
+    }
+  }
+  return last;
+}
+function updateBagOverlay(t) {
+  const bb = trackBoxAt(t);
+  if (!videoActive || !bb || !bagOverlay.naturalWidth) { bagOverlay.style.display = "none"; return; }
+  const ar = bagOverlay.naturalWidth / bagOverlay.naturalHeight;
+  const frameAr = 720 / 1280;
+  let iw = bb.w, ih = iw * frameAr / ar;
+  if (ih > bb.h) { ih = bb.h; iw = ih * ar / frameAr; }
+  // Overscan 1.16x + shift up 0.04x bbox height: the warped overlay cutout
+  // is sized to the video bag, and the track bbox is a smoothed estimate —
+  // without the overscan, thin cream slivers of the erased pink bag show
+  // at the edges (measured 14-18% uncovered, 1-2% with these factors).
+  iw *= 1.16; ih *= 1.16;
+  const cx = bb.x + bb.w / 2, cy = bb.y + bb.h / 2 - 0.04 * bb.h;
+  bagOverlay.style.display = "block";
+  bagOverlay.style.left = ((cx - iw / 2) * 100).toFixed(2) + "%";
+  bagOverlay.style.top = ((cy - ih / 2) * 100).toFixed(2) + "%";
+  bagOverlay.style.width = (iw * 100).toFixed(2) + "%";
+  bagOverlay.style.height = (ih * 100).toFixed(2) + "%";
+}
+function variantFilter(vi) { return vi === 0 ? "" : `url(#clean) ${VARIANTS[vi].filter}`; }
 function scrubBy(dy) {
   if (!videoActive || !videoReady) return;
   // a scroll during the intro skips ahead to the scroll phase
@@ -646,9 +692,10 @@ function applyVariant(i, vi) {
   const it = items[i];
   // keep the #clean SVG filter from the stylesheet: variant 0 clears the
   // inline filter (CSS url(#clean) applies), others chain after it
-  const f = vi === 0 ? "" : `url(#clean) ${VARIANTS[vi].filter}`;
+  const f = variantFilter(vi);
   p.variant = vi;
   fillPanel(i);
+  bagOverlay.style.filter = f;
   if (reduced) {
     it.art.style.filter = f;
     it.art2.style.filter = f;
@@ -840,6 +887,7 @@ function frame(now) {
       videoBarFill.style.width = (clamp01(videoEl.currentTime / dur) * 100).toFixed(1) + "%";
       // order unlocks only once the video's last second has finished
       if (orderLocked && videoEl.currentTime >= dur - 0.1) setOrderLocked(false);
+      updateBagOverlay(videoEl.currentTime);
     }
   }
   dotsEl.style.opacity = String(1 - d);
