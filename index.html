@@ -509,7 +509,10 @@ function setupDetailVideo(i) {
   hero.classList.remove("has-video");
   setOrderLocked(false);
   if (scrollHintText) scrollHintText.textContent = "SCROLL TO EXPLORE";
-  if (!src) { videoSrc = ""; videoEl.removeAttribute("src"); videoEl.load(); return; }
+  // No video for this bag: pause and drop the src. Do NOT call load()
+  // here — load() with no src leaves the element in an "Unable to play
+  // media" error state (invisible, the wrapper is opacity:0, but sloppy).
+  if (!src) { videoSrc = ""; videoEl.pause(); videoEl.removeAttribute("src"); return; }
   if (src !== videoSrc) { videoSrc = src; videoEl.src = src; }
   videoEl.currentTime = 0;
   // Re-opening the same bag does not reassign src, so loadedmetadata
