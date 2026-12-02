@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="cutouts-web/pr8.png" fetchpriority="high">
+<!-- 3D stack: Three.js r128 UMD, then GSAP + ScrollTrigger (all guarded — page works without them) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <style>
@@ -40,57 +43,54 @@
   .nav-wa:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(37,211,102,.36)}
   .nav-wa svg{width:17px;height:17px;fill:#fff}
 
-  /* ---------- HERO (Luxury Botanical) ---------- */
-  .hero{background:linear-gradient(180deg,#F3E6D3 0%,#F8EBDB 46%,#F9F2E9 100%);text-align:center;padding:84px 24px 72px;position:relative;overflow:hidden}
-  .hero::before,.hero::after{content:"";position:absolute;border:1px solid rgba(176,141,87,.28);border-radius:50%;pointer-events:none}
-  .hero::before{width:560px;height:560px;top:-220px;left:-160px}
-  .hero::after{width:420px;height:420px;bottom:-180px;right:-110px}
-  .hero-inner{position:relative;z-index:1;max-width:860px;margin:0 auto}
-  .hero .eyebrow{font-size:12px}
-  .hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(52px,8vw,96px);line-height:1.02;color:var(--espresso);margin:18px 0 8px}
-  .hero .tagline{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(20px,2.6vw,27px);color:var(--gold);margin-bottom:14px}
-  .hero .lede{color:var(--muted);font-size:15.5px;line-height:1.75;max-width:520px;margin:0 auto 34px}
-  .hero-stage{position:relative;width:min(420px,78vw);margin:0 auto 40px}
-  .hero-bag{width:100%;height:auto;position:relative;z-index:2;filter:drop-shadow(0 26px 28px rgba(62,47,47,.20))}
-  .pedestal{position:relative;z-index:1;height:44px;margin-top:-8px}
-  .pedestal::before{content:"";position:absolute;left:50%;top:6px;transform:translateX(-50%);width:72%;height:34px;background:#fff;border-radius:50%;box-shadow:0 10px 26px rgba(62,47,47,.14)}
-  .pedestal::after{content:"";position:absolute;left:50%;top:22px;transform:translateX(-50%);width:58%;height:10px;background:rgba(62,47,47,.16);border-radius:50%;filter:blur(6px)}
-  .hero-cta{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap}
+  /* ---------- HERO 3D ---------- */
+  .hero3d{position:relative;height:calc(100vh - 68px);height:calc(100svh - 68px);min-height:560px;background:linear-gradient(180deg,#F3E6D3 0%,#F8EBDB 46%,#F9F2E9 100%);overflow:hidden}
+  #heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+  .hero-fallback{display:none;position:absolute;z-index:1;right:5vw;top:50%;transform:translateY(-50%);height:min(72vh,640px);max-width:46vw;object-fit:contain;filter:drop-shadow(0 26px 28px rgba(62,47,47,.20))}
+  .hero-overlay{position:relative;z-index:2;height:100%;max-width:1240px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;justify-content:center}
+  .hero-copy{max-width:560px}
+  .hero-overlay .eyebrow{font-size:12px}
+  .hero-overlay h1{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(46px,6.4vw,78px);line-height:1.02;color:var(--espresso);margin:12px 0 6px}
+  .hero-overlay .tagline{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(20px,2.6vw,27px);color:var(--gold);margin-bottom:10px}
+  .hero-overlay .lede{color:var(--muted);font-size:15.5px;line-height:1.75;max-width:520px;margin-bottom:22px}
+  .hero-cta{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
   .btn-dark{display:inline-block;background:var(--espresso);color:#F9F2E9;font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:17px 34px;border-radius:999px;transition:background .25s,transform .2s}
   .btn-dark:hover{background:var(--black);transform:translateY(-1px)}
   .link-wa{font-weight:600;font-size:14px;color:var(--espresso);border-bottom:1px solid var(--gold);padding-bottom:2px;transition:color .2s}
   .link-wa:hover{color:var(--gold)}
-  .hero-note{margin-top:26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .hero-note{margin-top:18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .hero-scroll{position:absolute;z-index:2;bottom:24px;left:50%;transform:translateX(-50%);text-align:center;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .hero-scroll .scroll-line{display:block;width:1px;height:34px;margin:8px auto 0;background:var(--gold);transform-origin:top;animation:scrolldrip 1.8s ease-in-out infinite}
+  @keyframes scrolldrip{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
-  /* ---------- EDITORIAL STRIP (Perfume Studio) ---------- */
-  .strip{background:var(--bg)}
-  .strip-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
-  .strip-card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px 14px 18px;text-align:center;transition:transform .3s,box-shadow .3s}
-  .strip-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(62,47,47,.10)}
-  .strip-card img{width:100%;height:190px;object-fit:contain;margin-bottom:14px}
-  .strip-card .sc-code{font-size:10.5px;letter-spacing:.24em;color:var(--gold);font-weight:600}
-  .strip-card .sc-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;color:var(--espresso);margin-top:4px;line-height:1.2}
-  .brand-strip{margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;text-align:center;font-size:12px;letter-spacing:.30em;text-transform:uppercase;color:var(--gold);font-weight:600;line-height:2}
+  /* ---------- JOURNEY (pinned 3D scroll) ---------- */
+  #journey{height:400vh;position:relative;background:var(--bg)}
+  .journey-sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:linear-gradient(180deg,#F9F2E9 0%,#F6EAD8 50%,#F9F2E9 100%)}
+  #journeyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+  .journey-labels{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .journey-label{position:absolute;left:0;right:0;top:11vh;text-align:center;padding:0 24px;opacity:0;transition:opacity .35s ease}
+  .journey-label.visible{opacity:1}
+  .journey-label .eyebrow{font-size:12px;text-shadow:0 1px 14px rgba(249,242,233,.95)}
+  .journey-label h2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(34px,4.6vw,58px);line-height:1.08;color:var(--espresso);margin-top:12px;text-shadow:0 2px 28px rgba(249,242,233,.95),0 1px 3px rgba(249,242,233,.9)}
+  .journey-progress{position:absolute;z-index:2;bottom:30px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
+  .journey-progress .jp-text{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .journey-progress .jp-track{width:min(220px,60vw);height:2px;background:var(--line);margin:10px auto 0;border-radius:2px;overflow:hidden}
+  .journey-progress .jp-fill{display:block;height:100%;width:0%;background:var(--gold)}
+  /* no-WebGL static strip: hidden unless the html.no-webgl fallback kicks in */
+  .journey-static{display:none}
+  html.no-webgl .journey-static{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;height:100%;padding:32px 24px}
+  .journey-static .strip-row{display:flex;gap:14px;overflow-x:auto;max-width:100%;padding:6px 4px 14px;-webkit-overflow-scrolling:touch}
+  .journey-static .strip-item{flex:0 0 150px;text-align:center}
+  .journey-static .strip-item img{width:100%;height:180px;object-fit:contain}
+  .journey-static .strip-item span{display:block;font-size:10.5px;letter-spacing:.22em;color:var(--gold);font-weight:600;margin-top:6px}
+  .journey-static .strip-item em{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;font-size:16px;color:var(--espresso);margin-top:2px}
 
-  /* ---------- COLLECTION RAIL (Boutique Rail) ---------- */
-  .rail-sec{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow-x:hidden}
-  .rail-scroll{overflow:visible}
-  .rail-inner{position:relative;padding-top:2px}
-  .rail-line{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent)}
-  .rail-items{display:flex;justify-content:space-between;gap:8px;padding:0 4px}
-  .rail-item{flex:1 1 0;min-width:0;text-align:center;transform-origin:top center;animation:sway 7s ease-in-out infinite}
-  .rail-item:nth-child(2n){animation-duration:8.2s;animation-delay:-1.4s}
-  .rail-item:nth-child(3n){animation-duration:6.4s;animation-delay:-2.8s}
-  .rail-item:nth-child(4n){animation-duration:7.6s;animation-delay:-.7s}
-  @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-  .rail-thread{display:block;width:1.5px;height:30px;background:var(--gold);margin:0 auto;position:relative}
-  .rail-thread::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:9px;height:9px;border:1.5px solid var(--gold);border-radius:50%;background:var(--white)}
-  .rail-item img{width:100%;max-width:120px;height:150px;object-fit:contain;margin:2px auto 10px;transition:transform .3s}
-  .rail-item:hover img{transform:translateY(-3px) scale(1.03)}
-  .rail-code{display:block;font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:600}
-  .rail-name{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:16.5px;line-height:1.2;color:var(--espresso);margin-top:3px}
-  .rail-hint{text-align:center;margin-top:34px;font-size:12.5px;color:var(--muted);letter-spacing:.08em}
-  .rail-hint b{color:var(--gold);font-weight:600}
+  /* ---------- NO-WEBGL FALLBACK ---------- */
+  html.no-webgl #heroCanvas,
+  html.no-webgl #journeyCanvas{display:none}
+  html.no-webgl .hero-fallback{display:block}
+  html.no-webgl .journey-labels,
+  html.no-webgl .journey-progress{display:none}
 
   /* ---------- OUR CRAFT ---------- */
   .craft-dark{background:var(--espresso);color:#F5EDE3;text-align:center;padding:96px 24px}
@@ -150,7 +150,6 @@
 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:1020px){
-    .strip-grid{grid-template-columns:repeat(3,1fr)}
     .grid{grid-template-columns:repeat(3,1fr)}
     .facts{grid-template-columns:1fr;max-width:520px;margin:0 auto}
   }
@@ -158,22 +157,22 @@
     .section{padding:72px 0}
     .nav-links{display:none}
     .grid{grid-template-columns:repeat(2,1fr)}
-    .strip-grid{grid-template-columns:repeat(2,1fr)}
-    .strip-card img{height:160px}
   }
   @media (max-width:640px){
     .grid{grid-template-columns:1fr}
-    .hero{padding:64px 20px 56px}
+    .hero-overlay{justify-content:flex-start;text-align:center;padding-top:44px}
+    .hero-copy{max-width:100%}
+    .hero-overlay .lede{margin-left:auto;margin-right:auto}
+    .hero-cta{justify-content:center}
+    /* fallback bag sits BELOW the copy on mobile, never behind the text */
+    .hero-fallback{top:auto;bottom:6px;right:50%;transform:translateX(50%);max-width:82vw;height:min(32vh,260px);opacity:1}
+    .hero-scroll{display:none} /* bag occupies the hero foot on mobile; CTA already signals scroll */
     .nav-wa{padding:10px 15px;font-size:12.5px}
     .wordmark{font-size:24px}
-    .rail-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
-    .rail-inner{width:max-content;min-width:100%}
-    .rail-item{flex:0 0 148px}
-    .rail-item img{height:140px}
     .card-img img{height:250px}
   }
   @media (prefers-reduced-motion:reduce){
-    .rail-item{animation:none}
+    .hero-scroll .scroll-line{animation:none}
     .wa-float::after{animation:none}
     html{scroll-behavior:auto}
   }
@@ -184,7 +183,7 @@
 <!-- ============ NAV ============ -->
 <header>
   <div class="wrap nav">
-    <a class="wordmark" href="#top">ZUNIA</a>
+    <a class="wordmark" href="#hero3d">ZUNIA</a>
     <nav class="nav-links" aria-label="Main">
       <a href="#collection">Collection</a>
       <a href="#craft">Our Craft</a>
@@ -197,60 +196,72 @@
   </div>
 </header>
 
-<!-- ============ HERO (Luxury Botanical) ============ -->
-<section class="hero" id="top">
-  <div class="hero-inner">
-    <p class="eyebrow">New Collection &nbsp;·&nbsp; Eleven Silhouettes</p>
-    <h1>Beyond The<br>Everyday</h1>
-    <p class="tagline">Carried in gold light.</p>
-    <p class="lede">Eleven hand-finished silhouettes in full-grain leather and gold hardware — made to be carried, every day, everywhere.</p>
-    <div class="hero-stage">
-      <img class="hero-bag" src="cutouts-web/pr8.png" alt="ZUNIA-02 Blush Pink Handbag">
-      <div class="pedestal" aria-hidden="true"></div>
+<!-- ============ HERO 3D ============ -->
+<section class="hero3d" id="hero3d">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <img class="hero-fallback" src="cutouts-web/pr8.png" alt="ZUNIA-02 Blush Pink Handbag">
+  <div class="hero-overlay">
+    <div class="hero-copy">
+      <p class="eyebrow">New Collection &nbsp;·&nbsp; Eleven Silhouettes</p>
+      <h1>Beyond The<br>Everyday</h1>
+      <p class="tagline">Carried in gold light.</p>
+      <p class="lede">Eleven hand-finished silhouettes in full-grain leather and gold hardware — made to be carried, every day, everywhere.</p>
+      <div class="hero-cta">
+        <a class="btn-dark" href="#collection">Shop the Collection</a>
+        <a class="link-wa" href="https://wa.me/923209020941" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
+      </div>
+      <p class="hero-note">ZUNIA-02 · Blush Pink Handbag</p>
     </div>
-    <div class="hero-cta">
-      <a class="btn-dark" href="#collection">Shop the Collection</a>
-      <a class="link-wa" href="https://wa.me/923209020941" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
-    </div>
-    <p class="hero-note">ZUNIA-02 · Blush Pink Handbag</p>
   </div>
+  <div class="hero-scroll" aria-hidden="true">Scroll<span class="scroll-line"></span></div>
 </section>
 
-<!-- ============ EDITORIAL STRIP (Perfume Studio) ============ -->
-<section class="section strip">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">The Edit</p>
-      <h2>Eleven silhouettes. One standard.</h2>
-      <p>From mirror-work totes to the blush pink handbag — every piece in the collection is finished the same way: by hand, in full-grain leather, with gold hardware.</p>
-    </div>
-    <div class="strip-grid">
-      <div class="strip-card"><img src="cutouts-web/pr1.png" alt="ZUNIA-01 Mirror Work Tote"><span class="sc-code">ZUNIA-01</span><div class="sc-name">Mirror Work Tote</div></div>
-      <div class="strip-card"><img src="cutouts-web/pr8.png" alt="ZUNIA-02 Blush Pink Handbag"><span class="sc-code">ZUNIA-02</span><div class="sc-name">Blush Pink Handbag</div></div>
-      <div class="strip-card"><img src="cutouts-web/pr2.png" alt="ZUNIA-03 Grey Mirror Tote"><span class="sc-code">ZUNIA-03</span><div class="sc-name">Grey Mirror Tote</div></div>
-      <div class="strip-card"><img src="cutouts-web/pr9.png" alt="ZUNIA-04 White Leather Handbag"><span class="sc-code">ZUNIA-04</span><div class="sc-name">White Leather Handbag</div></div>
-      <div class="strip-card"><img src="cutouts-web/pr3.png" alt="ZUNIA-05 Daisy Jute Tote"><span class="sc-code">ZUNIA-05</span><div class="sc-name">Daisy Jute Tote</div></div>
-      <div class="strip-card"><img src="cutouts-web/pr10.png" alt="ZUNIA-06 Taupe Bow Handbag"><span class="sc-code">ZUNIA-06</span><div class="sc-name">Taupe Bow Handbag</div></div>
-    </div>
-    <div class="brand-strip">Hand-Finished &nbsp;•&nbsp; Full-Grain Leather &nbsp;•&nbsp; Gold Hardware &nbsp;•&nbsp; Made to Be Carried</div>
-  </div>
-</section>
-
-<!-- ============ COLLECTION RAIL (Boutique Rail) ============ -->
-<section class="section rail-sec" id="collection">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">New Collection</p>
-      <h2>Silhouettes that speak softly.</h2>
-      <p>Every bag in the collection, hanging on one golden rail. Tap any piece to order it on WhatsApp.</p>
-    </div>
-    <div class="rail-scroll">
-      <div class="rail-inner">
-        <div class="rail-line" aria-hidden="true"></div>
-        <div class="rail-items" id="railItems"><!-- rendered by JS --></div>
+<!-- ============ JOURNEY (pinned 3D scroll, 400vh) ============ -->
+<section id="journey">
+  <div class="journey-sticky">
+    <canvas id="journeyCanvas" aria-hidden="true"></canvas>
+    <div class="journey-labels">
+      <div class="journey-label" data-group="0">
+        <p class="eyebrow">The Edit</p>
+        <h2>Eleven silhouettes. One standard.</h2>
+      </div>
+      <div class="journey-label" data-group="1">
+        <p class="eyebrow">The Collection</p>
+        <h2>Every bag, in its own light.</h2>
+      </div>
+      <div class="journey-label" data-group="2">
+        <p class="eyebrow">Yours to Carry</p>
+        <h2>Tap any piece to order on WhatsApp.</h2>
       </div>
     </div>
-    <p class="rail-hint">Tap a bag to order it on WhatsApp — <b>prices are shared there, not on the page.</b></p>
+    <div class="journey-progress" aria-hidden="true">
+      <span class="jp-text">Scroll to Explore</span>
+      <span class="jp-track"><span class="jp-fill" id="journeyProgressFill"></span></span>
+    </div>
+    <!-- Static fallback strip: shown only when WebGL / the 3D scene is unavailable -->
+    <div class="journey-static" id="journeyStatic">
+      <p class="eyebrow">The Collection · Eleven Silhouettes</p>
+      <div class="strip-row" id="journeyStaticRow"><!-- rendered by JS --></div>
+      <p class="swatch-note" style="margin-bottom:0">Scroll down to shop the full collection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTION GRID ============ -->
+<section class="section" id="collection">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Shop All</p>
+      <h2>The Collection</h2>
+      <p>Eleven pieces. Seven totes, four handbags. Prices are shared on WhatsApp — message us for availability.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter the collection">
+      <button class="filter-btn active" data-filter="all" type="button">All · 11</button>
+      <button class="filter-btn" data-filter="tote" type="button">Totes · 7</button>
+      <button class="filter-btn" data-filter="handbag" type="button">Handbags · 4</button>
+    </div>
+    <p class="swatch-note">Colour swatches are previews of the same photograph — a filter, not a separate colourway.</p>
+    <div class="grid" id="productGrid"><!-- rendered by JS --></div>
   </div>
 </section>
 
@@ -271,37 +282,19 @@
   </div>
 </section>
 
-<!-- ============ COLLECTION GRID ============ -->
-<section class="section" id="grid">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Shop All</p>
-      <h2>The Collection</h2>
-      <p>Eleven pieces. Seven totes, four handbags. Prices are shared on WhatsApp — message us for availability.</p>
-    </div>
-    <div class="filters" role="group" aria-label="Filter the collection">
-      <button class="filter-btn active" data-filter="all" type="button">All · 11</button>
-      <button class="filter-btn" data-filter="tote" type="button">Totes · 7</button>
-      <button class="filter-btn" data-filter="handbag" type="button">Handbags · 4</button>
-    </div>
-    <p class="swatch-note">Colour swatches are previews of the same photograph — a filter, not a separate colourway.</p>
-    <div class="grid" id="productGrid"><!-- rendered by JS --></div>
-  </div>
-</section>
-
 <!-- ============ FOOTER ============ -->
 <footer id="contact">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="wordmark" href="#top">ZUNIA</a>
+        <a class="wordmark" href="#hero3d">ZUNIA</a>
         <p>Carried in gold light.</p>
       </div>
       <div class="foot-col">
         <h4>Shop</h4>
         <a href="#collection">The Collection</a>
-        <a href="#grid">All Bags</a>
         <a href="#craft">Our Craft</a>
+        <a href="#hero3d">Back to Top</a>
       </div>
       <div class="foot-col">
         <h4>Contact</h4>
@@ -321,22 +314,577 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
 </a>
 
+<!-- ============ PRODUCT DATA (single source of truth for the 3D scene + page) ============ -->
 <script>
-/* ============ PRODUCT DATA (single source of truth) ============ */
-var WA_NUMBER = '923209020941';
-var PRODUCTS = [
-  { code:'ZUNIA-01', name:'Mirror Work Tote',  display:'Mirror Work Tote (Cream)',      photo:'cutouts-web/pr1.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-02', name:'Blush Pink Handbag',display:'Blush Pink Handbag',             photo:'cutouts-web/pr8.png',  cat:'handbag', catLabel:'Handbag' },
-  { code:'ZUNIA-03', name:'Grey Mirror Tote',  display:'Grey Mirror Tote',               photo:'cutouts-web/pr2.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-04', name:'White Leather Handbag', display:'White Leather Handbag',      photo:'cutouts-web/pr9.png',  cat:'handbag', catLabel:'Handbag' },
-  { code:'ZUNIA-05', name:'Daisy Jute Tote',   display:'Daisy Jute Tote (Brown)',        photo:'cutouts-web/pr3.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-06', name:'Taupe Bow Handbag', display:'Taupe Bow Handbag',              photo:'cutouts-web/pr10.png', cat:'handbag', catLabel:'Handbag' },
-  { code:'ZUNIA-07', name:'Maroon Daisy Tote', display:'Maroon Daisy Tote',              photo:'cutouts-web/pr4.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-08', name:'Beige Charm Handbag', display:'Beige Charm Handbag',          photo:'cutouts-web/pr11.png', cat:'handbag', catLabel:'Handbag' },
-  { code:'ZUNIA-09', name:'Tan Floral Tote',   display:'Tan Floral Tote',                photo:'cutouts-web/pr5.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-10', name:'Black Floral Tote', display:'Black Floral Tote',              photo:'cutouts-web/pr7.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-11', name:'Woven Stripe Tote', display:'Woven Stripe Tote (Multicolour)',photo:'cutouts-web/pr66.png', cat:'tote',    catLabel:'Tote' }
+/* DOM CONTRACT: window.ZUNIA_BAGS — 11 objects {code, name, photo, cat, catLabel}.
+   The 3D scene script (zunia-3d.js, inlined at the placeholder below) reads this. */
+window.ZUNIA_BAGS = [
+  { code:'ZUNIA-01', name:'Mirror Work Tote (Cream)',       photo:'cutouts-web/pr1.png',  cat:'tote',    catLabel:'Tote' },
+  { code:'ZUNIA-02', name:'Blush Pink Handbag',              photo:'cutouts-web/pr8.png',  cat:'handbag', catLabel:'Handbag' },
+  { code:'ZUNIA-03', name:'Grey Mirror Tote',                photo:'cutouts-web/pr2.png',  cat:'tote',    catLabel:'Tote' },
+  { code:'ZUNIA-04', name:'White Leather Handbag',           photo:'cutouts-web/pr9.png',  cat:'handbag', catLabel:'Handbag' },
+  { code:'ZUNIA-05', name:'Daisy Jute Tote (Brown)',         photo:'cutouts-web/pr3.png',  cat:'tote',    catLabel:'Tote' },
+  { code:'ZUNIA-06', name:'Taupe Bow Handbag',               photo:'cutouts-web/pr10.png', cat:'handbag', catLabel:'Handbag' },
+  { code:'ZUNIA-07', name:'Maroon Daisy Tote',               photo:'cutouts-web/pr4.png',  cat:'tote',    catLabel:'Tote' },
+  { code:'ZUNIA-08', name:'Beige Charm Handbag',             photo:'cutouts-web/pr11.png', cat:'handbag', catLabel:'Handbag' },
+  { code:'ZUNIA-09', name:'Tan Floral Tote',                 photo:'cutouts-web/pr5.png',  cat:'tote',    catLabel:'Tote' },
+  { code:'ZUNIA-10', name:'Black Floral Tote',               photo:'cutouts-web/pr7.png',  cat:'tote',    catLabel:'Tote' },
+  { code:'ZUNIA-11', name:'Woven Stripe Tote (Multicolour)', photo:'cutouts-web/pr66.png', cat:'tote',    catLabel:'Tote' }
 ];
+</script>
+
+<script>
+/* ============================================================================
+   ZUNIA — Cinematic 3D scenes (Three.js r128 UMD + GSAP ScrollTrigger)
+   ----------------------------------------------------------------------------
+   ONE file, no HTML. The page shell (landing.html) provides:
+     - <canvas id="heroCanvas">    inside <section class="hero3d" id="hero3d">
+     - <canvas id="journeyCanvas"> inside .journey-sticky in <section id="journey">
+       (400vh tall), plus .journey-label[data-group="0|1|2"]
+     - window.ZUNIA_BAGS — 11 x { code, name, photo, cat, catLabel }
+       (a built-in fallback with the same 11 entries is included below)
+     - THREE (r128), gsap + ScrollTrigger loaded BEFORE this script.
+   Guards: if THREE is missing, WebGL fails, or a canvas is missing, this
+   file does nothing and never throws — the shell shows a static fallback.
+   Exposes window.ZUNIA3D = { hero, journey } for debugging.
+   No external assets — only the 11 cutout PNGs (transparent rembg cutouts).
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ */
+  /* 0. Guards — fail silent, never throw                                 */
+  /* ------------------------------------------------------------------ */
+  if (typeof THREE === 'undefined') return; // Three.js not loaded
+
+  var FALLBACK_BAGS = [
+    { code: 'ZUNIA-01', name: 'Mirror Work Tote',            photo: 'cutouts-web/pr1.png',  cat: 'totes',    catLabel: 'Tote' },
+    { code: 'ZUNIA-02', name: 'Blush Pink Handbag',          photo: 'cutouts-web/pr8.png',  cat: 'handbags', catLabel: 'Handbag' },
+    { code: 'ZUNIA-03', name: 'Grey Mirror Tote',            photo: 'cutouts-web/pr2.png',  cat: 'totes',    catLabel: 'Tote' },
+    { code: 'ZUNIA-04', name: 'White Leather Handbag',       photo: 'cutouts-web/pr9.png',  cat: 'handbags', catLabel: 'Handbag' },
+    { code: 'ZUNIA-05', name: 'Daisy Jute Tote (Brown)',     photo: 'cutouts-web/pr3.png',  cat: 'totes',    catLabel: 'Tote' },
+    { code: 'ZUNIA-06', name: 'Taupe Bow Handbag',           photo: 'cutouts-web/pr10.png', cat: 'handbags', catLabel: 'Handbag' },
+    { code: 'ZUNIA-07', name: 'Maroon Daisy Tote',           photo: 'cutouts-web/pr4.png',  cat: 'totes',    catLabel: 'Tote' },
+    { code: 'ZUNIA-08', name: 'Beige Charm Handbag',         photo: 'cutouts-web/pr11.png', cat: 'handbags', catLabel: 'Handbag' },
+    { code: 'ZUNIA-09', name: 'Tan Floral Tote',             photo: 'cutouts-web/pr5.png',  cat: 'totes',    catLabel: 'Tote' },
+    { code: 'ZUNIA-10', name: 'Black Floral Tote',           photo: 'cutouts-web/pr7.png',  cat: 'totes',    catLabel: 'Tote' },
+    { code: 'ZUNIA-11', name: 'Woven Stripe Tote (Multicolour)', photo: 'cutouts-web/pr66.png', cat: 'totes', catLabel: 'Tote' }
+  ];
+
+  var BAGS = (window.ZUNIA_BAGS && window.ZUNIA_BAGS.length >= 11)
+    ? window.ZUNIA_BAGS
+    : FALLBACK_BAGS;
+
+  var IVORY = 0xF9F2E9;          // page background — fog + journey clear colour
+  var GOLD  = 0xC9A227;          // particle gold
+  var MAX_DPR = 2;
+
+  var reducedMotion = false;
+  try { reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  /* ------------------------------------------------------------------ */
+  /* Helpers                                                              */
+  /* ------------------------------------------------------------------ */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  // Smoothstep 0..1 between edges a..b
+  function smoothstep(a, b, x) {
+    var t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  // Smallest absolute angle between two headings, 0..PI
+  function angleDiff(a, b) {
+    return Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+  }
+
+  // Canvas-generated radial-gradient texture (glow / shadow discs)
+  function radialTexture(inner, outer, stops) {
+    var c = document.createElement('canvas');
+    c.width = c.height = 256;
+    var ctx = c.getContext('2d');
+    var g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    var tex = new THREE.CanvasTexture(c);
+    return tex;
+  }
+
+  // Gold dust: THREE.Points with per-point size, soft round sprites,
+  // additive blending. Points drift upward and wrap.
+  function makeGoldPoints(count, spreadX, spreadY, spreadZ, sizeMin, sizeMax) {
+    var geo = new THREE.BufferGeometry();
+    var pos = new Float32Array(count * 3);
+    var size = new Float32Array(count);
+    var speed = new Float32Array(count);
+    for (var i = 0; i < count; i++) {
+      pos[i * 3]     = (Math.random() - 0.5) * spreadX;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * spreadY;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * spreadZ;
+      size[i] = sizeMin + Math.random() * (sizeMax - sizeMin);
+      speed[i] = 0.05 + Math.random() * 0.12; // rise speed (units/sec)
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
+    geo.setAttribute('aSpeed', new THREE.BufferAttribute(speed, 1));
+
+    var mat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uColor: { value: new THREE.Color(GOLD) } },
+      vertexShader: [
+        'attribute float aSize;',
+        'attribute float aSpeed;',
+        'varying float vFade;',
+        'uniform float uTime;',
+        'void main() {',
+        '  vec3 p = position;',
+        '  float range = 7.0;',
+        '  p.y = mod(p.y + uTime * aSpeed + range * 0.5, range) - range * 0.5;',
+        '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
+        '  gl_PointSize = aSize * (240.0 / -mv.z);',
+        '  vFade = 0.35 + 0.65 * (0.5 + 0.5 * sin(uTime * 1.5 + position.x * 4.0));',
+        '  gl_Position = projectionMatrix * mv;',
+        '}'
+      ].join('\n'),
+      fragmentShader: [
+        'uniform vec3 uColor;',
+        'varying float vFade;',
+        'void main() {',
+        '  vec2 uv = gl_PointCoord - 0.5;',
+        '  float d = length(uv);',
+        '  if (d > 0.5) discard;',
+        '  float a = smoothstep(0.5, 0.0, d) * 0.85 * vFade;',
+        '  gl_FragColor = vec4(uColor, a);',
+        '}'
+      ].join('\n')
+    });
+    mat.uniforms.uTime = { value: 0 };
+    var points = new THREE.Points(geo, mat);
+    points.frustumCulled = false; // positions wrap in the shader — never cull
+    return points;
+  }
+
+  // Fit a renderer + camera to the canvas's CSS size
+  function fitRenderer(renderer, camera) {
+    var canvas = renderer.domElement;
+    var w = canvas.clientWidth || canvas.parentElement.clientWidth || 1;
+    var h = canvas.clientHeight || canvas.parentElement.clientHeight || 1;
+    var dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    return { w: w, h: h };
+  }
+
+  // Plane sized to the texture's real aspect (cutouts are ~0.7–0.8 w/h).
+  // Textures load async, so if the image isn't in yet we build at a
+  // fallback aspect and re-fit the geometry the moment it arrives.
+  function planeForTexture(tex, width, photo) {
+    var img = tex.image;
+    var aspect = (img && img.width && img.height) ? img.width / img.height : 0.78;
+    var geo = new THREE.PlaneGeometry(width, width / aspect);
+    var mat = new THREE.MeshBasicMaterial({
+      map: tex, transparent: true, side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    var mesh = new THREE.Mesh(geo, mat);
+    if (!(img && img.width && img.height) && photo) {
+      onTexLoaded(photo, function () {
+        var im = tex.image;
+        if (!im || !im.width || !im.height) return;
+        mesh.geometry.dispose();
+        mesh.geometry = new THREE.PlaneGeometry(width, width / (im.width / im.height));
+      });
+    }
+    return mesh;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Texture preloading (shared)                                          */
+  /* ------------------------------------------------------------------ */
+  var manager = new THREE.LoadingManager();
+  var loader = new THREE.TextureLoader(manager);
+  var textures = {};      // photo path -> THREE.Texture
+  var texturesLoaded = 0;
+
+  // r128 sets texture.image only AFTER the image loads, so callbacks
+  // registered here are the reliable way to know a texture is ready.
+  var texLoadCallbacks = {}; // photo path -> [fn]
+  function onTexLoaded(photo, fn) {
+    var tex = textures[photo];
+    if (tex && tex.image && tex.image.complete && tex.image.width) { fn(tex); return; }
+    (texLoadCallbacks[photo] = texLoadCallbacks[photo] || []).push(fn);
+  }
+
+  function loadTexture(photo, onOne) {
+    var tex = loader.load(photo, function () {
+      texturesLoaded++;
+      var cbs = texLoadCallbacks[photo] || [];
+      texLoadCallbacks[photo] = [];
+      cbs.forEach(function (fn) { try { fn(tex); } catch (e) {} });
+      if (onOne) onOne(tex);
+    });
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = 4;
+    textures[photo] = tex;
+    return tex;
+  }
+
+  // Kick off loads for all 11 up front; hero starts as soon as pr8 lands,
+  // journey starts once the manager reports everything done.
+  var heroTex = loadTexture(BAGS[1].photo); // ZUNIA-02 Blush Pink
+  BAGS.forEach(function (b) { if (b.photo !== BAGS[1].photo) loadTexture(b.photo); });
+
+  /* ------------------------------------------------------------------ */
+  /* 1. HERO SCENE — one large floating bag, centre-right                */
+  /* ------------------------------------------------------------------ */
+  var hero = null;
+
+  function initHero() {
+    var canvas = document.getElementById('heroCanvas');
+    if (!canvas) return null;
+
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    } catch (e) { return null; } // WebGL context creation failed — silent
+    if (!renderer.getContext()) return null;
+    renderer.setClearColor(0x000000, 0); // page champagne gradient shows through
+    renderer.outputEncoding = THREE.sRGBEncoding;
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    camera.position.set(0, 0, 7);
+
+    // Soft radial gold glow behind the bag
+    var glowTex = radialTexture(0, 128, [
+      [0, 'rgba(201,162,39,0.34)'],
+      [0.45, 'rgba(201,162,39,0.14)'],
+      [1, 'rgba(201,162,39,0)']
+    ]);
+    var glow = new THREE.Mesh(
+      new THREE.PlaneGeometry(7.5, 7.5),
+      new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false })
+    );
+    glow.position.set(1.2, 0, -1.2);
+    scene.add(glow);
+
+    // Soft elliptical shadow beneath the bag
+    var shadowTex = radialTexture(0, 128, [
+      [0, 'rgba(40,25,15,0.32)'],
+      [0.6, 'rgba(40,25,15,0.12)'],
+      [1, 'rgba(40,25,15,0)']
+    ]);
+    var shadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.4, 1.5),
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.8 })
+    );
+    shadow.position.set(1.2, -2.35, -0.4);
+    scene.add(shadow);
+
+    // The bag — added once its texture image has real dimensions
+    var bag = null;
+    function addBag() {
+      if (bag || !heroTex.image || !heroTex.image.width) return;
+      bag = planeForTexture(heroTex, 3.1, BAGS[1].photo);
+      bag.renderOrder = 2;
+      scene.add(bag);
+      layoutHero();
+    }
+    onTexLoaded(BAGS[1].photo, addBag); // fires now if already loaded
+
+    // Gold dust, ~250 points
+    var dust = makeGoldPoints(250, 12, 7, 4, 0.07, 0.18);
+    dust.position.set(0.6, 0, 0);
+    scene.add(dust);
+
+    // Mouse parallax (lerped, a few degrees)
+    var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    function onPointer(e) {
+      mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
+    }
+    window.addEventListener('pointermove', onPointer, { passive: true });
+
+    // Desktop: bag sits ~+1.2 right so the HTML headline owns the left.
+    // Narrow/mobile: centre it, smaller, and LOW — below the copy, never behind the text.
+    var heroBaseY = 0;
+    function layoutHero() {
+      var narrow = window.innerWidth < 768;
+      var x = narrow ? 0 : 1.2;
+      if (bag) bag.position.x = x;
+      glow.position.x = x;
+      shadow.position.x = x;
+      heroBaseY = narrow ? -1.65 : 0;
+      glow.position.y = narrow ? heroBaseY : 0;
+      if (bag) bag.position.y = heroBaseY;
+      // Smaller bag on phones so it never crowds the headline
+      if (bag) {
+        var w = narrow ? 1.7 : 3.1;
+        var aspect = (heroTex.image && heroTex.image.width)
+          ? heroTex.image.width / heroTex.image.height : 0.78;
+        bag.scale.set(w / 3.1, (w / aspect) / (3.1 / aspect), 1);
+      }
+    }
+    window.addEventListener('resize', layoutHero);
+
+    var visible = true;
+    if ('IntersectionObserver' in window) {
+      var heroSection = document.getElementById('hero3d') || canvas.parentElement;
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+      }, { threshold: 0 }).observe(heroSection);
+    }
+
+    fitRenderer(renderer, camera);
+
+    var state = {
+      renderer: renderer, scene: scene, camera: camera, bag: null,
+      dust: dust, visible: true, ready: false,
+      get x() { return bag ? bag.position.x : 0; }
+    };
+
+    // Per-frame update; called from the shared rAF loop
+    state.update = function (t) {
+      if (!visible) return; // paused off-screen to save GPU
+      mouse.x += (mouse.tx - mouse.x) * 0.05;
+      mouse.y += (mouse.ty - mouse.y) * 0.05;
+      // Gentle parallax on the whole scene — a few degrees only
+      scene.rotation.y = mouse.x * 0.10;
+      scene.rotation.x = -mouse.y * 0.06;
+      if (bag) {
+        // Slow Y oscillation (always angled — never dead-frontal, so it reads 3D in a still) + vertical float
+        bag.rotation.y = 0.45 + Math.sin(t * 0.4) * 0.35;
+        bag.position.y = heroBaseY + Math.sin(t * 0.8) * 0.12;
+        // Shadow breathes with the float
+        var s = 1 - Math.sin(t * 0.8) * 0.05;
+        shadow.scale.set(s, s, 1);
+        shadow.material.opacity = 0.8 - Math.sin(t * 0.8) * 0.08;
+        if (!state.ready) state.ready = true;
+      }
+      if (dust.material.uniforms.uTime) dust.material.uniforms.uTime.value = t;
+      renderer.render(scene, camera);
+    };
+
+    state.resize = function () { fitRenderer(renderer, camera); layoutHero(); };
+    state._bag = function () { return bag; };
+    // Keep state.bag live for debugging
+    Object.defineProperty(state, 'bag', { get: function () { return bag; } });
+
+    return state;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 2. JOURNEY SCENE — 11 bags on a 3D ring, camera orbits on scroll    */
+  /* ------------------------------------------------------------------ */
+  var journey = null;
+
+  function initJourney() {
+    var canvas = document.getElementById('journeyCanvas');
+    var section = document.getElementById('journey');
+    if (!canvas || !section) return null;
+
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    } catch (e) { return null; }
+    if (!renderer.getContext()) return null;
+    renderer.setClearColor(IVORY, 1); // warm ivory — matches page + fog
+    renderer.outputEncoding = THREE.sRGBEncoding;
+
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(IVORY);
+    scene.fog = new THREE.Fog(IVORY, 14, 28); // distant bags fade into ivory
+
+    var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+    var RING_R = 6.5;   // ring radius
+    var CAM_R = 13;     // camera orbit radius (nearest bag ~6.5 away — fills
+                        // ~60% of frame height at max scale, never overflows)
+    var CAM_H = 1.2;    // camera height
+    var TOTAL_TURN = Math.PI * 2 * 0.9; // almost a full turn over the scroll
+
+    var ringGroup = new THREE.Group();
+    scene.add(ringGroup);
+
+    // One textured plane per bag, evenly spaced on the XZ circle
+    var bags = BAGS.map(function (b, i) {
+      var angle = (i / BAGS.length) * Math.PI * 2;
+      var mesh = planeForTexture(textures[b.photo], 2.0, b.photo);
+      mesh.position.set(Math.sin(angle) * RING_R, 0, Math.cos(angle) * RING_R);
+      mesh.renderOrder = 2;
+      mesh.userData.angle = angle;
+      mesh.userData.baseY = 0;
+      ringGroup.add(mesh);
+      return mesh;
+    });
+
+    // Gold dust, 150 points, spread across the ring volume
+    var dust = makeGoldPoints(150, 16, 7, 16, 0.06, 0.15);
+    scene.add(dust);
+
+    // Labels: group 0 → 0–0.33, group 1 → 0.33–0.66, group 2 → 0.66–1
+    var labels = Array.prototype.slice.call(
+      document.querySelectorAll('.journey-label')
+    );
+    function setLabels(progress) {
+      labels.forEach(function (el) {
+        var g = parseInt(el.getAttribute('data-group') || '0', 10);
+        var on = (g === 0 && progress < 0.33) ||
+                 (g === 1 && progress >= 0.33 && progress < 0.66) ||
+                 (g === 2 && progress >= 0.66);
+        el.classList.toggle('on', on);
+        el.style.opacity = on ? '1' : '0';
+      });
+    }
+
+    var progress = 0;
+    var visible = true;
+    var scrollReady = false;
+
+    // GSAP ScrollTrigger (preferred) — scrubbed orbit
+    var useGsap = false;
+    try {
+      if (window.gsap && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        window.ScrollTrigger.create({
+          trigger: '#journey',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1,
+          onUpdate: function (self) { progress = clamp(self.progress, 0, 1); }
+        });
+        useGsap = true;
+        scrollReady = true;
+      }
+    } catch (e) { useGsap = false; }
+
+    // Fallback: plain scroll listener from the section's bounding rect
+    if (!useGsap) {
+      var onScroll = function () {
+        var rect = section.getBoundingClientRect();
+        var total = rect.height - window.innerHeight;
+        progress = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+      scrollReady = true;
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+      }, { threshold: 0 }).observe(section);
+    }
+
+    fitRenderer(renderer, camera);
+
+    var state = {
+      renderer: renderer, scene: scene, camera: camera,
+      progress: 0, cameraAngle: 0, visible: true, ready: false,
+      bags: bags, labels: labels
+    };
+
+    state.update = function (t) {
+      if (!visible) return;
+      // Orbit: θ sweeps almost a full turn as progress goes 0 → 1
+      var theta = progress * TOTAL_TURN;
+      state.progress = progress;
+      state.cameraAngle = theta;
+      camera.position.set(Math.sin(theta) * CAM_R, CAM_H, Math.cos(theta) * CAM_R);
+      camera.lookAt(0, 0, 0);
+
+      // Each bag faces the camera and grows as it nears it
+      for (var i = 0; i < bags.length; i++) {
+        var m = bags[i];
+        m.lookAt(camera.position);
+        var d = angleDiff(m.userData.angle, theta);
+        var near = 1 - smoothstep(0, 1.2, d); // 1 when closest, 0 when far
+        var s = 1 + 0.35 * near;
+        m.scale.set(s, s, 1);
+        // Nearest bag lifts a touch, for a gentle "spotlight" feel
+        m.position.y = near * 0.25 + Math.sin(t * 0.7 + i) * 0.05;
+      }
+
+      setLabels(progress);
+      if (dust.material.uniforms.uTime) dust.material.uniforms.uTime.value = t;
+      renderer.render(scene, camera);
+      state.ready = true;
+    };
+
+    state.resize = function () { fitRenderer(renderer, camera); };
+    return state;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 3. Boot + shared render loop                                         */
+  /* ------------------------------------------------------------------ */
+  function boot() {
+    try { hero = initHero(); } catch (e) { hero = null; }
+    try { journey = initJourney(); } catch (e) { journey = null; }
+
+    window.ZUNIA3D = { hero: hero, journey: journey };
+
+    // Journey starts once ALL textures are in; hero starts on pr8 alone.
+    // (Meshes were built from the texture objects already — they pop in
+    // as each image arrives; the loop below simply starts rendering.)
+    var clock = new THREE.Clock();
+    var started = false;
+
+    function loop() {
+      requestAnimationFrame(loop);
+      var t = reducedMotion ? 0 : clock.getElapsedTime();
+      if (hero) { try { hero.update(t); } catch (e) {} }
+      if (journey) { try { journey.update(t); } catch (e) {} }
+      started = true;
+    }
+
+    // Wait for the hero texture before first frame so the hero is never
+    // an empty canvas; journey textures stream in behind it.
+    function startWhenHeroReady() {
+      onTexLoaded(BAGS[1].photo, function () { if (!started) loop(); });
+      // Safety net: never hang if the image errors / never arrives
+      setTimeout(function () { if (!started) loop(); }, 4000);
+    }
+    startWhenHeroReady();
+
+    // Resize: ResizeObserver on each canvas's parent, plus window resize
+    function onResize() {
+      if (hero) { try { hero.resize(); } catch (e) {} }
+      if (journey) { try { journey.resize(); } catch (e) {} }
+    }
+    window.addEventListener('resize', onResize);
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(onResize);
+      if (hero) ro.observe(hero.renderer.domElement.parentElement);
+      if (journey) ro.observe(journey.renderer.domElement.parentElement);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+
+</script>
+
+<script>
+/* ============ PAGE JS (runs after the 3D scene script) ============ */
+var WA_NUMBER = '923209020941';
+/* PRODUCTS = ZUNIA_BAGS + the short name used in the WhatsApp message (parenthetical dropped). */
+var PRODUCTS = (window.ZUNIA_BAGS || []).map(function(b){
+  return {
+    code: b.code, name: b.name.replace(/\s*\([^)]*\)\s*$/, ''), display: b.name,
+    photo: b.photo, cat: b.cat, catLabel: b.catLabel
+  };
+});
 /* Swatch filters match the ring page exactly; they are previews of the same photo. */
 var SWATCHES = [
   { name:'Original',  filter:'none',                                                       hex:'#F9F2E9' },
@@ -350,16 +898,32 @@ function waLink(p){
 }
 function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-/* ============ RENDER: collection rail ============ */
-(function renderRail(){
-  var host = document.getElementById('railItems');
+/* ============ WEBGL / SCENE FALLBACK ============ */
+function webglAvailable(){
+  try {
+    var c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+  } catch (e) { return false; }
+}
+function applyFallback(){
+  /* No WebGL, or the 3D scene never initialised (window.ZUNIA3D set by zunia-3d.js):
+     hide canvases, show the hero photo + the static 11-bag strip in the journey. */
+  var sceneOk = !!(window.ZUNIA3D && window.ZUNIA3D.hero);
+  if (!webglAvailable() || !sceneOk) {
+    document.documentElement.classList.add('no-webgl');
+  }
+}
+if (!webglAvailable()) { applyFallback(); }
+else if (document.readyState === 'complete') { setTimeout(applyFallback, 500); }
+else { window.addEventListener('load', function(){ setTimeout(applyFallback, 500); }); }
+
+/* ============ RENDER: journey static strip (no-WebGL fallback) ============ */
+(function renderJourneyStatic(){
+  var host = document.getElementById('journeyStaticRow');
   if(!host) return;
   host.innerHTML = PRODUCTS.map(function(p){
-    return '<a class="rail-item" href="' + waLink(p) + '" target="_blank" rel="noopener" aria-label="Order ' + esc(p.display) + ' on WhatsApp">' +
-      '<span class="rail-thread"></span>' +
-      '<img src="' + p.photo + '" alt="' + esc(p.display) + '" loading="lazy">' +
-      '<span class="rail-code">' + p.code + '</span>' +
-      '<span class="rail-name">' + esc(p.display) + '</span></a>';
+    return '<div class="strip-item"><img src="' + p.photo + '" alt="' + esc(p.display) + '" loading="lazy">' +
+      '<span>' + p.code + '</span><em>' + esc(p.display) + '</em></div>';
   }).join('');
 })();
 
@@ -415,17 +979,36 @@ function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/
   });
 })();
 
+/* ============ JOURNEY PROGRESS BAR (scroll-driven, no GSAP needed) ============ */
+(function journeyProgress(){
+  var section = document.getElementById('journey');
+  var fill = document.getElementById('journeyProgressFill');
+  if (!section || !fill) return;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var rect = section.getBoundingClientRect();
+    var total = rect.height - window.innerHeight;
+    var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+    fill.style.width = (p * 100).toFixed(1) + '%';
+  }
+  function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+
 /* ============ GSAP ENTRANCE + SCROLL REVEALS (guarded) ============ */
 (function motion(){
   if (typeof gsap === 'undefined') return; /* page still reads fine without animation */
   try {
-    gsap.from('.hero h1', { opacity:0, y:26, duration:1.1, ease:'power3.out', delay:.15 });
-    gsap.from('.hero .tagline, .hero .lede', { opacity:0, y:18, duration:.9, ease:'power3.out', delay:.45, stagger:.12 });
-    gsap.from('.hero-stage', { opacity:0, y:34, scale:.97, duration:1.2, ease:'power3.out', delay:.6 });
+    gsap.from('.hero-overlay h1', { opacity:0, y:26, duration:1.1, ease:'power3.out', delay:.15 });
+    gsap.from('.hero-overlay .tagline, .hero-overlay .lede', { opacity:0, y:18, duration:.9, ease:'power3.out', delay:.45, stagger:.12 });
     gsap.from('.hero-cta, .hero-note', { opacity:0, y:14, duration:.8, ease:'power3.out', delay:1.0, stagger:.1 });
+    gsap.from('.hero-scroll', { opacity:0, duration:.8, delay:1.4 });
     if (typeof ScrollTrigger !== 'undefined') {
       gsap.registerPlugin(ScrollTrigger);
-      gsap.utils.toArray('.strip-card, .rail-item, .fact, .card').forEach(function(el, i){
+      gsap.utils.toArray('.fact, .card').forEach(function(el, i){
         gsap.from(el, {
           opacity:0, y:26, duration:.7, ease:'power3.out', delay:(i % 4) * .06,
           scrollTrigger:{ trigger: el, start:'top 88%', once:true }
