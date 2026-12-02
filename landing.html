@@ -1,1022 +1,1392 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZUNIA — Carried in gold light.</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZUNIA &mdash; Carried in gold light.</title>
 <meta name="description" content="ZUNIA luxury handbags. Eleven silhouettes, one standard. Order on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="cutouts-web/pr8.png" fetchpriority="high">
-<!-- 3D stack: Three.js r128 UMD, then GSAP + ScrollTrigger (all guarded — page works without them) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@200;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#F9F2E9; --gold:#B08D57; --ink:#3E3A3C; --muted:#716D71; --line:#E6D9D2;
-    --espresso:#3E2F2F; --black:#1A1A1A; --champagne:#F3E6D3; --white:#FFFDF9;
-    --wa:#25D366;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  img{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none}
-  .serif{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-  .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
-  .section{padding:96px 0}
-  .section-head{text-align:center;margin-bottom:56px}
-  .section-head h2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.08;color:var(--espresso);margin:14px 0 10px}
-  .section-head p{color:var(--muted);font-size:15px;max-width:560px;margin:0 auto;line-height:1.7}
-
-  /* ---------- NAV ---------- */
-  header{position:sticky;top:0;z-index:50;background:rgba(249,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .wordmark{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:28px;letter-spacing:.34em;color:var(--espresso);padding-left:2px}
-  .nav-links{display:flex;gap:34px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
-  .nav-links a{color:var(--ink);padding:6px 0;border-bottom:1px solid transparent;transition:border-color .25s,color .25s}
-  .nav-links a:hover{color:var(--gold);border-bottom-color:var(--gold)}
-  .nav-wa{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#fff;font-weight:600;font-size:13.5px;padding:11px 20px;border-radius:999px;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(37,211,102,.28)}
-  .nav-wa:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(37,211,102,.36)}
-  .nav-wa svg{width:17px;height:17px;fill:#fff}
-
-  /* ---------- HERO 3D ---------- */
-  .hero3d{position:relative;height:calc(100vh - 68px);height:calc(100svh - 68px);min-height:560px;background:linear-gradient(180deg,#F3E6D3 0%,#F8EBDB 46%,#F9F2E9 100%);overflow:hidden}
-  #heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-  .hero-fallback{display:none;position:absolute;z-index:1;right:5vw;top:50%;transform:translateY(-50%);height:min(72vh,640px);max-width:46vw;object-fit:contain;filter:drop-shadow(0 26px 28px rgba(62,47,47,.20))}
-  .hero-overlay{position:relative;z-index:2;height:100%;max-width:1240px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;justify-content:center}
-  .hero-copy{max-width:560px}
-  .hero-overlay .eyebrow{font-size:12px}
-  .hero-overlay h1{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(46px,6.4vw,78px);line-height:1.02;color:var(--espresso);margin:12px 0 6px}
-  .hero-overlay .tagline{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(20px,2.6vw,27px);color:var(--gold);margin-bottom:10px}
-  .hero-overlay .lede{color:var(--muted);font-size:15.5px;line-height:1.75;max-width:520px;margin-bottom:22px}
-  .hero-cta{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-  .btn-dark{display:inline-block;background:var(--espresso);color:#F9F2E9;font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:17px 34px;border-radius:999px;transition:background .25s,transform .2s}
-  .btn-dark:hover{background:var(--black);transform:translateY(-1px)}
-  .link-wa{font-weight:600;font-size:14px;color:var(--espresso);border-bottom:1px solid var(--gold);padding-bottom:2px;transition:color .2s}
-  .link-wa:hover{color:var(--gold)}
-  .hero-note{margin-top:18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-  .hero-scroll{position:absolute;z-index:2;bottom:24px;left:50%;transform:translateX(-50%);text-align:center;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .hero-scroll .scroll-line{display:block;width:1px;height:34px;margin:8px auto 0;background:var(--gold);transform-origin:top;animation:scrolldrip 1.8s ease-in-out infinite}
-  @keyframes scrolldrip{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-
-  /* ---------- JOURNEY (pinned 3D scroll) ---------- */
-  #journey{height:400vh;position:relative;background:var(--bg)}
-  .journey-sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:linear-gradient(180deg,#F9F2E9 0%,#F6EAD8 50%,#F9F2E9 100%)}
-  #journeyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-  .journey-labels{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none}
-  .journey-label{position:absolute;left:0;right:0;top:11vh;text-align:center;padding:0 24px;opacity:0;transition:opacity .35s ease}
-  .journey-label.visible{opacity:1}
-  .journey-label .eyebrow{font-size:12px;text-shadow:0 1px 14px rgba(249,242,233,.95)}
-  .journey-label h2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(34px,4.6vw,58px);line-height:1.08;color:var(--espresso);margin-top:12px;text-shadow:0 2px 28px rgba(249,242,233,.95),0 1px 3px rgba(249,242,233,.9)}
-  .journey-progress{position:absolute;z-index:2;bottom:30px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
-  .journey-progress .jp-text{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .journey-progress .jp-track{width:min(220px,60vw);height:2px;background:var(--line);margin:10px auto 0;border-radius:2px;overflow:hidden}
-  .journey-progress .jp-fill{display:block;height:100%;width:0%;background:var(--gold)}
-  /* no-WebGL static strip: hidden unless the html.no-webgl fallback kicks in */
-  .journey-static{display:none}
-  html.no-webgl .journey-static{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;height:100%;padding:32px 24px}
-  .journey-static .strip-row{display:flex;gap:14px;overflow-x:auto;max-width:100%;padding:6px 4px 14px;-webkit-overflow-scrolling:touch}
-  .journey-static .strip-item{flex:0 0 150px;text-align:center}
-  .journey-static .strip-item img{width:100%;height:180px;object-fit:contain}
-  .journey-static .strip-item span{display:block;font-size:10.5px;letter-spacing:.22em;color:var(--gold);font-weight:600;margin-top:6px}
-  .journey-static .strip-item em{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;font-size:16px;color:var(--espresso);margin-top:2px}
-
-  /* ---------- NO-WEBGL FALLBACK ---------- */
-  html.no-webgl #heroCanvas,
-  html.no-webgl #journeyCanvas{display:none}
-  html.no-webgl .hero-fallback{display:block}
-  html.no-webgl .journey-labels,
-  html.no-webgl .journey-progress{display:none}
-
-  /* ---------- OUR CRAFT ---------- */
-  .craft-dark{background:var(--espresso);color:#F5EDE3;text-align:center;padding:96px 24px}
-  .craft-dark .eyebrow{color:#C9A86A}
-  .craft-title{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.04;margin:16px 0 22px}
-  .craft-title .t-thin{display:block;font-weight:400;font-size:clamp(30px,4vw,46px);letter-spacing:.42em;color:#E9DCC8;text-indent:.42em}
-  .craft-title .t-bold{display:block;font-weight:700;font-size:clamp(54px,8vw,92px);letter-spacing:.10em;color:#F5EDE3}
-  .craft-dark p{max-width:600px;margin:0 auto;font-size:15.5px;line-height:1.85;color:#D8CBB6}
-  .craft-dark p + p{margin-top:12px}
-  .craft-facts{background:var(--bg);padding:64px 0}
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .fact{background:#fff;border:1px solid var(--line);border-radius:4px;padding:30px 26px;text-align:center}
-  .fact .f-num{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:30px;color:var(--gold)}
-  .fact h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;color:var(--espresso);margin:8px 0 8px}
-  .fact p{font-size:13.5px;line-height:1.7;color:var(--muted)}
-
-  /* ---------- COLLECTION GRID ---------- */
-  .filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-  .filter-btn{border:1px solid var(--line);background:#fff;color:var(--ink);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:11px 24px;border-radius:999px;cursor:pointer;transition:all .25s}
-  .filter-btn:hover{border-color:var(--gold);color:var(--gold)}
-  .filter-btn.active{background:var(--espresso);border-color:var(--espresso);color:#F9F2E9}
-  .swatch-note{text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:40px}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
-  .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(62,47,47,.10)}
-  .card.hidden{display:none}
-  .card-img{background:linear-gradient(180deg,#FBF7F0,#F6EEE1);padding:26px 20px 10px}
-  .card-img img{width:100%;height:230px;object-fit:contain;transition:filter .3s}
-  .card-body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
-  .card-code{font-size:10.5px;letter-spacing:.24em;color:var(--gold);font-weight:600}
-  .card-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;line-height:1.2;color:var(--espresso);margin:5px 0 2px}
-  .card-cat{font-size:12px;color:var(--muted);letter-spacing:.06em}
-  .swatches{display:flex;align-items:center;gap:9px;margin:14px 0 4px}
-  .sw{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;transition:transform .2s,box-shadow .2s}
-  .sw:hover{transform:scale(1.15)}
-  .sw.active{box-shadow:0 0 0 2px var(--gold)}
-  .sw-label{font-size:11.5px;color:var(--muted);margin-left:2px}
-  .card .btn-wa{margin-top:auto;display:block;text-align:center;background:var(--wa);color:#fff;font-weight:600;font-size:13.5px;padding:13px 10px;border-radius:999px;margin-top:16px;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 14px rgba(37,211,102,.25)}
-  .card .btn-wa:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(37,211,102,.35)}
-
-  /* ---------- FOOTER ---------- */
-  footer{background:var(--espresso);color:#E9DCC8;padding:64px 0 34px}
-  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
-  .foot-brand .wordmark{color:#F5EDE3}
-  .foot-brand p{margin-top:12px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;color:#C9A86A}
-  .foot-col h4{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#C9A86A;margin-bottom:14px}
-  .foot-col a,.foot-col p{display:block;font-size:14px;line-height:2;color:#E9DCC8}
-  .foot-col a:hover{color:#fff}
-  .foot-base{border-top:1px solid rgba(233,220,200,.18);margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#B9A98F}
-
-  /* ---------- FLOATING WHATSAPP ---------- */
-  .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.45);transition:transform .2s}
-  .wa-float:hover{transform:scale(1.07)}
-  .wa-float svg{width:30px;height:30px;fill:#fff}
-  .wa-float::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(37,211,102,.5);animation:pulse 2.4s ease-out infinite}
-  @keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width:1020px){
-    .grid{grid-template-columns:repeat(3,1fr)}
-    .facts{grid-template-columns:1fr;max-width:520px;margin:0 auto}
-  }
-  @media (max-width:820px){
-    .section{padding:72px 0}
-    .nav-links{display:none}
-    .grid{grid-template-columns:repeat(2,1fr)}
-  }
-  @media (max-width:640px){
-    .grid{grid-template-columns:1fr}
-    .hero-overlay{justify-content:flex-start;text-align:center;padding-top:44px}
-    .hero-copy{max-width:100%}
-    .hero-overlay .lede{margin-left:auto;margin-right:auto}
-    .hero-cta{justify-content:center}
-    /* fallback bag sits BELOW the copy on mobile, never behind the text */
-    .hero-fallback{top:auto;bottom:6px;right:50%;transform:translateX(50%);max-width:82vw;height:min(32vh,260px);opacity:1}
-    .hero-scroll{display:none} /* bag occupies the hero foot on mobile; CTA already signals scroll */
-    .nav-wa{padding:10px 15px;font-size:12.5px}
-    .wordmark{font-size:24px}
-    .card-img img{height:250px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .hero-scroll .scroll-line{animation:none}
-    .wa-float::after{animation:none}
-    html{scroll-behavior:auto}
-  }
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{background:#F9F2E9;font-family:Inter,system-ui,sans-serif}
+.zf-footer{background:#3E2F2F;color:#F9F2E9;padding:56px 46px 48px;text-align:center}
+.zf-foot-inner{max-width:720px;margin:0 auto}
+.zf-foot-word{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;letter-spacing:.34em;display:block}
+.zf-foot-tag{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;color:#B08D57;display:block;margin-top:6px}
+.zf-foot-line{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;margin:22px 0 0;color:#F9F2E9}
+.zf-foot-wa{display:inline-block;margin-top:26px;background:#25D366;color:#fff;font-weight:600;font-size:15px;letter-spacing:.04em;text-decoration:none;padding:15px 30px;border-radius:999px}
+.zf-foot-note{font-size:12.5px;color:#C9BFAF;margin:20px 0 0;line-height:1.6}
+@media (max-width:820px){.zf-footer{padding:44px 20px 40px}.zf-foot-word{font-size:22px}.zf-foot-line{font-size:19px}}
 </style>
 </head>
 <body>
-
-<!-- ============ NAV ============ -->
-<header>
-  <div class="wrap nav">
-    <a class="wordmark" href="#hero3d">ZUNIA</a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#collection">Collection</a>
-      <a href="#craft">Our Craft</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="nav-wa" href="https://wa.me/923209020941" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-      Order on WhatsApp
-    </a>
-  </div>
-</header>
-
-<!-- ============ HERO 3D ============ -->
-<section class="hero3d" id="hero3d">
-  <canvas id="heroCanvas" aria-hidden="true"></canvas>
-  <img class="hero-fallback" src="cutouts-web/pr8.png" alt="ZUNIA-02 Blush Pink Handbag">
-  <div class="hero-overlay">
-    <div class="hero-copy">
-      <p class="eyebrow">New Collection &nbsp;·&nbsp; Eleven Silhouettes</p>
-      <h1>Beyond The<br>Everyday</h1>
-      <p class="tagline">Carried in gold light.</p>
-      <p class="lede">Eleven hand-finished silhouettes in full-grain leather and gold hardware — made to be carried, every day, everywhere.</p>
-      <div class="hero-cta">
-        <a class="btn-dark" href="#collection">Shop the Collection</a>
-        <a class="link-wa" href="https://wa.me/923209020941" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
+<!-- SECTION: HERO START -->
+<style>
+.zh-page{--zh-u:min(calc(100vw/1600),calc(100vh/900));--zh-ink:#3E3A3C;--zh-mid:#716D71;--zh-dim:#A79B8E;--zh-line:#E6D9D2;--zh-gold:#B08D57;--zh-ivory:#F9F2E9;--zh-espresso:#3E2F2F;--zh-rail:#f6efe4}
+.zh-page *{box-sizing:border-box;margin:0;padding:0}
+.zh-page{height:100svh;min-height:520px;display:grid;grid-template-rows:auto 1fr;background:#fff;font-family:Inter,system-ui,sans-serif;color:var(--zh-ink);-webkit-font-smoothing:antialiased}
+.zh-page a{color:inherit;text-decoration:none}
+.zh-page button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.zh-page ul{list-style:none}
+.zh-wide{font-family:'Cormorant Garamond',Georgia,serif;text-transform:uppercase}
+.zh-header{position:relative;z-index:5;background:#fff;padding:calc(20*var(--zh-u)) calc(46*var(--zh-u)) calc(15*var(--zh-u))}
+.zh-r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.zh-brand{font-size:calc(15.5*var(--zh-u));font-weight:600;letter-spacing:.2em}
+.zh-tabs{display:flex;gap:calc(48*var(--zh-u));font-size:calc(14.5*var(--zh-u));font-weight:500;letter-spacing:.14em;color:var(--zh-dim)}
+.zh-tabs a{transition:color .25s}
+.zh-tabs a:hover,.zh-tabs .zh-on{color:var(--zh-ink)}
+.zh-acct{justify-self:end;display:flex;align-items:center;gap:calc(22*var(--zh-u));font-size:calc(9.5*var(--zh-u));font-weight:500;letter-spacing:.12em}
+.zh-acct svg{width:calc(17*var(--zh-u));height:calc(17*var(--zh-u));fill:none;stroke:currentColor;stroke-width:1.5}
+.zh-r2{display:flex;justify-content:center;gap:calc(60*var(--zh-u));margin-top:calc(17*var(--zh-u));font-size:calc(9.5*var(--zh-u));font-weight:500;letter-spacing:.14em}
+.zh-r2 a{transition:color .2s}.zh-r2 a:hover{color:var(--zh-mid)}
+.zh-main{position:relative;display:grid;grid-template-columns:1fr calc(372*var(--zh-u));min-height:0}
+.zh-stage{position:relative;overflow:hidden;min-width:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:none;
+  background:linear-gradient(transparent 60%,rgba(255,255,255,.72) 100%),linear-gradient(90deg,#faf6ef 0%,#f3e9d8 38%,#f7efe2 62%,#fbf8f1 100%)}
+.zh-line{position:absolute;inset:0}
+.zh-m{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter;cursor:none}
+.zh-m img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-drag:none}
+.zh-m:before{content:"";position:absolute;left:8%;right:8%;bottom:-1.6%;height:3.6%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,85,105,.24),transparent)}
+.zh-intro{position:absolute;z-index:2;left:calc(46*var(--zh-u));top:calc(36*var(--zh-u));width:calc(390*var(--zh-u));pointer-events:none}
+.zh-intro h2{font-weight:600;font-style:italic;font-size:calc(22*var(--zh-u));line-height:1.2;letter-spacing:.16em;white-space:nowrap}
+.zh-intro p{margin-top:calc(16*var(--zh-u));font-size:calc(14*var(--zh-u));line-height:1.62;letter-spacing:.012em;color:var(--zh-mid)}
+.zh-tag{position:absolute;z-index:2;left:calc(46*var(--zh-u));bottom:calc(44*var(--zh-u))}
+.zh-look{display:flex;font-size:calc(29*var(--zh-u));font-weight:600;line-height:calc(38*var(--zh-u));letter-spacing:.14em;gap:.5em;pointer-events:none}
+.zh-win{height:calc(38*var(--zh-u));overflow:hidden}
+.zh-roll{display:block;will-change:transform}
+.zh-roll b{display:block;font-weight:600;height:calc(38*var(--zh-u))}
+.zh-shop{display:inline-block;margin-top:calc(13*var(--zh-u));font-size:calc(9.5*var(--zh-u));font-weight:500;letter-spacing:.14em;padding-bottom:calc(4*var(--zh-u));border-bottom:1px solid currentColor}
+.zh-cue{position:absolute;z-index:2;left:50%;bottom:calc(14*var(--zh-u));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:calc(6*var(--zh-u));font-size:calc(9.5*var(--zh-u));font-weight:500;letter-spacing:.14em;color:var(--zh-mid)}
+.zh-cue svg{width:calc(12*var(--zh-u));height:calc(8*var(--zh-u));animation:zh-bob 2.2s ease-in-out infinite}
+@keyframes zh-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.zh-ring{position:absolute;z-index:4;left:0;top:0;width:calc(46*var(--zh-u));height:calc(46*var(--zh-u));margin:calc(-23*var(--zh-u)) 0 0 calc(-23*var(--zh-u));border:calc(2.5*var(--zh-u)) solid #3E3A3C;border-radius:99px;pointer-events:none;opacity:0;transition:width .22s cubic-bezier(.2,.8,.2,1),height .22s cubic-bezier(.2,.8,.2,1),margin .22s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.zh-ring.zh-show{opacity:1}
+.zh-ring.zh-drag{width:calc(84*var(--zh-u));height:calc(34*var(--zh-u));margin:calc(-17*var(--zh-u)) 0 0 calc(-42*var(--zh-u))}
+.zh-rail{position:relative;overflow:hidden;background:var(--zh-rail);min-height:0}
+.zh-card{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;padding:calc(18*var(--zh-u)) calc(24*var(--zh-u)) calc(18*var(--zh-u));will-change:transform;background:var(--zh-rail)}
+.zh-card.zh-alt{background:#fff}
+.zh-fav{position:absolute;left:calc(22*var(--zh-u));top:calc(18*var(--zh-u));width:calc(22*var(--zh-u));height:calc(22*var(--zh-u));z-index:1;color:var(--zh-ink)}
+.zh-fav svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;transition:fill .2s}
+.zh-fav[aria-pressed=true] svg{fill:#d8a7a0;stroke:#b98179}
+.zh-shot{flex:1;min-height:0;display:block}
+.zh-shot img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-drag:none}
+.zh-shot img.zh-sw-black{filter:grayscale(.9) brightness(.55) contrast(1.08)}
+.zh-meta{display:grid;grid-template-columns:1fr auto;align-items:end;margin-top:calc(8*var(--zh-u))}
+.zh-meta h3{font-weight:600;font-size:calc(9.5*var(--zh-u));letter-spacing:.14em}
+.zh-meta span{display:block;grid-column:1;margin-top:calc(6*var(--zh-u));font-size:calc(12.5*var(--zh-u));color:var(--zh-mid);letter-spacing:.03em}
+.zh-add{grid-column:2;grid-row:1/3;width:calc(26*var(--zh-u));height:calc(26*var(--zh-u));position:relative;transition:transform .2s}
+.zh-add:before,.zh-add:after{content:"";position:absolute;left:50%;top:50%;width:calc(15*var(--zh-u));height:1.5px;margin:-.75px 0 0 calc(-7.5*var(--zh-u));background:var(--zh-ink);transition:background .2s}
+.zh-add:after{transform:rotate(90deg)}
+.zh-add:hover{transform:rotate(90deg)}
+.zh-add:hover:before,.zh-add:hover:after,.zh-add:focus-visible:before,.zh-add:focus-visible:after{background:#25D366}
+.zh-wait{position:fixed;inset:0;z-index:9;background:#f6efe4;transition:opacity .5s;pointer-events:none}
+.zh-wait.zh-gone{opacity:0}
+.zh-page button:focus-visible,.zh-page a:focus-visible{outline:2px solid var(--zh-ink);outline-offset:3px}
+@media (max-width:820px){
+  .zh-page{--zh-u:1px}
+  .zh-header{padding:14px 16px 12px}
+  .zh-r1{grid-template-columns:1fr auto}
+  .zh-tabs,.zh-r2,.zh-acct>a:not(:first-child){display:none}
+  .zh-brand{font-size:14px}
+  .zh-main{grid-template-columns:1fr;grid-template-rows:1fr 190px}
+  .zh-stage{cursor:auto}.zh-m{cursor:auto}.zh-ring{display:none}
+  .zh-intro{left:16px;top:18px;width:calc(100% - 32px)}
+  .zh-intro h2{font-size:17px}
+  .zh-intro p{display:none}
+  .zh-tag{left:16px;bottom:18px}
+  .zh-look{font-size:22px;line-height:30px}.zh-win,.zh-roll b{height:30px}
+  .zh-cue{display:none}
+  .zh-card{width:160px;height:100%;padding:12px}
+  .zh-fav{left:10px;top:10px}
+}
+</style>
+<div class="zh-page">
+  <header class="zh-header">
+    <div class="zh-r1">
+      <a class="zh-brand zh-wide" href="#" aria-label="ZUNIA">ZUNIA</a>
+      <nav class="zh-tabs zh-wide" aria-label="Sections"><a class="zh-on" href="#" aria-current="page">Runway</a><a href="#">The Collection</a><a href="#">Totes</a><a href="#">Handbags</a></nav>
+      <div class="zh-acct zh-wide">
+        <a href="https://wa.me/923209020941?text=Hello%20ZUNIA!%20I%20would%20like%20to%20know%20more%20about%20your%20handbags." target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#" aria-hidden="true" tabindex="-1" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+        <a href="#" aria-hidden="true" tabindex="-1" aria-label="Saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/></svg></a>
+        <a href="#" aria-hidden="true" tabindex="-1" aria-label="Bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></a>
       </div>
-      <p class="hero-note">ZUNIA-02 · Blush Pink Handbag</p>
     </div>
+    <nav class="zh-r2 zh-wide" aria-label="Departments"><a href="#">Collections</a><a href="#rail-section">Totes</a><a href="#rail-section">Handbags</a><a href="#">Our Craft</a><a href="#">Lookbook</a><a href="#">Contact</a></nav>
+  </header>
+  <main class="zh-main">
+    <section class="zh-stage" id="zh-stage" aria-label="Runway looks. Drag, scroll or use the arrow keys to change look." tabindex="0">
+      <div class="zh-line" id="zh-line"></div>
+      <div class="zh-intro">
+        <h2 class="zh-wide">Carried in gold light.</h2>
+        <p>Eleven silhouettes, one standard. Handcrafted handbags in champagne gold light — each one made to be carried, and ordered on WhatsApp.</p>
+      </div>
+      <div class="zh-tag">
+        <div class="zh-look zh-wide" aria-live="polite"><span>Look</span><span class="zh-win"><span class="zh-roll" id="zh-roll"></span></span></div>
+        <a class="zh-shop zh-wide" id="zh-shop" href="https://wa.me/923209020941" target="_blank" rel="noopener">Shop the look</a>
+      </div>
+      <a class="zh-cue zh-wide" href="#rail-section"><span>Scroll</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <div class="zh-ring" id="zh-ring"></div>
+    </section>
+    <aside class="zh-rail" id="zh-rail" aria-label="Pieces in this look"></aside>
+  </main>
+</div>
+<div class="zh-wait" id="zh-wait"></div>
+<script>
+(function(){
+'use strict';
+var IMG='cutouts-web/';
+var WA='923209020941';
+var LOOKS=[
+  {file:'pr8.png', r:492/640, code:'ZUNIA-02', name:'Blush Pink Handbag', cat:'Structured handbag \u00b7 Everyday collection'},
+  {file:'pr1.png', r:447/640, code:'ZUNIA-01', name:'Mirror Work Tote', cat:'Embroidered tote \u00b7 Signature collection'},
+  {file:'pr9.png', r:527/640, code:'ZUNIA-04', name:'White Leather Handbag', cat:'Structured handbag \u00b7 Signature collection'},
+  {file:'pr10.png', r:516/640, code:'ZUNIA-06', name:'Taupe Bow Handbag', cat:'Structured handbag \u00b7 Everyday collection'},
+  {file:'pr7.png', r:470/640, code:'ZUNIA-10', name:'Black Floral Tote', cat:'Embroidered tote \u00b7 Signature collection'},
+  {file:'pr66.png', r:486/640, code:'ZUNIA-11', name:'Woven Stripe Tote', cat:'Embroidered tote \u00b7 Signature collection'}
+];
+var VARIANTS=[
+  {label:'Original', cls:''},
+  {label:'Black', cls:' zh-sw-black'}
+];
+function waLink(bag,variant){
+  var msg=['Hello ZUNIA! I would like to order:','Product: '+bag.name,'Colour: '+variant,'Code: '+bag.code,'Category: '+bag.cat,'Photo: cutouts-web/'+bag.file,'Please share its price, availability and delivery details.'].join('\n');
+  return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+}
+var KX=[1.2,.744,.496,.346,.235,.15,.085],KF=[1.14,.89,.777,.704,.651,.616,.59],KH=[1.18,.832,.574,.436,.334,.258,.19],
+    KB=[0,0,1.5,4,8,12,17],KO=[1,1,1,1,.86,.5,0];
+var N=LOOKS.length,FIRST=1;
+var $=function(id){return document.getElementById(id)};
+var calm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+var stage=$('zh-stage'),rail=$('zh-rail'),ring=$('zh-ring'),roll=$('zh-roll'),line=$('zh-line'),shop=$('zh-shop');
+var wrap=function(x,n){return ((x%n)+n)%n};
+var clamp=function(x,a,b){return Math.min(b,Math.max(a,x))};
+var people=LOOKS.map(function(bag,i){
+  var e=document.createElement('div');e.className='zh-m';e.dataset.i=i;
+  var img=document.createElement('img');img.src=IMG+bag.file;img.alt=bag.name;img.draggable=false;e.append(img);line.append(e);
+  return {e:e,r:bag.r,f:'',o:''};
+});
+var cards=[];
+LOOKS.forEach(function(bag,li){
+  VARIANTS.forEach(function(v,vi){
+    var i=li*2+vi;
+    var e=document.createElement('article');e.className='zh-card'+(i%2?' zh-alt':'');
+    e.innerHTML='<button class="zh-fav" aria-pressed="false" aria-label="Save '+bag.name+'"><svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.600 4.600 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/></svg></button><span class="zh-shot"><img draggable="false" class="'+v.cls.trim()+'" src="'+IMG+bag.file+'" alt="'+bag.name+' \u2014 '+v.label+'"></span><div class="zh-meta"><h3 class="zh-wide">'+bag.name+'</h3><span>'+v.label+(v.label==='Black'?' \u2014 preview':'')+'</span><a class="zh-add" href="'+waLink(bag,v.label)+'" target="_blank" rel="noopener" aria-label="Order '+bag.name+' ('+v.label+') on WhatsApp"></a></div>';
+    rail.append(e);cards.push(e);
+  });
+});
+for(var i=0;i<=N;i++){var b=document.createElement('b');b.textContent=String(FIRST+i%N).padStart(2,'0');roll.append(b)}
+rail.addEventListener('click',function(e){
+  var f=e.target.closest('.zh-fav');if(f)f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')!=='true');
+});
+var W=0,H=0,base=0,cardS=0,side=false,dirty=true,p=0,target=0,last=0,curFront=-1;
+function size(){
+  W=stage.clientWidth;H=stage.clientHeight;base=H*1.2;side=window.innerWidth<=820;
+  people.forEach(function(m){m.e.style.width=base*m.r+'px';m.e.style.height=base+'px'});
+  cardS=side?160:rail.clientHeight/3;
+  cards.forEach(function(c){c.style.height=side?'100%':cardS+'px'});
+  dirty=true;
+}
+window.addEventListener('resize',size);
+function paint(){
+  people.forEach(function(m,i){
+    var d=wrap(i-p,N);if(d>N-1)d-=N;
+    var k=clamp(d+1,0,6),a=Math.floor(k),bb=Math.min(6,a+1),t=k-a;
+    var mix=function(A){return A[a]+(A[bb]-A[a])*t};
+    var h=mix(KH)*H,s=h/base,w=h*m.r,x=mix(KX)*W-w/2,y=mix(KF)*H-h;
+    m.e.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
+    var f=mix(KB)/s,fs=f<.2?'none':'blur('+f.toFixed(1)+'px)',o=mix(KO).toFixed(3);
+    if(fs!==m.f){m.f=fs;m.e.style.filter=fs}
+    if(o!==m.o){m.o=o;m.e.style.opacity=o}
+    m.e.style.zIndex=100-Math.round(d*10);
+  });
+  var all=cardS*cards.length;
+  cards.forEach(function(c,i){
+    var y=wrap(i*cardS-p*2*cardS,all);if(y>all-cardS)y-=all;
+    c.style.transform=side?'translate3d('+y.toFixed(1)+'px,0,0)':'translate3d(0,'+y.toFixed(1)+'px,0)';
+  });
+  roll.style.transform='translate3d(0,'+(-wrap(p,N)*roll.firstChild.offsetHeight).toFixed(1)+'px,0)';
+  var front=wrap(Math.round(p),N);
+  if(front!==curFront){
+    curFront=front;
+    shop.href=waLink(LOOKS[front],'Original');
+    shop.setAttribute('aria-label','Shop the look: order '+LOOKS[front].name+' on WhatsApp');
+  }
+}
+var mx=0,my=0,cx=0,cy=0;
+function frame(now){
+  var dt=Math.min(50,now-last)||16;last=now;
+  var was=p;
+  if(calm)p=target;else p+=(target-p)*(1-Math.exp(-dt*.0072));
+  if(Math.abs(target-p)<.0004)p=target;
+  if(p!==was||dirty){dirty=false;paint()}
+  cx+=(mx-cx)*.32;cy+=(my-cy)*.32;
+  ring.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';
+}
+var down=false,sx=0,st=0,moved=0,wheelT=0;
+var PULL=function(){return Math.max(150,W*.2)};
+stage.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')ring.classList.add('zh-show')});
+stage.addEventListener('pointerleave',function(){ring.classList.remove('zh-show')});
+stage.addEventListener('pointermove',function(e){
+  var r=stage.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+  if(!down)return;
+  var dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));target=st+dx/PULL();
+});
+stage.addEventListener('pointerdown',function(e){
+  if(e.target.closest('a'))return;
+  down=true;sx=e.clientX;st=target;moved=0;stage.setPointerCapture(e.pointerId);ring.classList.add('zh-drag');
+});
+function release(e){
+  if(!down)return;down=false;ring.classList.remove('zh-drag');
+  if(moved<6){
+    var hit=document.elementsFromPoint(e.clientX,e.clientY).find(function(x){return x.classList&&x.classList.contains('zh-m')});
+    if(hit){var d=wrap(+hit.dataset.i-target,N);d=Math.round(d);if(d>0&&d<N)target=Math.round(target)+d}
+  }else target=Math.round(target);
+}
+stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);
+stage.addEventListener('wheel',function(e){
+  if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return; /* vertical wheel scrolls the page; horizontal (trackpad) swipe walks the looks */
+  e.preventDefault();target+=clamp(e.deltaX,-120,120)/420;
+  clearTimeout(wheelT);wheelT=setTimeout(function(){target=Math.round(target)},150);
+},{passive:false});
+stage.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();target=Math.round(target)+1}
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();target=Math.round(target)-1}
+});
+function loop(t){frame(t);requestAnimationFrame(loop)}
+Promise.all(LOOKS.map(function(bag){var im=new Image();im.src=IMG+bag.file;return im.decode().catch(function(){})})).then(function(){return document.fonts.ready}).then(function(){
+  size();paint();$('zh-wait').classList.add('zh-gone');
+});
+size();requestAnimationFrame(loop);
+})();
+</script>
+<!-- SECTION: HERO END -->
+
+<!-- SECTION: RAIL START -->
+<section id="rail-section" class="zr-section is-loading" aria-label="The ZUNIA collection rail">
+  <div class="zr-inner">
+    <div class="zr-eyebrow"><span class="zr-eyebrow-a">THE COLLECTION</span><i class="zr-eyebrow-div"></i><span class="zr-eyebrow-b">TOTES &amp; HANDBAGS</span></div>
+    <h2 class="zr-headline" aria-label="Eleven silhouettes. One standard."><span class="zr-w">Eleven</span> <span class="zr-w">silhouettes.</span> <span class="zr-w">One</span> <span class="zr-w">standard.</span></h2>
+    <div class="zr-catbtns">
+      <button type="button" class="zr-catbtn" data-cat="totes">Shop Totes &mdash; 7 styles</button>
+      <button type="button" class="zr-catbtn" data-cat="handbags">Shop Handbags &mdash; 4 styles</button>
+    </div>
+
+    <div class="zr-rail-zone" tabindex="0" role="region" aria-label="Collection rail — scroll sideways to browse the bags">
+      <svg class="zr-rail-svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="zr-rail-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E9DCBC"></stop>
+            <stop offset=".45" stop-color="#C2A877"></stop>
+            <stop offset="1" stop-color="#7F6743"></stop>
+          </linearGradient>
+        </defs>
+        <path class="zr-rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"></path>
+        <path class="zr-rail-main" fill="none" stroke="url(#zr-rail-grad)"></path>
+        <path class="zr-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
+      </svg>
+      <div class="zr-grouplabel" data-group="totes">TOTES &mdash; 7 STYLES</div>
+      <div class="zr-grouplabel" data-group="handbags">HANDBAGS &mdash; 4 STYLES</div>
+      <!-- garments injected by JS -->
+    </div>
+
+    <div class="zr-footer">
+      <div class="zr-foot-left">
+        <div class="zr-hint"><span class="zr-hint-rule"></span><span class="zr-hint-text">Hover a bag &middot; click to open the ring</span></div>
+        <div class="zr-hoverlabel"><div class="zr-hl-name"></div><div class="zr-hl-cat"></div></div>
+      </div>
+      <div class="zr-progress"><div class="zr-track"><div class="zr-thumb"></div></div></div>
+      <div class="zr-foot-right">
+        <p class="zr-copy">Handcrafted in small batches.<br>Ordered on WhatsApp. Made to be carried.</p>
+        <a class="zr-shop-link" href="#" data-cat="totes">Shop the Collection <svg class="zr-arrow" viewBox="0 0 15 10" width="15" height="10" aria-hidden="true"><path d="M0 5 H13 M9 1 L13 5 L9 9" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></a>
+      </div>
+    </div>
+    <div class="zr-toast" role="status" aria-live="polite"></div>
   </div>
-  <div class="hero-scroll" aria-hidden="true">Scroll<span class="scroll-line"></span></div>
 </section>
+<style>
+  /* ---------- ZUNIA rail section ---------- */
+  .zr-section{
+    --rail-top: 270; --rail-sag: 74; --gap: 121; --gs: .42; --start: 113;
+    position: relative; width: 100%; height: 92vh; min-height: 620px;
+    background: #F9F2E9; color: #3E3A3C; overflow: hidden;
+    font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  }
+  .zr-inner{ position: relative; width: 100%; height: 100%; }
+  .zr-section button{ font-family: inherit; }
 
-<!-- ============ JOURNEY (pinned 3D scroll, 400vh) ============ -->
-<section id="journey">
-  <div class="journey-sticky">
-    <canvas id="journeyCanvas" aria-hidden="true"></canvas>
-    <div class="journey-labels">
-      <div class="journey-label" data-group="0">
-        <p class="eyebrow">The Edit</p>
-        <h2>Eleven silhouettes. One standard.</h2>
-      </div>
-      <div class="journey-label" data-group="1">
-        <p class="eyebrow">The Collection</p>
-        <h2>Every bag, in its own light.</h2>
-      </div>
-      <div class="journey-label" data-group="2">
-        <p class="eyebrow">Yours to Carry</p>
-        <h2>Tap any piece to order on WhatsApp.</h2>
-      </div>
-    </div>
-    <div class="journey-progress" aria-hidden="true">
-      <span class="jp-text">Scroll to Explore</span>
-      <span class="jp-track"><span class="jp-fill" id="journeyProgressFill"></span></span>
-    </div>
-    <!-- Static fallback strip: shown only when WebGL / the 3D scene is unavailable -->
-    <div class="journey-static" id="journeyStatic">
-      <p class="eyebrow">The Collection · Eleven Silhouettes</p>
-      <div class="strip-row" id="journeyStaticRow"><!-- rendered by JS --></div>
-      <p class="swatch-note" style="margin-bottom:0">Scroll down to shop the full collection.</p>
-    </div>
-  </div>
-</section>
+  /* eyebrow + headline */
+  .zr-eyebrow{
+    position: absolute; top: calc(84 * var(--u)); left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: calc(17 * var(--u)); white-space: nowrap;
+    font-size: calc(12.4 * var(--u)); font-weight: 600; letter-spacing: .18em; color: #5A5148;
+  }
+  .zr-eyebrow-div{ width: 1px; height: calc(13 * var(--u)); background: #C9C0B3; }
+  .zr-eyebrow-b{ color: #8A7F72; letter-spacing: .213em; }
+  .zr-headline{
+    position: absolute; top: calc(116 * var(--u)); left: 50%; transform: translateX(-50%);
+    margin: 0; white-space: nowrap; text-align: center;
+    font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500;
+    font-size: calc(62 * var(--u)); letter-spacing: -.01em; line-height: 1.1;
+  }
+  .zr-headline .zr-w{ display: inline-block; margin-right: .24em; }
+  .zr-headline .zr-w:last-child{ margin-right: 0; }
+  .zr-headline .zr-w:nth-child(1){ color: #3E2F2F; }
+  .zr-headline .zr-w:nth-child(2){ color: #6B5A44; }
+  .zr-headline .zr-w:nth-child(3){ color: #8A7A63; }
+  .zr-headline .zr-w:nth-child(4){
+    background: linear-gradient(90deg, #B08D57, #D9BE8C);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
 
-<!-- ============ COLLECTION GRID ============ -->
-<section class="section" id="collection">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Shop All</p>
-      <h2>The Collection</h2>
-      <p>Eleven pieces. Seven totes, four handbags. Prices are shared on WhatsApp — message us for availability.</p>
-    </div>
-    <div class="filters" role="group" aria-label="Filter the collection">
-      <button class="filter-btn active" data-filter="all" type="button">All · 11</button>
-      <button class="filter-btn" data-filter="tote" type="button">Totes · 7</button>
-      <button class="filter-btn" data-filter="handbag" type="button">Handbags · 4</button>
-    </div>
-    <p class="swatch-note">Colour swatches are previews of the same photograph — a filter, not a separate colourway.</p>
-    <div class="grid" id="productGrid"><!-- rendered by JS --></div>
-  </div>
-</section>
+  /* category buttons */
+  .zr-catbtns{
+    position: absolute; top: calc(196 * var(--u)); left: 50%; transform: translateX(-50%);
+    display: flex; gap: calc(12 * var(--u)); z-index: 3;
+  }
+  .zr-catbtn{
+    border: 1.5px solid #B08D57; border-radius: 999px; background: transparent; color: #3E2F2F;
+    font-size: calc(13.5 * var(--u)); font-weight: 500;
+    padding: calc(12 * var(--u)) calc(22 * var(--u)); cursor: pointer;
+    transition: background .25s ease, color .25s ease;
+  }
+  .zr-catbtn:hover, .zr-catbtn:focus-visible{ background: #B08D57; color: #F9F2E9; outline: none; }
 
-<!-- ============ OUR CRAFT ============ -->
-<section id="craft">
-  <div class="craft-dark">
-    <p class="eyebrow">Our Craft</p>
-    <h2 class="craft-title"><span class="t-thin">OUR</span><span class="t-bold">CRAFT</span></h2>
-    <p>Each ZUNIA piece is hand-finished — cut, stitched and set with gold hardware, one bag at a time.</p>
-    <p>Full-grain leather, a structured silhouette, and hardware that is made to be seen. Nothing rushed, nothing hidden.</p>
-  </div>
-  <div class="craft-facts">
-    <div class="wrap facts">
-      <div class="fact"><div class="f-num">01</div><h3>Hand-finished</h3><p>Cut, stitched and finished by hand — every seam checked before a bag leaves the atelier.</p></div>
-      <div class="fact"><div class="f-num">02</div><h3>Gold hardware</h3><p>Polished gold-tone clasps, rings and feet — the quiet signature on every ZUNIA silhouette.</p></div>
-      <div class="fact"><div class="f-num">03</div><h3>WhatsApp ordering</h3><p>No checkout, no guessing. Message us on WhatsApp for the price and availability of the piece you love.</p></div>
-    </div>
-  </div>
-</section>
+  /* rail zone */
+  .zr-rail-zone{
+    position: absolute; left: 0; right: 0; top: calc(244 * var(--u)); bottom: calc(120 * var(--u));
+    touch-action: pan-y; cursor: grab; outline: none;
+  }
+  .zr-rail-zone.zr-dragging{ cursor: grabbing; }
+  .zr-rail-zone:focus-visible{ outline: 1px dashed #B08D57; outline-offset: -4px; }
+  .zr-rail-svg{ position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
-<!-- ============ FOOTER ============ -->
-<footer id="contact">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="wordmark" href="#hero3d">ZUNIA</a>
-        <p>Carried in gold light.</p>
-      </div>
-      <div class="foot-col">
-        <h4>Shop</h4>
-        <a href="#collection">The Collection</a>
-        <a href="#craft">Our Craft</a>
-        <a href="#hero3d">Back to Top</a>
-      </div>
-      <div class="foot-col">
-        <h4>Contact</h4>
-        <a href="https://wa.me/923209020941" target="_blank" rel="noopener">WhatsApp · +92 320 9020941</a>
-        <p>Prices shared on WhatsApp —<br>message us for availability.</p>
-      </div>
+  .zr-grouplabel{
+    position: absolute; top: 0; left: 0; transform: translate(-50%, -100%);
+    font-size: calc(11 * var(--u)); font-weight: 600; letter-spacing: .18em; color: #8A7F72;
+    white-space: nowrap; pointer-events: none; z-index: 2;
+  }
+
+  /* garments */
+  .zr-g{ position: absolute; left: 0; top: 0; z-index: 1; will-change: transform; }
+  .zr-g.zr-hov{ z-index: 5; }
+  .zr-sway{ transform-origin: 0 0; will-change: transform; }
+  .zr-lift{
+    position: absolute; left: 0; top: 0; transform-origin: 0 0;
+    perspective: calc(700 * var(--u));
+    transition: transform .42s cubic-bezier(.22,1,.36,1);
+  }
+  .zr-g.zr-hov .zr-lift{ transform: translateY(calc(12 * var(--u))) scale(1.18); }
+  .zr-hook{
+    position: absolute; left: calc(-6 * var(--u)); top: 0;
+    width: calc(12 * var(--u)); height: calc(18 * var(--u));
+  }
+  .zr-bagimg{
+    position: absolute; top: calc(16 * var(--u));
+    width: calc(var(--bw) * var(--u)); height: calc(var(--bh) * var(--u));
+    left: calc(var(--bw) * -0.5 * var(--u));
+    user-select: none; -webkit-user-drag: none; pointer-events: none; display: block;
+  }
+  .zr-tag{
+    position: absolute; left: calc(-6 * var(--u)); top: calc(52 * var(--u));
+    width: calc(35 * var(--u)); height: calc(19 * var(--u));
+    background: #F6F1E7; border-radius: 2px; box-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgba(60,45,30,.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: calc(9.6 * var(--u)); font-weight: 600; color: #2A2420; letter-spacing: .02em;
+    transform: rotate(var(--tagrot, 0deg));
+  }
+  .zr-tag::before{
+    content: ""; position: absolute; top: calc(3.5 * var(--u)); left: 50%; transform: translateX(-50%);
+    width: calc(2.4 * var(--u)); height: calc(2.4 * var(--u)); border-radius: 50%; background: #B9AE9C;
+  }
+  .zr-shadow{
+    position: absolute; top: calc((20 + var(--bh)) * var(--u)); height: calc(16 * var(--u));
+    width: calc(96.25 * var(--u)); left: calc(-48.125 * var(--u)); border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(70,52,34,.13), transparent); pointer-events: none;
+  }
+  .zr-hit{
+    position: absolute; top: 0; height: calc((16 + var(--bh)) * var(--u));
+    left: calc(var(--gap) * -0.5 * var(--u)); width: calc(var(--gap) * var(--u));
+    background: transparent; border: 0; padding: 0; cursor: pointer;
+  }
+
+  /* footer */
+  .zr-footer{ position: absolute; left: 0; right: 0; bottom: 0; height: calc(120 * var(--u)); pointer-events: none; }
+  .zr-foot-left{ position: absolute; left: calc(47 * var(--u)); bottom: calc(58 * var(--u)); width: calc(420 * var(--u)); height: calc(40 * var(--u)); }
+  .zr-hint, .zr-hoverlabel{ position: absolute; left: 0; top: 0; transition: opacity .3s ease, transform .3s ease; }
+  .zr-hint{ display: flex; align-items: center; gap: calc(13 * var(--u)); font-size: calc(14.6 * var(--u)); color: #776D63; white-space: nowrap; }
+  .zr-hint-rule{ width: calc(27 * var(--u)); height: 1px; background: #8E857A; flex: none; }
+  .zr-hint.zr-faded{ opacity: 0; transform: translateY(calc(-6 * var(--u))); }
+  .zr-hoverlabel{ opacity: 0; transform: translateY(calc(6 * var(--u))); pointer-events: none; }
+  .zr-hoverlabel.zr-show{ opacity: 1; transform: translateY(0); }
+  .zr-hl-name{ font-size: calc(15 * var(--u)); font-weight: 600; color: #3E2F2F; }
+  .zr-hl-cat{ font-size: calc(13 * var(--u)); color: #716D71; margin-top: calc(3 * var(--u)); }
+  .zr-progress{ position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(64 * var(--u)); }
+  .zr-track{ position: relative; width: calc(140 * var(--u)); height: 2px; background: #DCD4C8; }
+  .zr-thumb{ position: absolute; left: 0; top: 0; width: 58%; height: 100%; background: #3E2F2F; }
+  .zr-foot-right{ position: absolute; right: calc(48 * var(--u)); bottom: calc(46 * var(--u)); text-align: right; pointer-events: auto; }
+  .zr-copy{ margin: 0 0 calc(14 * var(--u)); font-size: calc(15.6 * var(--u)); font-weight: 600; line-height: 1.24; letter-spacing: -.005em; color: #3E2F2F; }
+  .zr-shop-link{
+    display: inline-flex; align-items: center; gap: calc(9 * var(--u));
+    font-size: calc(13.4 * var(--u)); font-weight: 500; color: #3E2F2F; text-decoration: none;
+    border-bottom: 1px solid #3E2F2F; padding-bottom: calc(5 * var(--u));
+  }
+  .zr-arrow{ width: calc(15 * var(--u)); height: calc(10 * var(--u)); }
+
+  /* toast (fallback when the ring overlay is not present) */
+  .zr-toast{
+    position: absolute; left: 50%; bottom: calc(150 * var(--u)); transform: translate(-50%, 8px);
+    background: #3E2F2F; color: #F9F2E9; font-size: calc(13.5 * var(--u)); font-weight: 500;
+    padding: calc(10 * var(--u)) calc(18 * var(--u)); border-radius: 999px;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .3s ease;
+    white-space: nowrap; z-index: 20; box-shadow: 0 4px 18px rgba(62,47,47,.25);
+  }
+  .zr-toast.zr-show{ opacity: 1; transform: translate(-50%, 0); }
+
+  /* loading guard: bags, headline, buttons, labels and footer hidden until intro */
+  .zr-section.is-loading .zr-g,
+  .zr-section.is-loading .zr-headline .zr-w,
+  .zr-section.is-loading .zr-catbtns,
+  .zr-section.is-loading .zr-grouplabel,
+  .zr-section.is-loading .zr-foot-left,
+  .zr-section.is-loading .zr-progress,
+  .zr-section.is-loading .zr-foot-right{ opacity: 0; }
+
+  /* phone + tablet */
+  @media (max-width: 820px){
+    .zr-section{ --rail-top: 292; --rail-sag: 30; --gap: 80; --gs: .30; --start: 46; }
+    .zr-eyebrow{ top: calc(104 * var(--u)); font-size: calc(9.5 * var(--u)); gap: calc(10 * var(--u)); }
+    .zr-headline{
+      top: calc(130 * var(--u)); font-size: calc(40 * var(--u)); line-height: 1.08;
+      white-space: normal; width: calc(330 * var(--u));
+    }
+    .zr-catbtns{ top: calc(224 * var(--u)); gap: calc(8 * var(--u)); }
+    .zr-catbtn{ font-size: calc(12.5 * var(--u)); padding: calc(10 * var(--u)) calc(16 * var(--u)); white-space: nowrap; }
+    .zr-rail-zone{ top: calc(260 * var(--u)); bottom: calc(150 * var(--u)); }
+    .zr-foot-left{ left: calc(20 * var(--u)); bottom: calc(150 * var(--u)); width: calc(300 * var(--u)); }
+    .zr-hint{ font-size: calc(13 * var(--u)); }
+    .zr-hl-name{ font-size: calc(14 * var(--u)); }
+    .zr-hl-cat{ font-size: calc(12 * var(--u)); }
+    .zr-progress{ bottom: calc(128 * var(--u)); }
+    .zr-track{ width: calc(110 * var(--u)); }
+    .zr-foot-right{ right: calc(20 * var(--u)); bottom: calc(30 * var(--u)); }
+    .zr-copy{ font-size: calc(13 * var(--u)); margin-bottom: calc(10 * var(--u)); }
+    .zr-shop-link{ font-size: calc(12 * var(--u)); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .zr-section *, .zr-section *::before, .zr-section *::after{
+      transition-duration: 0s !important; animation-duration: 0s !important;
+    }
+  }
+</style>
+<script>
+(function(){
+  "use strict";
+  var IMG_PREFIX = "cutouts-web/";
+  var BAGS = [
+    { code:"ZUNIA-01", num:"01", name:"Mirror Work Tote",      cat:"Embroidered tote \u00b7 Signature collection", img:"pr1.png",  w:447, category:"totes" },
+    { code:"ZUNIA-03", num:"03", name:"Grey Mirror Tote",      cat:"Embroidered tote \u00b7 Signature collection", img:"pr2.png",  w:444, category:"totes" },
+    { code:"ZUNIA-05", num:"05", name:"Daisy Jute Tote",       cat:"Embroidered tote \u00b7 Everyday collection",   img:"pr3.png",  w:511, category:"totes" },
+    { code:"ZUNIA-07", num:"07", name:"Maroon Daisy Tote",     cat:"Embroidered tote \u00b7 Signature collection", img:"pr4.png",  w:494, category:"totes" },
+    { code:"ZUNIA-09", num:"09", name:"Tan Floral Tote",       cat:"Embroidered tote \u00b7 Everyday collection",   img:"pr5.png",  w:499, category:"totes" },
+    { code:"ZUNIA-10", num:"10", name:"Black Floral Tote",     cat:"Embroidered tote \u00b7 Signature collection", img:"pr7.png",  w:470, category:"totes" },
+    { code:"ZUNIA-11", num:"11", name:"Woven Stripe Tote",     cat:"Embroidered tote \u00b7 Signature collection", img:"pr66.png", w:486, category:"totes" },
+    { code:"ZUNIA-02", num:"02", name:"Blush Pink Handbag",    cat:"Structured handbag \u00b7 Everyday collection", img:"pr8.png",  w:492, category:"handbags" },
+    { code:"ZUNIA-04", num:"04", name:"White Leather Handbag", cat:"Structured handbag \u00b7 Signature collection", img:"pr9.png", w:527, category:"handbags" },
+    { code:"ZUNIA-06", num:"06", name:"Taupe Bow Handbag",     cat:"Structured handbag \u00b7 Everyday collection", img:"pr10.png", w:516, category:"handbags" },
+    { code:"ZUNIA-08", num:"08", name:"Beige Charm Handbag",   cat:"Structured handbag \u00b7 Signature collection", img:"pr11.png", w:486, category:"handbags" }
+  ];
+  var TAG_ROTS = [-5, 4, -3, 6, -4, 3, -6, 4, -3, 5, -4];
+  var BAG_H = 640;
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var TOUCH = window.matchMedia("(hover: none)").matches;
+
+  var section = document.getElementById("rail-section");
+  var zone = section.querySelector(".zr-rail-zone");
+  var svg = section.querySelector(".zr-rail-svg");
+  var pShadow = section.querySelector(".zr-rail-shadow");
+  var pMain = section.querySelector(".zr-rail-main");
+  var pHi = section.querySelector(".zr-rail-hi");
+  var hintEl = section.querySelector(".zr-hint");
+  var hintText = section.querySelector(".zr-hint-text");
+  var labelEl = section.querySelector(".zr-hoverlabel");
+  var labelName = section.querySelector(".zr-hl-name");
+  var labelCat = section.querySelector(".zr-hl-cat");
+  var thumb = section.querySelector(".zr-thumb");
+  var toastEl = section.querySelector(".zr-toast");
+  var groupLabels = {
+    totes: section.querySelector('.zr-grouplabel[data-group="totes"]'),
+    handbags: section.querySelector('.zr-grouplabel[data-group="handbags"]')
+  };
+
+  if (TOUCH) hintText.textContent = "Tap a bag \u00b7 tap again to open the ring";
+
+  /* ---- build garments ---- */
+  var pieces = [];
+  BAGS.forEach(function(bag, i){
+    var g = document.createElement("div");
+    g.className = "zr-g";
+    g.innerHTML =
+      '<div class="zr-drop"><div class="zr-sway"><div class="zr-lift">' +
+        '<svg class="zr-hook" viewBox="0 0 12 18" aria-hidden="true">' +
+          '<path d="M6 1 C6 5 6 7 6 9.5" stroke="#3E2F2F" stroke-width="1.6" fill="none"></path>' +
+          '<circle cx="6" cy="13" r="3.4" fill="none" stroke="#B08D57" stroke-width="1.4"></circle>' +
+        '</svg>' +
+        '<img class="zr-bagimg" src="' + IMG_PREFIX + bag.img + '" alt="' + bag.name + '" draggable="false">' +
+        '<span class="zr-tag" style="--tagrot:' + TAG_ROTS[i] + 'deg">' + bag.num + "</span>" +
+      "</div></div></div>" +
+      '<div class="zr-shadow"></div>' +
+      '<button type="button" class="zr-hit" aria-label="' + bag.name + ", " + bag.code + '"></button>';
+    zone.appendChild(g);
+    var hit = g.querySelector(".zr-hit");
+    hit.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse" && !dragging && !suppressClick) setHover(i); });
+    hit.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse" && !(e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) && hovered === i) clearHover(); });
+    hit.addEventListener("pointerup", function(e){
+      // Touch has no click-based hover: handle the tap here. The emulated
+      // mouse click that follows a touch tap is ignored via touchTapAt.
+      if (e.pointerType === "touch" && !dragging && dragMoved <= 6){
+        touchTapAt = performance.now();
+        if (hovered !== i) setHover(i); else openRing(bag.category, bag.code);
+      }
+    });
+    hit.addEventListener("click", function(e){
+      if (suppressClick){ suppressClick = false; return; }
+      if (performance.now() - touchTapAt < 1000) return; // emulated click after a touch tap
+      openRing(bag.category, bag.code);
+    });
+    pieces.push({ bag: bag, el: g, sway: g.querySelector(".zr-sway"), drop: g.querySelector(".zr-drop"),
+                  a: 0, av: 0, off: 0 });
+  });
+
+  /* ---- layout params ---- */
+  var u = 1, W = 0, H = 0, zoneTop = 0, zoneH = 0;
+  var railTop = 270, railSag = 74, gap = 121, gs = 0.42, start = 113;
+  var maxScroll = 0, target = 0, cur = 0, vel = 0;
+  var hovered = -1, dragging = false, suppressClick = false, lastPointerType = "mouse";
+  var touchTapAt = 0, lastTouchAt = 0;
+  var introStarted = false, inView = false, imagesReady = false, failsafeTimer = null;
+
+  function readParams(){
+    var cs = getComputedStyle(section);
+    railTop = parseFloat(cs.getPropertyValue("--rail-top")) || 270;
+    railSag = parseFloat(cs.getPropertyValue("--rail-sag")) || 74;
+    gap = parseFloat(cs.getPropertyValue("--gap")) || 121;
+    gs = parseFloat(cs.getPropertyValue("--gs")) || 0.42;
+    start = parseFloat(cs.getPropertyValue("--start")) || 113;
+  }
+  function railY(x){
+    var t = (x - W / 2) / (W / 2);
+    return (railTop + railSag * (1 - t * t)) * u;
+  }
+  function layout(){
+    readParams();
+    W = section.clientWidth; H = section.clientHeight;
+    if (!W || !H) return;
+    if (window.innerWidth > 820) u = Math.min(W / 1440, H / 900);
+    else u = Math.min(W / 390, H / 780);
+    section.style.setProperty("--u", u + "px");
+    zoneTop = zone.offsetTop; zoneH = zone.offsetHeight;
+    // per-bag size vars (change with gs on breakpoint switch)
+    pieces.forEach(function(p){
+      p.el.style.setProperty("--bw", (p.bag.w * gs).toFixed(2));
+      p.el.style.setProperty("--bh", (BAG_H * gs).toFixed(2));
+    });
+    // rail svg
+    svg.setAttribute("width", W); svg.setAttribute("height", zoneH);
+    var y0 = railY(0) - zoneTop, yc = 2 * (railY(W / 2) - zoneTop) - y0;
+    var d = "M0 " + y0.toFixed(2) + " Q " + (W / 2).toFixed(2) + " " + yc.toFixed(2) + " " + W + " " + y0.toFixed(2);
+    pShadow.setAttribute("d", d); pMain.setAttribute("d", d); pHi.setAttribute("d", d);
+    pShadow.setAttribute("stroke-width", (3 * u).toFixed(2));
+    pMain.setAttribute("stroke-width", (5.2 * u).toFixed(2));
+    pHi.setAttribute("stroke-width", (1.1 * u).toFixed(2));
+    pShadow.setAttribute("transform", "translate(0 " + (4 * u).toFixed(2) + ")");
+    pHi.setAttribute("transform", "translate(0 " + (-1.3 * u).toFixed(2) + ")");
+    maxScroll = Math.max(0, (2 * start + 10 * gap) * u - W);
+    target = Math.max(0, Math.min(target, maxScroll));
+    cur = Math.max(0, Math.min(cur, maxScroll));
+  }
+  window.addEventListener("resize", layout);
+  layout();
+
+  /* ---- preload bag images ---- */
+  var loaded = 0;
+  BAGS.forEach(function(bag){
+    var im = new Image();
+    im.onload = im.onerror = function(){ loaded++; if (loaded === BAGS.length){ imagesReady = true; maybeStart(); } };
+    im.src = IMG_PREFIX + bag.img;
+  });
+
+  /* ---- intro ---- */
+  function maybeStart(){ if (inView && imagesReady && !introStarted) startIntro(); }
+  function startIntro(){
+    if (introStarted) return; introStarted = true;
+    section.classList.remove("is-loading");
+    if (REDUCED) return; // everything shows at once, no motion
+    pieces.forEach(function(p, i){
+      p.drop.animate(
+        [ { transform: "translateY(" + (-42 * u) + "px)", opacity: 0, filter: "blur(6px)" },
+          { transform: "translateY(0)", opacity: 1, filter: "blur(0)" } ],
+        { duration: 620, delay: i * 70, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" }
+      );
+      setTimeout(function(){ p.av += (i % 2 === 0 ? 1.6 : -1.6); }, i * 70 + 420);
+    });
+    var words = section.querySelectorAll(".zr-headline .zr-w");
+    words.forEach(function(w, j){
+      w.animate(
+        [ { opacity: 0, filter: "blur(12px)", transform: "translateY(" + (6 * u) + "px)" },
+          { opacity: 1, filter: "blur(0)", transform: "translateY(0)" } ],
+        { duration: 820, delay: 60 + j * 110, easing: "cubic-bezier(.25,.8,.3,1)", fill: "backwards" }
+      );
+    });
+    var footL = section.querySelector(".zr-foot-left");
+    var prog = section.querySelector(".zr-progress");
+    var footR = section.querySelector(".zr-foot-right");
+    var btns = section.querySelector(".zr-catbtns");
+    [[footL, 600], [prog, 680], [footR, 760], [btns, 520]].forEach(function(pair){
+      pair[0].animate(
+        [ { opacity: 0 }, { opacity: 1 } ],
+        { duration: 420, delay: pair[1], easing: "ease-out", fill: "backwards" }
+      );
+    });
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        inView = true; maybeStart();
+        if (!failsafeTimer) failsafeTimer = setTimeout(startIntro, 2500);
+        io.disconnect();
+      }
+    });
+  }, { threshold: 0.15 });
+  io.observe(section);
+
+  /* ---- hover ---- */
+  function setHover(i){
+    if (hovered === i) return;
+    hovered = i;
+    pieces.forEach(function(p, j){ p.el.classList.toggle("zr-hov", j === i); });
+    labelName.textContent = BAGS[i].name;
+    labelCat.textContent = BAGS[i].cat;
+    hintEl.classList.add("zr-faded");
+    labelEl.classList.add("zr-show");
+  }
+  function clearHover(){
+    if (hovered === -1) return;
+    hovered = -1;
+    pieces.forEach(function(p){ p.el.classList.remove("zr-hov"); });
+    hintEl.classList.remove("zr-faded");
+    labelEl.classList.remove("zr-show");
+  }
+  zone.addEventListener("mouseleave", function(e){
+    // Ignore the emulated mouseleave Chrome fires right after a touch tap;
+    // otherwise a first tap's hover is cleared before the second tap.
+    // (sourceCapabilities is not reliable for this event in all builds,
+    // so a recency check on the last real touch is the guard.)
+    if (performance.now() - lastTouchAt < 1500) return;
+    if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+    clearHover();
+  });
+
+  /* ---- open ring (guarded) + toast ---- */
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("zr-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("zr-show"); }, 2600);
+  }
+  function openRing(category, code){
+    if (window.ZUNIA && typeof window.ZUNIA.openRing === "function"){
+      window.ZUNIA.openRing(category, code);
+    } else {
+      var msg = "Ring opens here: " + category + (code ? " / " + code : "");
+      showToast(msg);
+      if (window.console) console.log("[zr-rail] openRing fallback:", category, code);
+    }
+  }
+  section.querySelectorAll(".zr-catbtn").forEach(function(btn){
+    btn.addEventListener("click", function(){ openRing(btn.getAttribute("data-cat")); });
+  });
+  section.querySelector(".zr-shop-link").addEventListener("click", function(e){
+    e.preventDefault(); openRing("totes");
+  });
+
+  /* ---- wheel / drag / keys ---- */
+  zone.addEventListener("wheel", function(e){
+    if(maxScroll<=0)return; /* rail fits — let the page scroll */
+    var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    var next = Math.max(0, Math.min(target + d * 0.9, maxScroll));
+    if(next===target)return; /* at the boundary in this direction — let the page scroll */
+    e.preventDefault();
+    target = next;
+  }, { passive: false });
+
+  var dragStartX = 0, dragStartTarget = 0, dragMoved = 0, lastX = 0, lastT = 0, prevX = 0, prevT = 0;
+  zone.addEventListener("pointerdown", function(e){
+    lastPointerType = e.pointerType || "mouse";
+    if (lastPointerType === "touch") lastTouchAt = performance.now();
+    dragStartX = e.clientX; dragStartTarget = target; dragMoved = 0;
+    lastX = prevX = e.clientX; lastT = prevT = performance.now();
+    // NOTE: no setPointerCapture here — capturing on every press retargets
+    // the following click to the zone and breaks clicks on the bags.
+    // Capture is taken only once a real drag starts (see pointermove).
+  });
+  zone.addEventListener("pointermove", function(e){
+    lastPointerType = e.pointerType || "mouse";
+    if (e.buttons === 0) return;
+    var dx = e.clientX - dragStartX;
+    if (!dragging && Math.abs(dx) > 6){ dragging = true; clearHover(); zone.classList.add("zr-dragging"); try { zone.setPointerCapture(e.pointerId); } catch(_){} }
+    if (dragging){
+      dragMoved = Math.abs(dx);
+      prevX = lastX; prevT = lastT; lastX = e.clientX; lastT = performance.now();
+      target = Math.max(0, Math.min(dragStartTarget - dx * 1.15, maxScroll));
+    }
+  });
+  function endDrag(e){
+    if (!dragging) return;
+    dragging = false; zone.classList.remove("zr-dragging");
+    var dt = lastT - prevT;
+    if (dt > 0){
+      var v = (lastX - prevX) / dt; // px per ms
+      target = Math.max(0, Math.min(target - v * 260, maxScroll));
+    }
+    if (dragMoved > 6){ suppressClick = true; setTimeout(function(){ suppressClick = false; }, 50); }
+  }
+  zone.addEventListener("pointerup", endDrag);
+  zone.addEventListener("pointercancel", function(){ dragging = false; zone.classList.remove("zr-dragging"); });
+
+  function onKey(e){
+    if (e.key === "ArrowRight"){ target = Math.max(0, Math.min(target + gap * u, maxScroll)); e.preventDefault(); }
+    else if (e.key === "ArrowLeft"){ target = Math.max(0, Math.min(target - gap * u, maxScroll)); e.preventDefault(); }
+    else if (e.key === "Escape"){ clearHover(); }
+  }
+  zone.addEventListener("keydown", onKey);
+  zone.addEventListener("mouseenter", function(){ zone._hovered = true; });
+  zone.addEventListener("mouseleave", function(){ zone._hovered = false; });
+  window.addEventListener("keydown", function(e){
+    if (zone._hovered && document.activeElement !== zone && (e.key === "ArrowRight" || e.key === "ArrowLeft")) onKey(e);
+  });
+
+  /* ---- rAF loop: inertia + sway + neighbours + progress ---- */
+  var lastFrame = performance.now();
+  var NEIGH = [0, 50, 24, 9, 0];
+  function frame(now){
+    var dt = Math.min((now - lastFrame) / 16.667, 3) || 1;
+    lastFrame = now;
+    var prevCur = cur;
+    cur += (target - cur) * (1 - Math.pow(1 - 0.085, dt));
+    vel = (cur - prevCur) / dt;
+    if (Math.abs(target - cur) < 0.01) cur = target;
+    var gsFactor = gs / 0.48;
+    pieces.forEach(function(p, i){
+      // sway spring
+      if (!REDUCED){
+        var aTarget = Math.max(-7, Math.min(7, -vel * 0.22));
+        p.av += (aTarget - p.a) * 0.05 * dt;
+        p.av *= Math.pow(0.88, dt);
+        p.a += p.av * dt;
+        p.sway.style.transform = "rotate(" + p.a.toFixed(3) + "deg)";
+      }
+      // neighbour room
+      var offTarget = 0;
+      if (hovered !== -1){
+        var d = i - hovered;
+        offTarget = (d < 0 ? -1 : d > 0 ? 1 : 0) * NEIGH[Math.min(Math.abs(d), 4)] * gsFactor * u;
+      }
+      p.off += (offTarget - p.off) * 0.16;
+      var x = (start + i * gap) * u - cur + p.off;
+      // .g lives inside .zr-rail-zone, so y must be zone-relative:
+      // railY is section-relative, subtract the zone's top offset.
+      var y = railY(x) - 3 * u - zoneTop;
+      p.el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
+    });
+    // group labels scroll with the rail (clamped so they never clip off-screen)
+    [["totes", 0], ["handbags", 7]].forEach(function(pair){
+      var lbl = groupLabels[pair[0]];
+      var x = (start + pair[1] * gap) * u - cur;
+      var lw = lbl.offsetWidth || 0;
+      var lx = Math.max(lw / 2 + 6, Math.min(x, W - lw / 2 - 6));
+      lbl.style.left = lx.toFixed(2) + "px";
+      // Top from the CLAMPED x: railY dives for off-screen anchors (t² > 1),
+      // which would otherwise pull the label up into the headline.
+      lbl.style.top = (railY(lx) - 8 * u - zoneTop).toFixed(2) + "px";
+    });
+    if (maxScroll > 0) thumb.style.left = ((cur / maxScroll) * 42).toFixed(2) + "%";
+    else thumb.style.left = "0%";
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<!-- SECTION: RAIL END -->
+
+<!-- PAGE FOOTER -->
+<footer class="zf-footer">
+  <div class="zf-foot-inner">
+    <div class="zf-foot-brand">
+      <span class="zf-foot-word">ZUNIA</span>
+      <span class="zf-foot-tag">Carried in gold light.</span>
     </div>
-    <div class="foot-base">
-      <span>© 2026 ZUNIA</span>
-      <span>Eleven silhouettes. One standard.</span>
-    </div>
+    <p class="zf-foot-line">Eleven silhouettes. One standard.</p>
+    <a class="zf-foot-wa" href="https://wa.me/923209020941?text=Hello%20ZUNIA!%20I%20would%20like%20to%20know%20more%20about%20your%20handbags." target="_blank" rel="noopener">Order on WhatsApp</a>
+    <p class="zf-foot-note">No prices listed — ask us for price, availability and delivery details.</p>
   </div>
 </footer>
 
-<!-- ============ FLOATING WHATSAPP ============ -->
-<a class="wa-float" href="https://wa.me/923209020941" target="_blank" rel="noopener" aria-label="Chat with ZUNIA on WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-</a>
+<!-- SECTION: RING START -->
+<div id="zg-ring-overlay" role="dialog" aria-modal="true" aria-label="ZUNIA collection ring" hidden>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <filter id="zg-clean" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="1.1" intercept="-0.1"/></feComponentTransfer></filter>
+  </defs></svg>
 
-<!-- ============ PRODUCT DATA (single source of truth for the 3D scene + page) ============ -->
+  <!-- top chrome -->
+  <div class="zg-logo zg-chrome"><span class="zg-wordmark">ZUNIA</span><span class="zg-tagline">Carried in gold light.</span></div>
+  <div class="zg-tabs zg-chrome" role="tablist" aria-label="Categories">
+    <button type="button" class="zg-tab zg-caps" data-zg-cat="totes" role="tab" aria-selected="true">Totes (7)</button>
+    <button type="button" class="zg-tab zg-caps" data-zg-cat="handbags" role="tab" aria-selected="false">Handbags (4)</button>
+  </div>
+  <button type="button" id="zg-close-overlay" class="zg-round-btn zg-chrome" aria-label="Close">
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+  </button>
+
+  <!-- side chrome -->
+  <div class="zg-side-left zg-caps zg-chrome">The Collection — 11 Pieces</div>
+  <div class="zg-side-right zg-caps zg-chrome">Order on WhatsApp<br>No Prices — Ask Us</div>
+  <div class="zg-vert zg-caps zg-chrome">Handcrafted Handbags — Carried in Gold Light</div>
+
+  <!-- index, bottom-left -->
+  <div class="zg-index zg-chrome">
+    <span class="zg-idx-num"><span id="zg-idx-digits">01</span></span>
+    <span class="zg-idx-bar"></span>
+    <span class="zg-idx-labels">
+      <span class="zg-idx-label zg-idx-label-a zg-caps"><span id="zg-idx-kind">Tote</span><br>Collection</span>
+      <span class="zg-idx-label zg-idx-label-b zg-caps">Choose<br>A Colour</span>
+    </span>
+  </div>
+
+  <!-- stage -->
+  <div class="zg-stage" id="zg-stage">
+    <div class="zg-ghost zg-chrome" aria-hidden="true">ZUNIA</div>
+    <div class="zg-shadow zg-chrome" id="zg-shadow" aria-hidden="true"></div>
+    <div class="zg-dots zg-chrome" id="zg-dots" aria-hidden="true"></div>
+    <div id="zg-items"></div>
+    <button type="button" id="zg-detail-close" class="zg-round-btn zg-detail-close" aria-label="Close">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+    </button>
+    <section class="zg-panel" id="zg-panel" aria-label="Product details">
+      <p class="zg-panel-cat zg-caps" id="zg-panel-cat"></p>
+      <h2 class="zg-panel-name" id="zg-panel-name"></h2>
+      <p class="zg-panel-desc" id="zg-panel-desc"></p>
+      <div class="zg-swatches" id="zg-swatches" role="radiogroup" aria-label="Colour"></div>
+      <p class="zg-preview-note">Colour previews — the same bag, tinted.</p>
+      <button type="button" class="zg-wa-btn" id="zg-wa-btn">Order on WhatsApp &rarr;</button>
+    </section>
+  </div>
+</div>
+
+<style>
+#zg-ring-overlay{--zg-bg:#F9F2E9;--zg-ghost:#EFE3D0;--zg-ink:#3E3A3C;--zg-muted:#716D71;--zg-line:#E6D9D2;--zg-gold:#B08D57;--zg-dot:#CFC6C2;--zg-wa:#25D366;--zg-n:calc(100vw/1440);--zg-u:min(100vw/1440,100vh/900);position:fixed;inset:0;z-index:200;background:var(--zg-bg);overflow:hidden;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--zg-ink);-webkit-font-smoothing:antialiased}
+#zg-ring-overlay[hidden]{display:none}
+#zg-ring-overlay.zg-open{display:block}
+#zg-ring-overlay *{box-sizing:border-box}
+#zg-ring-overlay button{font-family:inherit}
+.zg-caps{font-size:max(9px,calc(10.5*var(--zg-n)));font-weight:500;letter-spacing:.32em;text-transform:uppercase;line-height:1.62}
+.zg-logo{position:absolute;left:calc(var(--zg-n)*46);top:calc(var(--zg-n)*30);z-index:20;line-height:1}
+.zg-wordmark{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:max(22px,calc(30*var(--zg-n)));letter-spacing:.34em;color:#3E2F2F;display:block}
+.zg-tagline{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:max(11px,calc(14*var(--zg-n)));color:var(--zg-gold);letter-spacing:.04em;display:block;margin-top:4px}
+.zg-tabs{position:absolute;left:50%;top:calc(var(--zg-n)*32);transform:translateX(-50%);z-index:20;display:flex;gap:calc(var(--zg-n)*28)}
+.zg-tab{background:none;border:none;border-bottom:1px solid transparent;padding:0 0 4px;cursor:pointer;color:var(--zg-muted)}
+.zg-tab:hover{color:var(--zg-ink)}
+.zg-tab[aria-selected="true"]{color:var(--zg-ink);border-bottom-color:var(--zg-gold)}
+.zg-round-btn{width:max(34px,calc(44*var(--zg-n)));height:max(34px,calc(44*var(--zg-n)));border:1px solid var(--zg-line);border-radius:50%;background:rgba(249,242,233,.7);color:var(--zg-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.zg-round-btn svg{width:36%;height:36%}
+.zg-round-btn:hover{border-color:var(--zg-ink)}
+#zg-close-overlay{position:absolute;right:calc(var(--zg-n)*39);top:calc(var(--zg-n)*32);z-index:20}
+.zg-side-left{position:absolute;left:calc(var(--zg-n)*46);top:calc(var(--zg-n)*131);z-index:20}
+.zg-side-right{position:absolute;right:calc(var(--zg-n)*38);top:calc(var(--zg-n)*132);text-align:right;z-index:20}
+.zg-vert{position:absolute;left:calc(var(--zg-n)*26);top:calc(var(--zg-n)*447);z-index:20;font-size:max(8px,calc(9*var(--zg-n)));width:0;display:flex;justify-content:center;white-space:nowrap;transform:translateY(-50%) rotate(-90deg)}
+.zg-index{position:absolute;left:calc(var(--zg-n)*46);bottom:calc(var(--zg-n)*52);z-index:20;display:flex;align-items:center}
+.zg-idx-num{font-size:max(30px,calc(50*var(--zg-n)));font-weight:200;letter-spacing:-.04em;line-height:1;height:1em;overflow:hidden;display:block}
+.zg-idx-num span{display:block}
+.zg-idx-bar{width:1px;height:calc(28*var(--zg-n));min-height:22px;background:var(--zg-ink);opacity:.45;margin:0 calc(20*var(--zg-n))}
+.zg-idx-labels{position:relative;min-width:16em;font-size:max(8px,calc(9.5*var(--zg-n)))}
+.zg-idx-label{display:block;transition:opacity .45s ease,transform .45s ease}
+.zg-idx-label-b{position:absolute;left:0;top:0;opacity:0;transform:translateY(8px)}
+#zg-ring-overlay.zg-detail .zg-idx-label-a{opacity:0;transform:translateY(-8px)}
+#zg-ring-overlay.zg-detail .zg-idx-label-b{opacity:1;transform:translateY(0)}
+.zg-stage{position:absolute;left:50%;top:50%;width:calc(var(--zg-u)*1440);height:calc(var(--zg-u)*900);transform:translate(-50%,-50%);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.zg-stage.zg-dragging{cursor:grabbing}
+.zg-ghost{position:absolute;left:0;right:0;top:calc(var(--zg-u)*109);text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:calc(var(--zg-u)*295);letter-spacing:-.02em;line-height:1;color:var(--zg-ghost);pointer-events:none;user-select:none;white-space:nowrap}
+.zg-shadow{position:absolute;left:calc(var(--zg-u)*370);top:calc(var(--zg-u)*690);width:calc(var(--zg-u)*700);height:calc(var(--zg-u)*48);border-radius:50%;background:radial-gradient(ellipse at center,rgba(120,96,86,.16) 0%,rgba(120,96,86,.07) 55%,transparent 70%);filter:blur(3px);pointer-events:none}
+.zg-dots{position:absolute;left:50%;top:calc(var(--zg-u)*752);transform:translateX(-50%);display:flex;gap:calc(var(--zg-u)*21);transition:opacity .5s}
+.zg-dot{width:max(6px,calc(9*var(--zg-u)));height:max(6px,calc(9*var(--zg-u)));border-radius:50%;background:var(--zg-dot);transition:background-color .5s}
+.zg-dot.zg-active{background:var(--zg-gold)}
+.zg-item{position:absolute;left:0;top:0;width:calc(var(--zg-u)*510);height:calc(var(--zg-u)*510);margin:calc(var(--zg-u)*-255);cursor:pointer;will-change:transform;outline:none}
+.zg-item:focus-visible{outline:2px solid var(--zg-gold);outline-offset:-6px;border-radius:8px}
+.zg-art,.zg-art2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.zg-art img,.zg-art2 img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:url(#zg-clean)}
+.zg-art2{opacity:0}
+.zg-art2.zg-swap{transition:opacity .35s ease}
+.zg-detail-close{position:absolute;left:0;top:0;z-index:300;opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none}
+#zg-ring-overlay.zg-detail .zg-detail-close{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;transition:opacity .35s ease .25s,transform .45s cubic-bezier(.22,1,.36,1) .25s}
+.zg-panel{position:absolute;left:calc(var(--zg-u)*905);top:calc(var(--zg-u)*368);width:calc(var(--zg-u)*400);z-index:250;pointer-events:none}
+#zg-ring-overlay.zg-detail .zg-panel{pointer-events:auto}
+.zg-panel>*{opacity:0;transform:translateY(calc(var(--zg-u)*18));transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+#zg-ring-overlay.zg-detail .zg-panel>*{opacity:1;transform:translateY(0)}
+#zg-ring-overlay.zg-detail .zg-panel>*:nth-child(1){transition-delay:0s}
+#zg-ring-overlay.zg-detail .zg-panel>*:nth-child(2){transition-delay:.06s}
+#zg-ring-overlay.zg-detail .zg-panel>*:nth-child(3){transition-delay:.12s}
+#zg-ring-overlay.zg-detail .zg-panel>*:nth-child(4){transition-delay:.18s}
+#zg-ring-overlay.zg-detail .zg-panel>*:nth-child(5){transition-delay:.24s}
+#zg-ring-overlay.zg-detail .zg-panel>*:nth-child(6){transition-delay:.3s}
+.zg-panel-cat{font-size:max(8px,calc(9.5*var(--zg-u)));color:var(--zg-muted)}
+.zg-panel-name{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:calc(var(--zg-u)*34);letter-spacing:-.025em;line-height:1.1;margin:calc(var(--zg-u)*12) 0 calc(var(--zg-u)*14)}
+.zg-panel-desc{font-size:max(12px,calc(14*var(--zg-u)));line-height:1.6;color:var(--zg-muted);max-width:30em;margin:0}
+.zg-swatches{display:flex;gap:calc(var(--zg-u)*12);margin:calc(var(--zg-u)*26) 0 calc(var(--zg-u)*8)}
+.zg-swatch{width:max(18px,calc(24*var(--zg-u)));height:max(18px,calc(24*var(--zg-u)));border-radius:50%;border:1px solid rgba(62,58,60,.18);cursor:pointer;padding:0;position:relative}
+.zg-swatch::after{content:'';position:absolute;inset:calc(var(--zg-u)*-5);border:1px solid var(--zg-gold);opacity:0;border-radius:50%;transform:scale(.8);transition:transform .3s ease,opacity .3s ease}
+.zg-swatch.zg-selected::after{opacity:.7;transform:scale(1)}
+.zg-preview-note{font-size:11px;color:var(--zg-muted);margin:0 0 calc(var(--zg-u)*22);line-height:1.4}
+.zg-wa-btn{display:flex;align-items:center;justify-content:center;width:100%;height:max(48px,calc(var(--zg-u)*52));border-radius:999px;background:var(--zg-wa);color:#fff;font-weight:600;font-size:15px;letter-spacing:.05em;border:none;cursor:pointer;padding:0 18px}
+.zg-wa-btn:hover{filter:brightness(.96)}
+.zg-fly{position:fixed;z-index:1000;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.zg-fly img{height:100%;width:auto;max-width:100%;object-fit:contain}
+@media (prefers-reduced-motion:reduce){
+  .zg-panel>*{transition:none!important}
+  .zg-dots{transition:none}
+  .zg-idx-label{transition:none}
+  .zg-art2.zg-swap{transition:none}
+}
+@media (max-width:820px) and (min-height:521px){
+  #zg-ring-overlay{--zg-u:min(100vw/600,100vh/1100)}
+  .zg-tagline,.zg-side-left,.zg-side-right,.zg-vert{display:none}
+  .zg-logo{left:20px;top:22px}
+  .zg-wordmark{font-size:24px}
+  #zg-close-overlay{right:20px;top:18px}
+  .zg-tabs{top:64px}
+  .zg-stage{top:45%}
+  .zg-ghost{font-size:calc(var(--zg-u)*250);top:calc(var(--zg-u)*150)}
+  .zg-index{left:20px;bottom:26px}
+  .zg-idx-num{font-size:34px}
+  .zg-idx-bar{height:22px;margin:0 12px}
+  .zg-panel{left:calc(50% - calc(var(--zg-u)*270));top:calc(var(--zg-u)*585);width:calc(var(--zg-u)*540)}
+  .zg-panel-name{font-size:24px}
+  .zg-panel-desc{font-size:13px;line-height:1.5}
+  .zg-panel-cat{font-size:9px}
+  .zg-swatches{gap:12px;margin:12px 0 8px}
+  .zg-preview-note{margin-bottom:14px}
+}
+@media (max-width:820px) and (max-height:520px){
+  #zg-ring-overlay{--zg-u:min(100vw/1440,100vh/900);--zg-n:calc(100vw/1000)}
+  .zg-stage{top:50%}
+  .zg-panel{left:calc(var(--zg-u)*905);top:calc(var(--zg-u)*330);width:calc(var(--zg-u)*430)}
+  .zg-panel-name{font-size:20px}
+  .zg-panel-desc{font-size:11px}
+}
+@media (max-height:520px){.zg-vert{display:none}}
+</style>
+
 <script>
-/* DOM CONTRACT: window.ZUNIA_BAGS — 11 objects {code, name, photo, cat, catLabel}.
-   The 3D scene script (zunia-3d.js, inlined at the placeholder below) reads this. */
-window.ZUNIA_BAGS = [
-  { code:'ZUNIA-01', name:'Mirror Work Tote (Cream)',       photo:'cutouts-web/pr1.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-02', name:'Blush Pink Handbag',              photo:'cutouts-web/pr8.png',  cat:'handbag', catLabel:'Handbag' },
-  { code:'ZUNIA-03', name:'Grey Mirror Tote',                photo:'cutouts-web/pr2.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-04', name:'White Leather Handbag',           photo:'cutouts-web/pr9.png',  cat:'handbag', catLabel:'Handbag' },
-  { code:'ZUNIA-05', name:'Daisy Jute Tote (Brown)',         photo:'cutouts-web/pr3.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-06', name:'Taupe Bow Handbag',               photo:'cutouts-web/pr10.png', cat:'handbag', catLabel:'Handbag' },
-  { code:'ZUNIA-07', name:'Maroon Daisy Tote',               photo:'cutouts-web/pr4.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-08', name:'Beige Charm Handbag',             photo:'cutouts-web/pr11.png', cat:'handbag', catLabel:'Handbag' },
-  { code:'ZUNIA-09', name:'Tan Floral Tote',                 photo:'cutouts-web/pr5.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-10', name:'Black Floral Tote',               photo:'cutouts-web/pr7.png',  cat:'tote',    catLabel:'Tote' },
-  { code:'ZUNIA-11', name:'Woven Stripe Tote (Multicolour)', photo:'cutouts-web/pr66.png', cat:'tote',    catLabel:'Tote' }
+(function(){
+'use strict';
+var WA_NUMBER='923209020941';
+var IMG_PREFIX='cutouts-web/';
+var PRODUCTS=[
+ {code:'ZUNIA-01',name:'Mirror Work Tote',colour:'Cream',hex:'#D0B090',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A cream tote covered in colourful mirror-work embroidery with a matching pouch — a statement piece for festive and everyday looks.',photo:'pr1.png'},
+ {code:'ZUNIA-02',name:'Blush Pink Handbag',colour:'Blush Pink',hex:'#D0B090',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A soft blush handbag with a clean structured shape and polished hardware — understated and easy to carry every day.',photo:'pr8.png'},
+ {code:'ZUNIA-03',name:'Grey Mirror Tote',colour:'Grey',hex:'#909090',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A grey tote with bold mirror-work embroidery in red, green and gold, complete with a matching pouch.',photo:'pr2.png'},
+ {code:'ZUNIA-04',name:'White Leather Handbag',colour:'White',hex:'#D0D0D0',cat:'Structured handbag · Signature collection',kind:'HANDBAG',desc:'A crisp white handbag with gold-tone hardware and a textured finish — elegant, minimal and easy to carry.',photo:'pr9.png'},
+ {code:'ZUNIA-05',name:'Daisy Jute Tote',colour:'Brown',hex:'#705030',cat:'Embroidered tote · Everyday collection',kind:'TOTE',desc:'A natural jute tote embroidered with white daisies — light, roomy and made for sunny days.',photo:'pr3.png'},
+ {code:'ZUNIA-06',name:'Taupe Bow Handbag',colour:'Taupe',hex:'#B09070',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A taupe handbag with a woven texture, a front bow and tassel ties — soft, structured and quietly elegant.',photo:'pr10.png'},
+ {code:'ZUNIA-07',name:'Maroon Daisy Tote',colour:'Maroon',hex:'#701010',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A deep maroon jute tote with daisy and wildflower embroidery — rich colour, handmade feel.',photo:'pr4.png'},
+ {code:'ZUNIA-08',name:'Beige Charm Handbag',colour:'Beige',hex:'#D0B090',cat:'Structured handbag · Signature collection',kind:'HANDBAG',desc:'A beige handbag with a heart charm and polished hardware — a soft, feminine everyday companion.',photo:'pr11.png'},
+ {code:'ZUNIA-09',name:'Tan Floral Tote',colour:'Tan',hex:'#B09050',cat:'Embroidered tote · Everyday collection',kind:'TOTE',desc:'A warm tan jute tote with daisy and wildflower embroidery — relaxed, roomy and full of colour.',photo:'pr5.png'},
+ {code:'ZUNIA-10',name:'Black Floral Tote',colour:'Black',hex:'#101010',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A black tote bursting with colourful embroidered flowers — bold, joyful and impossible to miss.',photo:'pr7.png'},
+ {code:'ZUNIA-11',name:'Woven Stripe Tote',colour:'Multicolour',hex:'#101050',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A multicolour woven tote with geometric embroidery in red, blue and green — traditional craft, modern shape.',photo:'pr66.png'}
 ];
-</script>
+var CATS={totes:['ZUNIA-01','ZUNIA-03','ZUNIA-05','ZUNIA-07','ZUNIA-09','ZUNIA-10','ZUNIA-11'],handbags:['ZUNIA-02','ZUNIA-04','ZUNIA-06','ZUNIA-08']};
+var FILTERS={Original:'none',Black:'grayscale(.9) brightness(.55) contrast(1.08)',Mocha:'sepia(.55) saturate(1.05) brightness(.92) hue-rotate(-8deg)',Burgundy:'hue-rotate(-30deg) saturate(1.4) brightness(.8) sepia(.25)'};
+var SWATCH_NAMES=['Original','Black','Mocha','Burgundy'];
+var SWATCH_HEX={Black:'#292727',Mocha:'#9B7863',Burgundy:'#742F3D'};
+var CX=718, CY=418, DROP=110, S0=0.97, TILT=9;
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<script>
-/* ============================================================================
-   ZUNIA — Cinematic 3D scenes (Three.js r128 UMD + GSAP ScrollTrigger)
-   ----------------------------------------------------------------------------
-   ONE file, no HTML. The page shell (landing.html) provides:
-     - <canvas id="heroCanvas">    inside <section class="hero3d" id="hero3d">
-     - <canvas id="journeyCanvas"> inside .journey-sticky in <section id="journey">
-       (400vh tall), plus .journey-label[data-group="0|1|2"]
-     - window.ZUNIA_BAGS — 11 x { code, name, photo, cat, catLabel }
-       (a built-in fallback with the same 11 entries is included below)
-     - THREE (r128), gsap + ScrollTrigger loaded BEFORE this script.
-   Guards: if THREE is missing, WebGL fails, or a canvas is missing, this
-   file does nothing and never throws — the shell shows a static fallback.
-   Exposes window.ZUNIA3D = { hero, journey } for debugging.
-   No external assets — only the 11 cutout PNGs (transparent rembg cutouts).
-   ========================================================================== */
-(function () {
-  'use strict';
+var overlay=document.getElementById('zg-ring-overlay');
+var stage=document.getElementById('zg-stage');
+var itemsEl=document.getElementById('zg-items');
+var dotsEl=document.getElementById('zg-dots');
+var shadowEl=document.getElementById('zg-shadow');
+var panel=document.getElementById('zg-panel');
+var detailClose=document.getElementById('zg-detail-close');
+var waBtn=document.getElementById('zg-wa-btn');
+var digitsEl=document.getElementById('zg-idx-digits');
+var kindEl=document.getElementById('zg-idx-kind');
+var tabs=Array.prototype.slice.call(overlay.querySelectorAll('.zg-tab'));
 
-  /* ------------------------------------------------------------------ */
-  /* 0. Guards — fail silent, never throw                                 */
-  /* ------------------------------------------------------------------ */
-  if (typeof THREE === 'undefined') return; // Three.js not loaded
+var list=[], N=0, STEP=Math.PI/3, R=411, OMEGA=STEP/4.2;
+var base=0, weight=1, fling=0, dragging=false, dragMoved=false, wasDrag=false;
+var lastX=0, lastT=0, vel=0, dragAccum=0;
+var detail=false, dCur=0, dAnim=null, openedIdx=-1, selColour='Original';
+var firstOpenDone=false, entranceStart=null, bounceStart=null;
+var rafId=null, lastFrame=0, returnFocus=null, frontIdx=0, hoverIdx=-1, activeDot=-1;
+var itemEls=[], dotEls=[], curCategory='totes';
 
-  var FALLBACK_BAGS = [
-    { code: 'ZUNIA-01', name: 'Mirror Work Tote',            photo: 'cutouts-web/pr1.png',  cat: 'totes',    catLabel: 'Tote' },
-    { code: 'ZUNIA-02', name: 'Blush Pink Handbag',          photo: 'cutouts-web/pr8.png',  cat: 'handbags', catLabel: 'Handbag' },
-    { code: 'ZUNIA-03', name: 'Grey Mirror Tote',            photo: 'cutouts-web/pr2.png',  cat: 'totes',    catLabel: 'Tote' },
-    { code: 'ZUNIA-04', name: 'White Leather Handbag',       photo: 'cutouts-web/pr9.png',  cat: 'handbags', catLabel: 'Handbag' },
-    { code: 'ZUNIA-05', name: 'Daisy Jute Tote (Brown)',     photo: 'cutouts-web/pr3.png',  cat: 'totes',    catLabel: 'Tote' },
-    { code: 'ZUNIA-06', name: 'Taupe Bow Handbag',           photo: 'cutouts-web/pr10.png', cat: 'handbags', catLabel: 'Handbag' },
-    { code: 'ZUNIA-07', name: 'Maroon Daisy Tote',           photo: 'cutouts-web/pr4.png',  cat: 'totes',    catLabel: 'Tote' },
-    { code: 'ZUNIA-08', name: 'Beige Charm Handbag',         photo: 'cutouts-web/pr11.png', cat: 'handbags', catLabel: 'Handbag' },
-    { code: 'ZUNIA-09', name: 'Tan Floral Tote',             photo: 'cutouts-web/pr5.png',  cat: 'totes',    catLabel: 'Tote' },
-    { code: 'ZUNIA-10', name: 'Black Floral Tote',           photo: 'cutouts-web/pr7.png',  cat: 'totes',    catLabel: 'Tote' },
-    { code: 'ZUNIA-11', name: 'Woven Stripe Tote (Multicolour)', photo: 'cutouts-web/pr66.png', cat: 'totes', catLabel: 'Tote' }
-  ];
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function lerp(a,b,t){return a+(b-a)*t;}
+function easeInOutCubic(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function easeOutCubic(t){return 1-Math.pow(1-t,3);}
+function isPhone(){return window.matchMedia('(max-width: 820px) and (min-height: 521px)').matches;}
+function uPx(){return stage.clientWidth/1440;}
+function detailTarget(){return isPhone()?{x:716,y:300,s:0.86}:{x:470,y:425,s:1.12};}
+function byCode(c){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].code===c)return PRODUCTS[i];return null;}
+function pad(n){return (n<10?'0':'')+n;}
 
-  var BAGS = (window.ZUNIA_BAGS && window.ZUNIA_BAGS.length >= 11)
-    ? window.ZUNIA_BAGS
-    : FALLBACK_BAGS;
+function setIndex(num,kind){
+  var label=pad(num);
+  if(digitsEl.textContent===label){kindEl.textContent=kind;return;}
+  kindEl.textContent=kind;
+  if(reduced){digitsEl.textContent=label;return;}
+  var cur=digitsEl;
+  var anim=cur.animate([{transform:'translateY(0)'},{transform:'translateY(-110%)'}],{duration:700,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+  setTimeout(function(){
+    cur.textContent=label;
+    cur.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:700,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+  },300);
+  anim.onfinish=function(){anim.cancel();};
+}
 
-  var IVORY = 0xF9F2E9;          // page background — fog + journey clear colour
-  var GOLD  = 0xC9A227;          // particle gold
-  var MAX_DPR = 2;
+function buildRing(category,bagCode){
+  curCategory=category;
+  list=CATS[category].map(byCode);
+  N=list.length; STEP=Math.PI*2/N;
+  R=(N===7)?470:411; /* N=7: R raised from 411 so front-adjacent portrait bags (~370px half-width sum) just clear the front piece; N=4 keeps 411 */
+  OMEGA=STEP/4.2;
+  itemsEl.innerHTML=''; dotsEl.innerHTML=''; itemEls=[]; dotEls=[];
+  list.forEach(function(p,i){
+    var el=document.createElement('div');
+    el.className='zg-item'; el.setAttribute('role','button'); el.setAttribute('tabindex','0');
+    el.setAttribute('aria-label',p.name); el.dataset.index=i;
+    el.innerHTML='<div class="zg-art"><img src="'+IMG_PREFIX+p.photo+'" alt="'+p.name+'"></div><div class="zg-art2"><img src="'+IMG_PREFIX+p.photo+'" alt="" aria-hidden="true"></div>';
+    el.addEventListener('click',function(){if(wasDrag)return;openDetail(i);});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(i);}});
+    el.addEventListener('mouseenter',function(){if(window.matchMedia('(hover: hover)').matches){hoverIdx=i;setIndex(i+1,p.kind);}});
+    el.addEventListener('mouseleave',function(){hoverIdx=-1;var f=list[frontIdx];setIndex(frontIdx+1,f.kind);});
+    itemsEl.appendChild(el); itemEls.push(el);
+    var d=document.createElement('span'); d.className='zg-dot'; dotsEl.appendChild(d); dotEls.push(d);
+  });
+  var startIdx=0;
+  if(bagCode){for(var j=0;j<list.length;j++)if(list[j].code===bagCode){startIdx=j;break;}}
+  base=-startIdx*STEP; frontIdx=startIdx; weight=1; fling=0;
+  tabs.forEach(function(t){var on=t.getAttribute('data-zg-cat')===category;t.setAttribute('aria-selected',on?'true':'false');});
+  setIndex(startIdx+1,list[startIdx].kind);
+}
 
-  var reducedMotion = false;
-  try { reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-
-  /* ------------------------------------------------------------------ */
-  /* Helpers                                                              */
-  /* ------------------------------------------------------------------ */
-  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
-
-  // Smoothstep 0..1 between edges a..b
-  function smoothstep(a, b, x) {
-    var t = clamp((x - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
-
-  // Smallest absolute angle between two headings, 0..PI
-  function angleDiff(a, b) {
-    return Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
-  }
-
-  // Canvas-generated radial-gradient texture (glow / shadow discs)
-  function radialTexture(inner, outer, stops) {
-    var c = document.createElement('canvas');
-    c.width = c.height = 256;
-    var ctx = c.getContext('2d');
-    var g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-    for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 256, 256);
-    var tex = new THREE.CanvasTexture(c);
-    return tex;
-  }
-
-  // Gold dust: THREE.Points with per-point size, soft round sprites,
-  // additive blending. Points drift upward and wrap.
-  function makeGoldPoints(count, spreadX, spreadY, spreadZ, sizeMin, sizeMax) {
-    var geo = new THREE.BufferGeometry();
-    var pos = new Float32Array(count * 3);
-    var size = new Float32Array(count);
-    var speed = new Float32Array(count);
-    for (var i = 0; i < count; i++) {
-      pos[i * 3]     = (Math.random() - 0.5) * spreadX;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * spreadY;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * spreadZ;
-      size[i] = sizeMin + Math.random() * (sizeMax - sizeMin);
-      speed[i] = 0.05 + Math.random() * 0.12; // rise speed (units/sec)
-    }
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
-    geo.setAttribute('aSpeed', new THREE.BufferAttribute(speed, 1));
-
-    var mat = new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      uniforms: { uColor: { value: new THREE.Color(GOLD) } },
-      vertexShader: [
-        'attribute float aSize;',
-        'attribute float aSpeed;',
-        'varying float vFade;',
-        'uniform float uTime;',
-        'void main() {',
-        '  vec3 p = position;',
-        '  float range = 7.0;',
-        '  p.y = mod(p.y + uTime * aSpeed + range * 0.5, range) - range * 0.5;',
-        '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
-        '  gl_PointSize = aSize * (240.0 / -mv.z);',
-        '  vFade = 0.35 + 0.65 * (0.5 + 0.5 * sin(uTime * 1.5 + position.x * 4.0));',
-        '  gl_Position = projectionMatrix * mv;',
-        '}'
-      ].join('\n'),
-      fragmentShader: [
-        'uniform vec3 uColor;',
-        'varying float vFade;',
-        'void main() {',
-        '  vec2 uv = gl_PointCoord - 0.5;',
-        '  float d = length(uv);',
-        '  if (d > 0.5) discard;',
-        '  float a = smoothstep(0.5, 0.0, d) * 0.85 * vFade;',
-        '  gl_FragColor = vec4(uColor, a);',
-        '}'
-      ].join('\n')
+function waitImages(){
+  var imgs=Array.prototype.slice.call(itemsEl.querySelectorAll('img'));
+  return new Promise(function(res){
+    var done=false, finish=function(){if(!done){done=true;res();}};
+    setTimeout(finish,2500);
+    var pending=imgs.length;
+    if(!pending){finish();return;}
+    imgs.forEach(function(im){
+      if(im.complete){if(--pending===0)finish();}
+      else{im.addEventListener('load',function(){if(--pending===0)finish();});im.addEventListener('error',function(){if(--pending===0)finish();});}
     });
-    mat.uniforms.uTime = { value: 0 };
-    var points = new THREE.Points(geo, mat);
-    points.frustumCulled = false; // positions wrap in the shader — never cull
-    return points;
-  }
+  });
+}
 
-  // Fit a renderer + camera to the canvas's CSS size
-  function fitRenderer(renderer, camera) {
-    var canvas = renderer.domElement;
-    var w = canvas.clientWidth || canvas.parentElement.clientWidth || 1;
-    var h = canvas.clientHeight || canvas.parentElement.clientHeight || 1;
-    var dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    return { w: w, h: h };
-  }
-
-  // Plane sized to the texture's real aspect (cutouts are ~0.7–0.8 w/h).
-  // Textures load async, so if the image isn't in yet we build at a
-  // fallback aspect and re-fit the geometry the moment it arrives.
-  function planeForTexture(tex, width, photo) {
-    var img = tex.image;
-    var aspect = (img && img.width && img.height) ? img.width / img.height : 0.78;
-    var geo = new THREE.PlaneGeometry(width, width / aspect);
-    var mat = new THREE.MeshBasicMaterial({
-      map: tex, transparent: true, side: THREE.DoubleSide,
-      depthWrite: false
+function runEntrance(){
+  var chrome=Array.prototype.slice.call(overlay.querySelectorAll('.zg-chrome'));
+  var order=['.zg-logo','.zg-tabs','#zg-close-overlay','.zg-side-left','.zg-side-right','.zg-vert','.zg-ghost','.zg-shadow','.zg-dots','.zg-index'];
+  var ordered=[];
+  order.forEach(function(sel){var el=overlay.querySelector(sel);if(el)ordered.push(el);});
+  chrome.forEach(function(el){if(ordered.indexOf(el)<0)ordered.push(el);});
+  if(reduced){entranceStart=performance.now()-2000;return;}
+  if(!firstOpenDone){
+    entranceStart=performance.now()+300;
+    ordered.forEach(function(el,i){
+      var isGhost=el.classList.contains('zg-ghost');
+      var dur=isGhost?1400:1000;
+      var delay=isGhost?150:80+60*i;
+      var from=isGhost?40:14;
+      var a=el.animate([{opacity:0,transform:'translateY('+from+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:dur,delay:delay,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+      a.onfinish=function(){a.cancel();};
     });
-    var mesh = new THREE.Mesh(geo, mat);
-    if (!(img && img.width && img.height) && photo) {
-      onTexLoaded(photo, function () {
-        var im = tex.image;
-        if (!im || !im.width || !im.height) return;
-        mesh.geometry.dispose();
-        mesh.geometry = new THREE.PlaneGeometry(width, width / (im.width / im.height));
-      });
-    }
-    return mesh;
+  }else{
+    entranceStart=performance.now()-2000;
+    var f=overlay.animate([{opacity:0},{opacity:1}],{duration:300,easing:'ease'});
+    f.onfinish=function(){f.cancel();};
   }
+  firstOpenDone=true;
+}
 
-  /* ------------------------------------------------------------------ */
-  /* Texture preloading (shared)                                          */
-  /* ------------------------------------------------------------------ */
-  var manager = new THREE.LoadingManager();
-  var loader = new THREE.TextureLoader(manager);
-  var textures = {};      // photo path -> THREE.Texture
-  var texturesLoaded = 0;
+function openRing(category,bagCode){
+  category=(category==='handbags')?'handbags':'totes';
+  returnFocus=document.activeElement;
+  detail=false; dCur=0; openedIdx=-1; selColour='Original';
+  overlay.classList.remove('zg-detail');
+  overlay.hidden=false; overlay.classList.add('zg-open');
+  document.body.style.overflow='hidden';
+  buildRing(category,bagCode);
+  if(!rafId){lastFrame=performance.now();rafId=requestAnimationFrame(tick);}
+  waitImages().then(runEntrance);
+}
+function hideOverlay(){
+  overlay.classList.remove('zg-open'); overlay.hidden=true;
+  document.body.style.overflow='';
+  if(rafId){cancelAnimationFrame(rafId);rafId=null;}
+  if(returnFocus&&returnFocus.focus){try{returnFocus.focus();}catch(e){}}
+}
+function closeRing(){
+  if(detail){closeDetail(function(){hideOverlay();});}
+  else hideOverlay();
+}
 
-  // r128 sets texture.image only AFTER the image loads, so callbacks
-  // registered here are the reliable way to know a texture is ready.
-  var texLoadCallbacks = {}; // photo path -> [fn]
-  function onTexLoaded(photo, fn) {
-    var tex = textures[photo];
-    if (tex && tex.image && tex.image.complete && tex.image.width) { fn(tex); return; }
-    (texLoadCallbacks[photo] = texLoadCallbacks[photo] || []).push(fn);
-  }
-
-  function loadTexture(photo, onOne) {
-    var tex = loader.load(photo, function () {
-      texturesLoaded++;
-      var cbs = texLoadCallbacks[photo] || [];
-      texLoadCallbacks[photo] = [];
-      cbs.forEach(function (fn) { try { fn(tex); } catch (e) {} });
-      if (onOne) onOne(tex);
-    });
-    tex.encoding = THREE.sRGBEncoding;
-    tex.anisotropy = 4;
-    textures[photo] = tex;
-    return tex;
-  }
-
-  // Kick off loads for all 11 up front; hero starts as soon as pr8 lands,
-  // journey starts once the manager reports everything done.
-  var heroTex = loadTexture(BAGS[1].photo); // ZUNIA-02 Blush Pink
-  BAGS.forEach(function (b) { if (b.photo !== BAGS[1].photo) loadTexture(b.photo); });
-
-  /* ------------------------------------------------------------------ */
-  /* 1. HERO SCENE — one large floating bag, centre-right                */
-  /* ------------------------------------------------------------------ */
-  var hero = null;
-
-  function initHero() {
-    var canvas = document.getElementById('heroCanvas');
-    if (!canvas) return null;
-
-    var renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-    } catch (e) { return null; } // WebGL context creation failed — silent
-    if (!renderer.getContext()) return null;
-    renderer.setClearColor(0x000000, 0); // page champagne gradient shows through
-    renderer.outputEncoding = THREE.sRGBEncoding;
-
-    var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    camera.position.set(0, 0, 7);
-
-    // Soft radial gold glow behind the bag
-    var glowTex = radialTexture(0, 128, [
-      [0, 'rgba(201,162,39,0.34)'],
-      [0.45, 'rgba(201,162,39,0.14)'],
-      [1, 'rgba(201,162,39,0)']
-    ]);
-    var glow = new THREE.Mesh(
-      new THREE.PlaneGeometry(7.5, 7.5),
-      new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false })
-    );
-    glow.position.set(1.2, 0, -1.2);
-    scene.add(glow);
-
-    // Soft elliptical shadow beneath the bag
-    var shadowTex = radialTexture(0, 128, [
-      [0, 'rgba(40,25,15,0.32)'],
-      [0.6, 'rgba(40,25,15,0.12)'],
-      [1, 'rgba(40,25,15,0)']
-    ]);
-    var shadow = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.4, 1.5),
-      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.8 })
-    );
-    shadow.position.set(1.2, -2.35, -0.4);
-    scene.add(shadow);
-
-    // The bag — added once its texture image has real dimensions
-    var bag = null;
-    function addBag() {
-      if (bag || !heroTex.image || !heroTex.image.width) return;
-      bag = planeForTexture(heroTex, 3.1, BAGS[1].photo);
-      bag.renderOrder = 2;
-      scene.add(bag);
-      layoutHero();
-    }
-    onTexLoaded(BAGS[1].photo, addBag); // fires now if already loaded
-
-    // Gold dust, ~250 points
-    var dust = makeGoldPoints(250, 12, 7, 4, 0.07, 0.18);
-    dust.position.set(0.6, 0, 0);
-    scene.add(dust);
-
-    // Mouse parallax (lerped, a few degrees)
-    var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-    function onPointer(e) {
-      mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
-      mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
-    }
-    window.addEventListener('pointermove', onPointer, { passive: true });
-
-    // Desktop: bag sits ~+1.2 right so the HTML headline owns the left.
-    // Narrow/mobile: centre it, smaller, and LOW — below the copy, never behind the text.
-    var heroBaseY = 0;
-    function layoutHero() {
-      var narrow = window.innerWidth < 768;
-      var x = narrow ? 0 : 1.2;
-      if (bag) bag.position.x = x;
-      glow.position.x = x;
-      shadow.position.x = x;
-      heroBaseY = narrow ? -1.65 : 0;
-      glow.position.y = narrow ? heroBaseY : 0;
-      if (bag) bag.position.y = heroBaseY;
-      // Smaller bag on phones so it never crowds the headline
-      if (bag) {
-        var w = narrow ? 1.7 : 3.1;
-        var aspect = (heroTex.image && heroTex.image.width)
-          ? heroTex.image.width / heroTex.image.height : 0.78;
-        bag.scale.set(w / 3.1, (w / aspect) / (3.1 / aspect), 1);
-      }
-    }
-    window.addEventListener('resize', layoutHero);
-
-    var visible = true;
-    if ('IntersectionObserver' in window) {
-      var heroSection = document.getElementById('hero3d') || canvas.parentElement;
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-      }, { threshold: 0 }).observe(heroSection);
-    }
-
-    fitRenderer(renderer, camera);
-
-    var state = {
-      renderer: renderer, scene: scene, camera: camera, bag: null,
-      dust: dust, visible: true, ready: false,
-      get x() { return bag ? bag.position.x : 0; }
-    };
-
-    // Per-frame update; called from the shared rAF loop
-    state.update = function (t) {
-      if (!visible) return; // paused off-screen to save GPU
-      mouse.x += (mouse.tx - mouse.x) * 0.05;
-      mouse.y += (mouse.ty - mouse.y) * 0.05;
-      // Gentle parallax on the whole scene — a few degrees only
-      scene.rotation.y = mouse.x * 0.10;
-      scene.rotation.x = -mouse.y * 0.06;
-      if (bag) {
-        // Slow Y oscillation (always angled — never dead-frontal, so it reads 3D in a still) + vertical float
-        bag.rotation.y = 0.45 + Math.sin(t * 0.4) * 0.35;
-        bag.position.y = heroBaseY + Math.sin(t * 0.8) * 0.12;
-        // Shadow breathes with the float
-        var s = 1 - Math.sin(t * 0.8) * 0.05;
-        shadow.scale.set(s, s, 1);
-        shadow.material.opacity = 0.8 - Math.sin(t * 0.8) * 0.08;
-        if (!state.ready) state.ready = true;
-      }
-      if (dust.material.uniforms.uTime) dust.material.uniforms.uTime.value = t;
-      renderer.render(scene, camera);
-    };
-
-    state.resize = function () { fitRenderer(renderer, camera); layoutHero(); };
-    state._bag = function () { return bag; };
-    // Keep state.bag live for debugging
-    Object.defineProperty(state, 'bag', { get: function () { return bag; } });
-
-    return state;
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* 2. JOURNEY SCENE — 11 bags on a 3D ring, camera orbits on scroll    */
-  /* ------------------------------------------------------------------ */
-  var journey = null;
-
-  function initJourney() {
-    var canvas = document.getElementById('journeyCanvas');
-    var section = document.getElementById('journey');
-    if (!canvas || !section) return null;
-
-    var renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-    } catch (e) { return null; }
-    if (!renderer.getContext()) return null;
-    renderer.setClearColor(IVORY, 1); // warm ivory — matches page + fog
-    renderer.outputEncoding = THREE.sRGBEncoding;
-
-    var scene = new THREE.Scene();
-    scene.background = new THREE.Color(IVORY);
-    scene.fog = new THREE.Fog(IVORY, 14, 28); // distant bags fade into ivory
-
-    var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-
-    var RING_R = 6.5;   // ring radius
-    var CAM_R = 13;     // camera orbit radius (nearest bag ~6.5 away — fills
-                        // ~60% of frame height at max scale, never overflows)
-    var CAM_H = 1.2;    // camera height
-    var TOTAL_TURN = Math.PI * 2 * 0.9; // almost a full turn over the scroll
-
-    var ringGroup = new THREE.Group();
-    scene.add(ringGroup);
-
-    // One textured plane per bag, evenly spaced on the XZ circle
-    var bags = BAGS.map(function (b, i) {
-      var angle = (i / BAGS.length) * Math.PI * 2;
-      var mesh = planeForTexture(textures[b.photo], 2.0, b.photo);
-      mesh.position.set(Math.sin(angle) * RING_R, 0, Math.cos(angle) * RING_R);
-      mesh.renderOrder = 2;
-      mesh.userData.angle = angle;
-      mesh.userData.baseY = 0;
-      ringGroup.add(mesh);
-      return mesh;
-    });
-
-    // Gold dust, 150 points, spread across the ring volume
-    var dust = makeGoldPoints(150, 16, 7, 16, 0.06, 0.15);
-    scene.add(dust);
-
-    // Labels: group 0 → 0–0.33, group 1 → 0.33–0.66, group 2 → 0.66–1
-    var labels = Array.prototype.slice.call(
-      document.querySelectorAll('.journey-label')
-    );
-    function setLabels(progress) {
-      labels.forEach(function (el) {
-        var g = parseInt(el.getAttribute('data-group') || '0', 10);
-        var on = (g === 0 && progress < 0.33) ||
-                 (g === 1 && progress >= 0.33 && progress < 0.66) ||
-                 (g === 2 && progress >= 0.66);
-        el.classList.toggle('on', on);
-        el.style.opacity = on ? '1' : '0';
-      });
-    }
-
-    var progress = 0;
-    var visible = true;
-    var scrollReady = false;
-
-    // GSAP ScrollTrigger (preferred) — scrubbed orbit
-    var useGsap = false;
-    try {
-      if (window.gsap && window.ScrollTrigger) {
-        window.gsap.registerPlugin(window.ScrollTrigger);
-        window.ScrollTrigger.create({
-          trigger: '#journey',
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1,
-          onUpdate: function (self) { progress = clamp(self.progress, 0, 1); }
-        });
-        useGsap = true;
-        scrollReady = true;
-      }
-    } catch (e) { useGsap = false; }
-
-    // Fallback: plain scroll listener from the section's bounding rect
-    if (!useGsap) {
-      var onScroll = function () {
-        var rect = section.getBoundingClientRect();
-        var total = rect.height - window.innerHeight;
-        progress = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      onScroll();
-      scrollReady = true;
-    }
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-      }, { threshold: 0 }).observe(section);
-    }
-
-    fitRenderer(renderer, camera);
-
-    var state = {
-      renderer: renderer, scene: scene, camera: camera,
-      progress: 0, cameraAngle: 0, visible: true, ready: false,
-      bags: bags, labels: labels
-    };
-
-    state.update = function (t) {
-      if (!visible) return;
-      // Orbit: θ sweeps almost a full turn as progress goes 0 → 1
-      var theta = progress * TOTAL_TURN;
-      state.progress = progress;
-      state.cameraAngle = theta;
-      camera.position.set(Math.sin(theta) * CAM_R, CAM_H, Math.cos(theta) * CAM_R);
-      camera.lookAt(0, 0, 0);
-
-      // Each bag faces the camera and grows as it nears it
-      for (var i = 0; i < bags.length; i++) {
-        var m = bags[i];
-        m.lookAt(camera.position);
-        var d = angleDiff(m.userData.angle, theta);
-        var near = 1 - smoothstep(0, 1.2, d); // 1 when closest, 0 when far
-        var s = 1 + 0.35 * near;
-        m.scale.set(s, s, 1);
-        // Nearest bag lifts a touch, for a gentle "spotlight" feel
-        m.position.y = near * 0.25 + Math.sin(t * 0.7 + i) * 0.05;
-      }
-
-      setLabels(progress);
-      if (dust.material.uniforms.uTime) dust.material.uniforms.uTime.value = t;
-      renderer.render(scene, camera);
-      state.ready = true;
-    };
-
-    state.resize = function () { fitRenderer(renderer, camera); };
-    return state;
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* 3. Boot + shared render loop                                         */
-  /* ------------------------------------------------------------------ */
-  function boot() {
-    try { hero = initHero(); } catch (e) { hero = null; }
-    try { journey = initJourney(); } catch (e) { journey = null; }
-
-    window.ZUNIA3D = { hero: hero, journey: journey };
-
-    // Journey starts once ALL textures are in; hero starts on pr8 alone.
-    // (Meshes were built from the texture objects already — they pop in
-    // as each image arrives; the loop below simply starts rendering.)
-    var clock = new THREE.Clock();
-    var started = false;
-
-    function loop() {
-      requestAnimationFrame(loop);
-      var t = reducedMotion ? 0 : clock.getElapsedTime();
-      if (hero) { try { hero.update(t); } catch (e) {} }
-      if (journey) { try { journey.update(t); } catch (e) {} }
-      started = true;
-    }
-
-    // Wait for the hero texture before first frame so the hero is never
-    // an empty canvas; journey textures stream in behind it.
-    function startWhenHeroReady() {
-      onTexLoaded(BAGS[1].photo, function () { if (!started) loop(); });
-      // Safety net: never hang if the image errors / never arrives
-      setTimeout(function () { if (!started) loop(); }, 4000);
-    }
-    startWhenHeroReady();
-
-    // Resize: ResizeObserver on each canvas's parent, plus window resize
-    function onResize() {
-      if (hero) { try { hero.resize(); } catch (e) {} }
-      if (journey) { try { journey.resize(); } catch (e) {} }
-    }
-    window.addEventListener('resize', onResize);
-    if ('ResizeObserver' in window) {
-      var ro = new ResizeObserver(onResize);
-      if (hero) ro.observe(hero.renderer.domElement.parentElement);
-      if (journey) ro.observe(journey.renderer.domElement.parentElement);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
-})();
-
-</script>
-
-<script>
-/* ============ PAGE JS (runs after the 3D scene script) ============ */
-var WA_NUMBER = '923209020941';
-/* PRODUCTS = ZUNIA_BAGS + the short name used in the WhatsApp message (parenthetical dropped). */
-var PRODUCTS = (window.ZUNIA_BAGS || []).map(function(b){
-  return {
-    code: b.code, name: b.name.replace(/\s*\([^)]*\)\s*$/, ''), display: b.name,
-    photo: b.photo, cat: b.cat, catLabel: b.catLabel
+function animateBlend(to,cb){
+  if(dAnim){cancelAnimationFrame(dAnim);dAnim=null;}
+  if(reduced){dCur=to;if(cb)cb();return;}
+  var from=dCur, start=performance.now();
+  var step=function(now){
+    var t=clamp((now-start)/560,0,1);
+    dCur=lerp(from,to,easeInOutCubic(t));
+    if(t<1){dAnim=requestAnimationFrame(step);}else{dAnim=null;if(cb)cb();}
   };
-});
-/* Swatch filters match the ring page exactly; they are previews of the same photo. */
-var SWATCHES = [
-  { name:'Original',  filter:'none',                                                       hex:'#F9F2E9' },
-  { name:'Black',     filter:'grayscale(.9) brightness(.55) contrast(1.08)',               hex:'#292727' },
-  { name:'Mocha',     filter:'sepia(.55) saturate(1.05) brightness(.92) hue-rotate(-8deg)', hex:'#9B7863' },
-  { name:'Burgundy',  filter:'hue-rotate(-30deg) saturate(1.4) brightness(.8) sepia(.25)',  hex:'#742F3D' }
-];
-function waLink(p){
-  var msg = 'Hello ZUNIA, I would like to order the ' + p.name + ' (' + p.code + '). Please share the price and availability.';
-  return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  dAnim=requestAnimationFrame(step);
 }
-function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-/* ============ WEBGL / SCENE FALLBACK ============ */
-function webglAvailable(){
-  try {
-    var c = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
-  } catch (e) { return false; }
-}
-function applyFallback(){
-  /* No WebGL, or the 3D scene never initialised (window.ZUNIA3D set by zunia-3d.js):
-     hide canvases, show the hero photo + the static 11-bag strip in the journey. */
-  var sceneOk = !!(window.ZUNIA3D && window.ZUNIA3D.hero);
-  if (!webglAvailable() || !sceneOk) {
-    document.documentElement.classList.add('no-webgl');
-  }
-}
-if (!webglAvailable()) { applyFallback(); }
-else if (document.readyState === 'complete') { setTimeout(applyFallback, 500); }
-else { window.addEventListener('load', function(){ setTimeout(applyFallback, 500); }); }
-
-/* ============ RENDER: journey static strip (no-WebGL fallback) ============ */
-(function renderJourneyStatic(){
-  var host = document.getElementById('journeyStaticRow');
-  if(!host) return;
-  host.innerHTML = PRODUCTS.map(function(p){
-    return '<div class="strip-item"><img src="' + p.photo + '" alt="' + esc(p.display) + '" loading="lazy">' +
-      '<span>' + p.code + '</span><em>' + esc(p.display) + '</em></div>';
-  }).join('');
-})();
-
-/* ============ RENDER: collection grid ============ */
-(function renderGrid(){
-  var host = document.getElementById('productGrid');
-  if(!host) return;
-  host.innerHTML = PRODUCTS.map(function(p){
-    var dots = SWATCHES.map(function(s, i){
-      return '<button type="button" class="sw' + (i===0 ? ' active' : '') + '" data-filter="' + esc(s.filter) + '" data-name="' + s.name + '" style="background:' + s.hex + '" aria-label="Preview in ' + s.name + '" title="' + s.name + ' (preview)"></button>';
-    }).join('');
-    return '<article class="card" data-cat="' + p.cat + '">' +
-      '<div class="card-img"><img src="' + p.photo + '" alt="' + esc(p.display) + '" loading="lazy"></div>' +
-      '<div class="card-body">' +
-        '<span class="card-code">' + p.code + '</span>' +
-        '<h3 class="card-name">' + esc(p.display) + '</h3>' +
-        '<span class="card-cat">' + p.catLabel + ' · Price on WhatsApp</span>' +
-        '<div class="swatches">' + dots + '<span class="sw-label">Colour: Original (preview)</span></div>' +
-        '<a class="btn-wa" href="' + waLink(p) + '" target="_blank" rel="noopener">Order on WhatsApp</a>' +
-      '</div></article>';
-  }).join('');
-})();
-
-/* ============ FILTERS ============ */
-(function filters(){
-  var btns = document.querySelectorAll('.filter-btn');
-  var cards = document.querySelectorAll('#productGrid .card');
-  btns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      btns.forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      var f = btn.getAttribute('data-filter');
-      cards.forEach(function(c){
-        c.classList.toggle('hidden', f !== 'all' && c.getAttribute('data-cat') !== f);
-      });
-    });
+function fillPanel(p){
+  document.getElementById('zg-panel-cat').textContent=p.cat;
+  document.getElementById('zg-panel-name').textContent=p.name;
+  document.getElementById('zg-panel-desc').textContent=p.desc;
+  var sw=document.getElementById('zg-swatches'); sw.innerHTML='';
+  SWATCH_NAMES.forEach(function(name){
+    var b=document.createElement('button');
+    b.type='button'; b.className='zg-swatch'+(name==='Original'?' zg-selected':'');
+    b.setAttribute('role','radio'); b.setAttribute('aria-checked',name==='Original'?'true':'false');
+    b.setAttribute('aria-label',name+' colour preview');
+    b.style.background=name==='Original'?p.hex:SWATCH_HEX[name];
+    b.addEventListener('click',function(){selectSwatch(name);});
+    sw.appendChild(b);
   });
-})();
+  waBtn.innerHTML='Order on WhatsApp &rarr;';
+  var arts=itemEls[openedIdx].querySelectorAll('img');
+  arts.forEach(function(im){im.style.filter='url(#zg-clean)';});
+}
 
-/* ============ SWATCHES (colour preview) ============ */
-(function swatches(){
-  document.querySelectorAll('#productGrid .card').forEach(function(card){
-    var img = card.querySelector('.card-img img');
-    var label = card.querySelector('.sw-label');
-    card.querySelectorAll('.sw').forEach(function(dot){
-      dot.addEventListener('click', function(){
-        card.querySelectorAll('.sw').forEach(function(d){ d.classList.remove('active'); });
-        dot.classList.add('active');
-        img.style.filter = dot.getAttribute('data-filter');
-        label.textContent = 'Colour: ' + dot.getAttribute('data-name') + ' (preview)';
-      });
-    });
+function openDetail(i){
+  if(detail||i<0||i>=N)return;
+  openedIdx=i; detail=true; selColour='Original';
+  fillPanel(list[i]);
+  overlay.classList.add('zg-detail');
+  setIndex(i+1,list[i].kind);
+  animateBlend(1);
+  setTimeout(function(){detailClose.focus();},320);
+}
+function closeDetail(cb){
+  if(!detail){if(cb)cb();return;}
+  detail=false;
+  overlay.classList.remove('zg-detail');
+  animateBlend(0,function(){
+    openedIdx=-1;
+    var f=list[frontIdx]; setIndex(frontIdx+1,f.kind);
+    if(itemEls[frontIdx])itemEls[frontIdx].focus();
+    if(cb)cb();
   });
-})();
+}
 
-/* ============ JOURNEY PROGRESS BAR (scroll-driven, no GSAP needed) ============ */
-(function journeyProgress(){
-  var section = document.getElementById('journey');
-  var fill = document.getElementById('journeyProgressFill');
-  if (!section || !fill) return;
-  var ticking = false;
-  function update(){
-    ticking = false;
-    var rect = section.getBoundingClientRect();
-    var total = rect.height - window.innerHeight;
-    var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
-    fill.style.width = (p * 100).toFixed(1) + '%';
+function selectSwatch(name){
+  if(openedIdx<0)return;
+  selColour=name;
+  var p=list[openedIdx];
+  var item=itemEls[openedIdx];
+  var art=item.querySelector('.zg-art img');
+  var art2=item.querySelector('.zg-art2 img');
+  var f='url(#zg-clean)'+(FILTERS[name]==='none'?'':' '+FILTERS[name]);
+  art2.style.filter=f;
+  var layer=item.querySelector('.zg-art2');
+  if(reduced){art.style.filter=f;layer.style.opacity='0';}
+  else{
+    layer.classList.add('zg-swap'); layer.style.opacity='1';
+    setTimeout(function(){
+      art.style.filter=f;
+      layer.style.transition='none'; layer.style.opacity='0';
+      setTimeout(function(){layer.style.transition='';},50);
+    },360);
+    bounceStart=performance.now();
   }
-  function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  update();
-})();
+  document.getElementById('zg-panel-name').textContent = name==='Original'?p.name:p.name+' — '+name+' preview';
+  item.setAttribute('aria-label',name==='Original'?p.name:p.name+' — '+name+' preview');
+  var btns=panel.querySelectorAll('.zg-swatch');
+  btns.forEach(function(b,bi){
+    var on=SWATCH_NAMES[bi]===name;
+    b.classList.toggle('zg-selected',on);
+    b.setAttribute('aria-checked',on?'true':'false');
+  });
+}
 
-/* ============ GSAP ENTRANCE + SCROLL REVEALS (guarded) ============ */
-(function motion(){
-  if (typeof gsap === 'undefined') return; /* page still reads fine without animation */
-  try {
-    gsap.from('.hero-overlay h1', { opacity:0, y:26, duration:1.1, ease:'power3.out', delay:.15 });
-    gsap.from('.hero-overlay .tagline, .hero-overlay .lede', { opacity:0, y:18, duration:.9, ease:'power3.out', delay:.45, stagger:.12 });
-    gsap.from('.hero-cta, .hero-note', { opacity:0, y:14, duration:.8, ease:'power3.out', delay:1.0, stagger:.1 });
-    gsap.from('.hero-scroll', { opacity:0, duration:.8, delay:1.4 });
-    if (typeof ScrollTrigger !== 'undefined') {
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.utils.toArray('.fact, .card').forEach(function(el, i){
-        gsap.from(el, {
-          opacity:0, y:26, duration:.7, ease:'power3.out', delay:(i % 4) * .06,
-          scrollTrigger:{ trigger: el, start:'top 88%', once:true }
-        });
-      });
+function waMessage(p){
+  var variant=selColour==='Original'?p.colour:selColour;
+  var lines=['Hello ZUNIA! I would like to order:','Product: '+p.name,'Colour: '+variant,'Code: '+p.code,'Category: '+p.cat,'Photo: '+IMG_PREFIX+p.photo,'Please share its price, availability and delivery details.'];
+  return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(lines.join('\n'));
+}
+
+function flyToWhatsApp(){
+  var p=list[openedIdx]; if(!p)return;
+  var url=waMessage(p);
+  waBtn.innerHTML='Opening WhatsApp \u2713';
+  setTimeout(function(){waBtn.innerHTML='Order on WhatsApp &rarr;';},1800);
+  if(reduced){window.open(url,'_blank');return;}
+  var item=itemEls[openedIdx];
+  var r=item.getBoundingClientRect();
+  var t=waBtn.getBoundingClientRect();
+  var sx=r.left, sy=r.top, w=r.width, h=r.height;
+  var ex=t.left+t.width/2-w/2, ey=t.top+t.height/2-h/2;
+  var cxp=sx+0.62*(ex-sx), cyp=Math.max(0,Math.min(sy,ey)-0.12*h);
+  var targetScale=Math.max(0.04,(t.width*0.9)/w);
+  var fly=document.createElement('div');
+  fly.className='zg-fly';
+  fly.style.left='0px'; fly.style.top='0px'; fly.style.width=w+'px'; fly.style.height=h+'px';
+  var img=document.createElement('img');
+  img.src=IMG_PREFIX+p.photo; img.alt='';
+  img.style.filter='url(#zg-clean) drop-shadow(0 10px 14px rgba(90,70,60,.18))'+(FILTERS[selColour]==='none'?'':' '+FILTERS[selColour]);
+  fly.appendChild(img); document.body.appendChild(fly);
+  var frames=[];
+  for(var k=0;k<=25;k++){
+    var tt=k/25, mt=1-tt;
+    var bx=mt*mt*sx+2*mt*tt*cxp+tt*tt*ex;
+    var by=mt*mt*sy+2*mt*tt*cyp+tt*tt*ey;
+    var sc;
+    if(tt<=0.12){sc=1+0.06*Math.sin(Math.PI*tt/0.12);}
+    else{var u2=(tt-0.12)/0.88;sc=targetScale+(1.06-targetScale)*Math.pow(1-u2,0.55);}
+    var rot=-14*Math.sin(Math.PI*tt);
+    var op=tt<0.9?1:1-0.6*(tt-0.9)/0.1;
+    frames.push({transform:'translate('+bx+'px,'+by+'px) scale('+sc+') rotate('+rot+'deg)',opacity:op});
+  }
+  var anim=fly.animate(frames,{duration:950,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'});
+  anim.onfinish=function(){fly.remove();window.open(url,'_blank');};
+}
+
+function tick(now){
+  rafId=requestAnimationFrame(tick);
+  var dtMs=clamp(now-lastFrame,0,50); lastFrame=now;
+  var dt=dtMs/1000;
+  if(!document.hidden&&!detail){
+    if(!dragging){
+      base+=OMEGA*dt*weight;
+      if(weight<1)weight=Math.min(1,weight+0.8*dt);
+      if(fling!==0){
+        base+=fling*(dtMs/16.7);
+        fling*=Math.pow(0.92,dtMs/16.7);
+        if(Math.abs(fling)<0.0005)fling=0;
+      }
     }
-  } catch (e) { /* animations are decorative; never break the page */ }
+  }
+  var up=uPx();
+  var chosen=null, chosenX=0;
+  if(openedIdx>=0){
+    var th0=base+openedIdx*STEP;
+    chosenX=CX+R*Math.sin(th0);
+  }
+  var tgt=detailTarget();
+  var bestCos=-2;
+  for(var i=0;i<N;i++){
+    var th=base+i*STEP, c=Math.cos(th), s=Math.sin(th), k=(1+c)/2;
+    var x=CX+R*s, y=CY+(1-k)*DROP, sc=S0*(0.72+0.28*k), rot=TILT*s, z=Math.round(k*100)+1, op=1;
+    if(c>bestCos){bestCos=c;frontIdx=i;}
+    if(entranceStart!==null){
+      var el2=now-entranceStart;
+      var pr=clamp((el2-(1-c)*260)/1000,0,1); pr=easeOutCubic(pr);
+      y+=36*(1-pr); sc*=0.95+0.05*pr; op*=pr;
+    }
+    if(bounceStart!==null){
+      var bt=(now-bounceStart)/420;
+      if(bt>=1)bounceStart=null; else if(i===openedIdx)sc*=1+0.035*Math.sin(Math.PI*bt);
+    }
+    var d=dCur;
+    if(openedIdx===i){
+      x=lerp(x,tgt.x,d); y=lerp(y,tgt.y,d); sc=lerp(sc,tgt.s,d); rot=lerp(rot,0,d); z=300;
+    }else if(openedIdx>=0&&d>0){
+      x+=(x>=chosenX?1:-1)*240*d;
+      sc*=1-0.45*d; op*=Math.max(0,1-1.4*d);
+    }
+    var el3=itemEls[i];
+    el3.style.transform='translate('+(x*up)+'px,'+(y*up)+'px) scale('+sc+') rotate('+rot+'deg)';
+    el3.style.zIndex=z;
+    el3.style.opacity=op;
+    el3.style.pointerEvents=(openedIdx>=0&&i!==openedIdx&&d>0.05)?'none':'';
+  }
+  if(hoverIdx<0&&!detail){
+    var f=list[frontIdx];
+    if(digitsEl.textContent!==pad(frontIdx+1))setIndex(frontIdx+1,f.kind);
+  }
+  if(activeDot!==frontIdx){
+    activeDot=frontIdx;
+    dotEls.forEach(function(dd,di){dd.classList.toggle('zg-active',di===frontIdx);});
+  }
+  var shX=0, shY=0, shS=1;
+  if(dCur>0){
+    shX=(tgt.x-718)*0.82*dCur; shY=(tgt.y-418)*dCur+(isPhone()?-60*dCur:0); shS=1-0.45*dCur;
+  }
+  shadowEl.style.transform='translate('+(shX*up)+'px,'+(shY*up)+'px) scaleX('+shS+')';
+  dotsEl.style.opacity=String(1-dCur);
+  if(openedIdx>=0){
+    detailClose.style.left=((tgt.x+205*tgt.s)*up)+'px';
+    detailClose.style.top=((tgt.y-200*tgt.s)*up)+'px';
+  }
+}
+
+/* drag + fling */
+stage.addEventListener('pointerdown',function(e){
+  if(detail||e.button!==0&&e.pointerType==='mouse')return;
+  dragging=true; dragMoved=false; dragAccum=0; vel=0; lastX=e.clientX; lastT=performance.now();
+  stage.classList.add('zg-dragging');
+});
+window.addEventListener('pointermove',function(e){
+  if(!dragging)return;
+  var now=performance.now();
+  var dxPx=e.clientX-lastX; lastX=e.clientX;
+  var dxDesign=dxPx/(stage.clientWidth/1440);
+  var dth=dxDesign/R;
+  base+=dth;
+  var dtMs=Math.max(1,now-lastT); lastT=now;
+  var perFrame=dth/(dtMs/16.7);
+  vel=0.6*vel+0.4*perFrame;
+  dragAccum+=Math.abs(dxDesign);
+  if(dragAccum>6&&!dragMoved){dragMoved=true;wasDrag=true;try{stage.setPointerCapture(e.pointerId);}catch(err){}}
+});
+function endDrag(){
+  if(!dragging)return;
+  dragging=false; stage.classList.remove('zg-dragging');
+  if(dragMoved){fling=clamp(vel,-0.12,0.12);weight=0;setTimeout(function(){wasDrag=false;},50);}
+}
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',endDrag);
+
+detailClose.addEventListener('click',function(){closeDetail();});
+document.getElementById('zg-close-overlay').addEventListener('click',function(){closeRing();});
+waBtn.addEventListener('click',flyToWhatsApp);
+tabs.forEach(function(t){
+  t.addEventListener('click',function(){
+    var cat=t.getAttribute('data-zg-cat');
+    if(cat===curCategory)return;
+    if(detail){closeDetail(function(){openRing(cat);});}
+    else openRing(cat);
+  });
+});
+overlay.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){e.stopPropagation();if(detail)closeDetail();else closeRing();}
+});
+
+window.ZUNIA=window.ZUNIA||{};
+window.ZUNIA.openRing=openRing;
+window.ZUNIA.closeRing=closeRing;
+window.ZUNIA.__ring={get state(){return{category:curCategory,front:frontIdx,detail:detail,opened:openedIdx,colour:selColour};}};
 })();
 </script>
+<!-- SECTION: RING END -->
+
 </body>
 </html>
