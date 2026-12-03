@@ -14,7 +14,7 @@
    ZUNIA HERO v2 — scroll-scrubbed isolated model.
    Single HTML file, vanilla CSS + GSAP 3 + ScrollTrigger
    (inlined, no CDN dependency at runtime), no React /
-   Tailwind / build step. No nav, no CTA buttons.
+   Tailwind / build step. Landing header on top; no CTA buttons.
    The model is isolated by TWO-VIDEO CANVAS COMPOSITING:
    an RGB video + a grayscale alpha-mask video are drawn to a
    <canvas> and the mask luminance becomes the alpha channel,
@@ -30,6 +30,9 @@
   --wa-dark:#1fbf5f;
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,sans-serif;
+  --zh-u:min(calc(100vw/1600),calc(100vh/900));
+  /* landing header height: 20u+15u padding + 220px lockup (77px tall) */
+  --hdr-h:calc(35*var(--zh-u) + 77px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -122,16 +125,21 @@ video{display:block}
   position:absolute;
   z-index:1;
   right:30vw;
-  top:50%;
+  top:calc(50% + var(--hdr-h)/2);
   transform:translateY(-50%);
-  height:92vh;
-  height:92dvh;
+  height:calc(92vh - var(--hdr-h));
+  height:calc(92dvh - var(--hdr-h));
 }
 #heroCanvas{
   height:100%;
   width:auto;
   display:block;
   background:transparent;
+  /* cut crossfade (item 11): the canvas dips to opacity 0 while the
+     displayed frame and the target sit on opposite sides of the
+     5.0s->6.0s cut; the .15s transition turns the jump into a fade. */
+  opacity:1;
+  transition:opacity .15s ease;
 }
 /* hidden source videos: still load + seek, never visible */
 .sr-video{
@@ -152,8 +160,9 @@ video{display:block}
   }
   .hero-title{font-size:clamp(2.2rem,4.6vw,3.4rem)}
   .hero-media{
-    height:80vh;
-    height:80dvh;
+    top:calc(50% + var(--hdr-h)/2);
+    height:calc(80vh - var(--hdr-h));
+    height:calc(80dvh - var(--hdr-h));
   }
 }
 
@@ -161,7 +170,7 @@ video{display:block}
    Text on top, model below, centred slightly right, never
    overlapping the text. */
 @media (max-width:1023px) and (orientation:portrait), (max-width:767px){
-  #hero{display:block}
+  #hero{display:block;padding-top:var(--hdr-h)}
   .hero-text{
     max-width:100%;
     padding:34px 24px 0;
@@ -205,12 +214,40 @@ video{display:block}
   .hero-media{
     right:30vw;
     left:auto;
-    top:50%;
+    top:calc(50% + var(--hdr-h)/2);
     bottom:auto;
     transform:translateY(-50%);
-    height:88vh;
-    height:88dvh;
+    height:calc(88vh - var(--hdr-h));
+    height:calc(88dvh - var(--hdr-h));
   }
+}
+
+/* ---------- landing header (item 6) ----------
+   Same lockup / nav as landing.html (.zh-header family), so the
+   hero shares the site identity. White band: the lockup jpg has a
+   white background, so it blends into the band exactly as on
+   landing. Absolute at the top of the sticky hero, so it stays
+   pinned through the whole 400vh scrub; the model and text sit
+   below it (see --hdr-h). No Saved button: the hero has no
+   favourites, so there is nothing for it to open. */
+.zh-header{position:absolute;top:0;left:0;right:0;z-index:5;background:#fff;padding:calc(20*var(--zh-u)) calc(46*var(--zh-u)) calc(15*var(--zh-u))}
+.zh-header a{color:inherit;text-decoration:none}
+.zh-header a:focus-visible{outline:2px solid #3E3A3C;outline-offset:3px}
+.zh-r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.zh-brand{justify-self:start;display:block;width:220px;flex:none}
+.zh-brand img{display:block;width:100%;height:auto}
+.zh-wide{font-family:"Cormorant Garamond",Georgia,serif;text-transform:uppercase}
+.zh-tabs{display:flex;gap:calc(48*var(--zh-u));font-size:max(16px,calc(20*var(--zh-u)));font-weight:500;letter-spacing:.14em;color:#A79B8E}
+.zh-tabs a{transition:color .25s}
+.zh-tabs a:hover{color:#3E3A3C}
+.zh-acct{justify-self:end;display:flex;align-items:center;gap:calc(22*var(--zh-u));font-size:max(13px,calc(16*var(--zh-u)));font-weight:500;letter-spacing:.12em}
+@media (max-width:820px),(max-height:520px){
+  :root{--hdr-h:79px} /* 14px+12px padding + 150px lockup (52.5px tall) */
+  .zh-header{padding:14px 16px 12px}
+  .zh-r1{grid-template-columns:1fr auto}
+  .zh-tabs{display:none}
+  .zh-brand{width:150px}
+  .zh-acct{font-size:13px}
 }
 
 /* ---------- floating WhatsApp button (the ONLY button) ---------- */
@@ -239,13 +276,14 @@ video{display:block}
   border-radius:50%;
   border:2px solid rgba(37,211,102,.45);
   pointer-events:none;
-  animation:waPulse 2.4s ease-out infinite;
+  animation:waPulse 2.4s ease-out 3;
 }
 @keyframes waPulse{
   0%{transform:scale(1);opacity:.55}
   70%{transform:scale(1.55);opacity:0}
   100%{transform:scale(1.55);opacity:0}
 }
+body.hi-interacted #waFloat::after{animation:none}
 @media (max-width:560px){
   #waFloat{right:16px;bottom:16px;width:52px;height:52px}
   #waFloat svg{width:28px;height:28px}
@@ -256,6 +294,15 @@ video{display:block}
 
 <div id="scrubTrack">
   <section id="hero">
+    <header class="zh-header">
+      <div class="zh-r1">
+        <a class="zh-brand" href="landing.html" aria-label="ZUNIA — back to the collection"><img src="cutouts-web/zunia-lockup.jpg" alt="ZUNIA — Style Your Everyday"></a>
+        <nav class="zh-tabs zh-wide" aria-label="Sections"><a href="landing.html#rail-section">The Collection</a><a href="landing.html#rail-section">Totes</a><a href="landing.html#rail-section">Handbags</a></nav>
+        <div class="zh-acct zh-wide">
+          <a href="https://wa.me/923209020941?text=Hello%20ZUNIA!%20I%20would%20like%20to%20know%20more%20about%20your%20handbags." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </header>
     <div class="hero-text">
       <p class="hero-label">THE ART OF EVERYDAY LUXURY</p>
       <h1 class="hero-title"><span class="line">Elegance That</span> <span class="line">Moves With</span> <span class="line">You.</span></h1>
@@ -264,8 +311,8 @@ video{display:block}
     <div class="hero-media">
       <canvas id="heroCanvas" width="405" height="720" aria-label="ZUNIA model — scroll to animate"></canvas>
     </div>
-    <video id="rgbVideo" class="sr-video" src="videos/zunia-model-rgb.webm" preload="auto" muted playsinline disablepictureinpicture></video>
-    <video id="maskVideo" class="sr-video" src="videos/zunia-model-alpha-mask.webm" preload="auto" muted playsinline disablepictureinpicture></video>
+    <video id="rgbVideo" class="sr-video" src="videos/zunia-model-rgb.webm" preload="metadata" muted playsinline disablepictureinpicture></video>
+    <video id="maskVideo" class="sr-video" src="videos/zunia-model-alpha-mask.webm" preload="metadata" muted playsinline disablepictureinpicture></video>
   </section>
 </div>
 
@@ -330,6 +377,12 @@ video{display:block}
  * u <= 5.0, t = u; else t = 6.0 + (u - 5.0). So p=0 -> t=0,
  * p~0.714 -> t=5.0, p=1 -> t=8.0, with a single clean cut from
  * 5.0s to 6.0s at p~0.714 (close-up -> hold-up, both model shots).
+ * The cut is crossfaded, not jump-cut: while the displayed frame
+ * and the target sit on opposite sides of it, the canvas dips to
+ * opacity 0 over ~150ms and back once the new frame lands.
+ * Catch-up: GSAP scrub 0.25 (was 0.5), plus an idle pre-seek that
+ * quietly moves both videos 0.25s ahead in the scroll direction
+ * once the displayed frame has caught up.
  *
  * Reduced motion: text shown immediately, model fixed at t=2s,
  * no scrub, no intro animation.
@@ -358,6 +411,9 @@ video{display:block}
   var targetT = 0;       /* time we want to show */
   var lastDrawnT = -1;   /* time currently on the canvas */
   var seekTarget = null; /* time the videos are currently seeking to */
+  var scrollDir = 0;     /* +1 / -1: direction of the last target move */
+  var preseekT = null;   /* time the videos were last idle-pre-seeked to */
+  var cutFade = false;   /* true while the canvas is dipped for the cut */
   var videosReady = false;
   var duration = FALLBACK_DURATION;
   var usable = duration - (CUT_END - CUT_START); /* 7.0s */
@@ -374,6 +430,15 @@ video{display:block}
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
+      lastDrawnT = -1;
+    }
+    /* the mask canvas MUST match too, even when the visible canvas
+       already does: it starts at the 300x150 default, and the old
+       code only sized it inside the visible-resize branch — so when
+       the display rect happened to equal the 405x720 attributes
+       (as with the header offset), the mask stayed 300x150 and the
+       composite only got alpha in the top-left 300x150 region. */
+    if (maskCanvas.width !== w || maskCanvas.height !== h) {
       maskCanvas.width = w;
       maskCanvas.height = h;
       lastDrawnT = -1;
@@ -414,6 +479,8 @@ video{display:block}
   }
 
   function requestFrame(t) {
+    if (t > targetT + EPS) scrollDir = 1;
+    else if (t < targetT - EPS) scrollDir = -1;
     targetT = t;
   }
 
@@ -435,6 +502,37 @@ video{display:block}
         seekTarget = null;
       }
     }
+    /* cut crossfade (item 11a): while the displayed frame and the
+       target sit on opposite sides of the 5.0s->6.0s cut, dip the
+       canvas to opacity 0; the .15s CSS transition turns the hard
+       jump into a ~150ms fade either side of the cut, and the
+       opacity returns to 1 as soon as the new frame lands. */
+    var targetSide = targetT <= CUT_START ? -1 : 1;
+    var drawnSide = lastDrawnT < 0 ? targetSide : (lastDrawnT <= CUT_START ? -1 : 1);
+    var faded = targetSide !== drawnSide;
+    if (faded !== cutFade) {
+      cutFade = faded;
+      if (canvas) canvas.style.opacity = faded ? '0' : '1';
+    }
+    /* idle pre-seek (item 11c): once the displayed frame has caught
+       up, quietly seek both videos one step (0.25s of usable time)
+       ahead in the current scroll direction, so the next scroll
+       step composites without a seek round-trip. The canvas keeps
+       showing the last drawn frame; only currentTime moves, and the
+       next target change seeks normally from wherever it is. */
+    if (videosReady && seekTarget === null && lastDrawnT >= 0 &&
+        Math.abs(targetT - lastDrawnT) <= EPS && scrollDir !== 0) {
+      var uNow = targetT <= CUT_START ? targetT : targetT - (CUT_END - CUT_START);
+      var uNext = uNow + scrollDir * 0.25;
+      if (uNext < 0) uNext = 0;
+      if (uNext > usable) uNext = usable;
+      var tNext = mapUtoT(uNext);
+      if (Math.abs(tNext - targetT) > EPS && preseekT !== tNext) {
+        preseekT = tNext;
+        try { rgb.currentTime = tNext; } catch (e) {}
+        try { mask.currentTime = tNext; } catch (e) {}
+      }
+    }
     requestAnimationFrame(tick);
   }
 
@@ -447,10 +545,15 @@ video{display:block}
   /* ---------- load intro: elegant fade + slight rise, staggered ----------
      No CSS-hidden initial state: if GSAP is absent the text is
      simply visible. */
+  /* calm the WhatsApp pulse: stop it on first interaction (it also stops by itself after 3 cycles) */
+  ['pointerdown','wheel','touchstart','keydown'].forEach(function(ev){
+    window.addEventListener(ev, function(){ document.body.classList.add('hi-interacted'); }, { once:true });
+  });
   function playIntro() {
     if (typeof gsap === 'undefined') return;
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('.hero-label', { opacity: 0, y: 20, duration: 0.9 }, 0.2)
+    tl.from('.zh-header', { opacity: 0, y: -14, duration: 0.8 }, 0.05)
+      .from('.hero-label', { opacity: 0, y: 20, duration: 0.9 }, 0.2)
       .from('.hero-title .line', { opacity: 0, y: 28, duration: 1, stagger: 0.14 }, 0.45)
       .from('.hero-sub', { opacity: 0, y: 20, duration: 0.9 }, 1.15)
       .from('#waFloat', { opacity: 0, scale: 0.6, duration: 0.6, ease: 'back.out(1.6)', clearProps: 'transform' }, 1.3);
@@ -476,11 +579,11 @@ video{display:block}
         trigger: '#scrubTrack',
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 0.5
+        scrub: 0.25
       },
       /* onUpdate MUST live on the tween (not inside scrollTrigger):
          the tween's onUpdate fires on every render, including during
-         the scrub:0.5 catch-up, so the video follows the smoothed
+         the scrub:0.25 catch-up, so the video follows the smoothed
          proxy frame by frame. An onUpdate inside scrollTrigger only
          fires on scroll events and reads the proxy BEFORE the
          catch-up, leaving the video one scroll-step behind. */
@@ -527,6 +630,16 @@ video{display:block}
     if (mask.readyState >= 1) onMeta('mask');
     setTimeout(forceReady, 3000);
   }
+
+  /* read-only state for automated checks (mirrors landing's
+     window.ZUNIA): the displayed frame time, the target time, the
+     scroll direction and the parked pre-seek time. */
+  window.__zuniaHero = {
+    get targetT() { return targetT; },
+    get lastDrawnT() { return lastDrawnT; },
+    get scrollDir() { return scrollDir; },
+    get preseekT() { return preseekT; }
+  };
 
   /* ---------- reduced motion: fixed frame at t=2, no scrub, no intro ---------- */
   if (reduced) {
