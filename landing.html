@@ -173,7 +173,7 @@ var LOOKS=[
   {file:'pr66.png', r:486/640, code:'ZUNIA-11', name:'Woven Stripe Tote', cat:'Embroidered tote \u00b7 Signature collection'}
 ];
 function waLink(bag,variant){
-  var msg=['Hello ZUNIA! I would like to order:','Product: '+bag.name,'Colour: '+variant,'Code: '+bag.code,'Category: '+bag.cat,'Photo: cutouts-web/'+bag.file,'Please share its price, availability and delivery details.'].join('\n');
+  var msg=['Hello ZUNIA! I would like to order:','Product: '+bag.name,'Colour: '+variant,'Code: '+bag.code,'Category: '+bag.cat,'Photo: https://zunia-ring.vercel.app/cutouts-web/'+bag.file,'Please share its price, availability and delivery details.'].join('\n');
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
 /* ---- favourites: saved in this browser only (localStorage, no account) ---- */
@@ -1336,7 +1336,7 @@ function selectSwatch(name){
 
 function waMessage(p){
   var variant=selColour==='Original'?p.colour:selColour;
-  var lines=['Hello ZUNIA! I would like to order:','Product: '+p.name,'Colour: '+variant,'Code: '+p.code,'Category: '+p.cat,'Photo: '+IMG_PREFIX+p.photo,'Please share its price, availability and delivery details.'];
+  var lines=['Hello ZUNIA! I would like to order:','Product: '+p.name,'Colour: '+variant,'Code: '+p.code,'Category: '+p.cat,'Photo: https://zunia-ring.vercel.app/'+IMG_PREFIX+p.photo,'Please share its price, availability and delivery details.'];
   return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(lines.join('\n'));
 }
 

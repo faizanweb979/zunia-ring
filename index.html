@@ -776,7 +776,7 @@ document.getElementById("orderBtn").addEventListener("click", () => {
     `Colour: ${variantName(p)}`,
     `Code: ${p.code}`,
     `Category: ${p.cat}`,
-    `Photo: ${p.photo}`,
+    `Photo: https://zunia-ring.vercel.app/${p.photo}`,
     "Please share its price, availability and delivery details.",
   ].join("\n");
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
