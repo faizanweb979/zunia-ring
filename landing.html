@@ -7,11 +7,11 @@
 <meta name="description" content="ZUNIA luxury handbags. Eleven silhouettes, one standard. Order on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@200;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@200;400;500;600&display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth}
 html,body{margin:0;padding:0}
-body{background:#F9F2E9;font-family:Inter,system-ui,sans-serif}
+body{background:#F9F2E9;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
 .zf-footer{background:#3E2F2F;color:#F9F2E9;padding:56px 46px 48px;text-align:center}
 .zf-foot-inner{max-width:720px;margin:0 auto}
 .zf-foot-word{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;letter-spacing:.34em;display:block}
@@ -22,12 +22,12 @@ body{background:#F9F2E9;font-family:Inter,system-ui,sans-serif}
 @media (max-width:820px){.zf-footer{padding:44px 20px 40px}.zf-foot-word{font-size:22px}.zf-foot-line{font-size:19px}}
 </style>
 </head>
-<body>
+<body id="top">
 <!-- SECTION: HERO START -->
 <style>
 .zh-page{--zh-u:min(calc(100vw/1600),calc(100vh/900));--zh-ink:#3E3A3C;--zh-mid:#716D71;--zh-dim:#A79B8E;--zh-line:#E6D9D2;--zh-gold:#B08D57;--zh-ivory:#F9F2E9;--zh-espresso:#3E2F2F;--zh-rail:#f6efe4}
 .zh-page *{box-sizing:border-box;margin:0;padding:0}
-.zh-page{height:100svh;min-height:520px;display:grid;grid-template-rows:auto 1fr;background:#fff;font-family:Inter,system-ui,sans-serif;color:var(--zh-ink);-webkit-font-smoothing:antialiased}
+.zh-page{height:100svh;min-height:520px;display:grid;grid-template-rows:auto 1fr;background:#fff;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--zh-ink);-webkit-font-smoothing:antialiased}
 .zh-page a{color:inherit;text-decoration:none}
 .zh-page button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .zh-page ul{list-style:none}
@@ -43,10 +43,11 @@ body{background:#F9F2E9;font-family:Inter,system-ui,sans-serif}
 .zh-r2{display:flex;justify-content:center;gap:calc(60*var(--zh-u));margin-top:calc(17*var(--zh-u));font-size:calc(9.5*var(--zh-u));font-weight:500;letter-spacing:.14em}
 .zh-r2 a{transition:color .2s}.zh-r2 a:hover{color:var(--zh-mid)}
 .zh-main{position:relative;display:grid;grid-template-columns:1fr calc(372*var(--zh-u));min-height:0}
-.zh-stage{position:relative;overflow:hidden;min-width:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:none;
+.zh-stage{position:relative;overflow:hidden;min-width:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;
   background:linear-gradient(transparent 60%,rgba(255,255,255,.72) 100%),linear-gradient(90deg,#faf6ef 0%,#f3e9d8 38%,#f7efe2 62%,#fbf8f1 100%)}
 .zh-line{position:absolute;inset:0}
-.zh-m{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter;cursor:none}
+.zh-m{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter}
+.zh-js .zh-stage,.zh-js .zh-m{cursor:none}
 .zh-m img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-drag:none}
 .zh-m:before{content:"";position:absolute;left:8%;right:8%;bottom:-1.6%;height:3.6%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,85,105,.24),transparent)}
 .zh-intro{position:absolute;z-index:2;left:calc(46*var(--zh-u));top:calc(36*var(--zh-u));width:calc(390*var(--zh-u));pointer-events:none}
@@ -67,12 +68,11 @@ body{background:#F9F2E9;font-family:Inter,system-ui,sans-serif}
 .zh-rail{position:relative;overflow:hidden;background:var(--zh-rail);min-height:0}
 .zh-card{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;padding:calc(18*var(--zh-u)) calc(24*var(--zh-u)) calc(18*var(--zh-u));will-change:transform;background:var(--zh-rail)}
 .zh-card.zh-alt{background:#fff}
-.zh-fav{position:absolute;left:calc(22*var(--zh-u));top:calc(18*var(--zh-u));width:calc(22*var(--zh-u));height:calc(22*var(--zh-u));z-index:1;color:var(--zh-ink)}
-.zh-fav svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;transition:fill .2s}
+.zh-fav{position:absolute;left:calc(22*var(--zh-u));top:calc(18*var(--zh-u));width:calc(22*var(--zh-u));height:calc(22*var(--zh-u));min-width:28px;min-height:28px;display:flex;align-items:center;justify-content:center;z-index:1;color:var(--zh-ink)}
+.zh-fav svg{width:calc(22*var(--zh-u));height:calc(22*var(--zh-u));flex:none;fill:none;stroke:currentColor;stroke-width:1.4;transition:fill .2s}
 .zh-fav[aria-pressed=true] svg{fill:#d8a7a0;stroke:#b98179}
 .zh-shot{flex:1;min-height:0;display:block}
 .zh-shot img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-drag:none}
-.zh-shot img.zh-sw-black{filter:grayscale(.9) brightness(.55) contrast(1.08)}
 .zh-meta{display:grid;grid-template-columns:1fr auto;align-items:end;margin-top:calc(8*var(--zh-u))}
 .zh-meta h3{font-weight:600;font-size:calc(9.5*var(--zh-u));letter-spacing:.14em}
 .zh-meta span{display:block;grid-column:1;margin-top:calc(6*var(--zh-u));font-size:calc(12.5*var(--zh-u));color:var(--zh-mid);letter-spacing:.03em}
@@ -81,19 +81,39 @@ body{background:#F9F2E9;font-family:Inter,system-ui,sans-serif}
 .zh-add:after{transform:rotate(90deg)}
 .zh-add:hover{transform:rotate(90deg)}
 .zh-add:hover:before,.zh-add:hover:after,.zh-add:focus-visible:before,.zh-add:focus-visible:after{background:#25D366}
+.zh-saved-btn{position:relative;display:flex;align-items:center;justify-content:center;padding:0}
+.zh-saved-count{position:absolute;top:calc(-7*var(--zh-u));right:calc(-9*var(--zh-u));min-width:calc(15*var(--zh-u));height:calc(15*var(--zh-u));padding:0 3px;border-radius:999px;background:#B08D57;color:#fff;font-size:calc(9*var(--zh-u));font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.zh-saved-count[hidden]{display:none}
+.zh-saved-drawer,.zh-saved-drawer *{box-sizing:border-box}
+.zh-saved-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(360px,92vw);background:#F9F2E9;color:#3E3A3C;z-index:60;box-shadow:-12px 0 40px rgba(62,47,47,.18);padding:22px 20px;overflow-y:auto;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+.zh-saved-drawer[hidden]{display:none}
+.zh-saved-head{display:flex;justify-content:space-between;align-items:center}
+.zh-saved-head h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;letter-spacing:.08em}
+.zh-saved-close{font-size:24px;line-height:1;width:36px;height:36px;border:1px solid #E6D9D2;border-radius:50%;background:#fff;color:#3E3A3C;cursor:pointer}
+.zh-saved-note{font-size:12.5px;line-height:1.6;color:#716D71;margin:12px 0 16px}
+.zh-saved-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.zh-saved-row{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #EDE3D3;border-radius:12px;padding:10px}
+.zh-saved-row img{width:56px;height:56px;object-fit:contain;flex:none}
+.zh-saved-info{flex:1;min-width:0}
+.zh-saved-name{font-weight:600;font-size:13.5px}
+.zh-saved-code{font-size:11.5px;color:#716D71;margin-top:2px;letter-spacing:.06em}
+.zh-saved-order{display:inline-block;margin-top:6px;background:#25D366;color:#fff;font-size:12px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:999px}
+.zh-saved-remove{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #E6D9D2;background:none;font-size:16px;line-height:1;cursor:pointer;color:#3E3A3C}
+.zh-saved-empty{font-size:13.5px;color:#716D71;line-height:1.6;margin:8px 0 0}
 .zh-wait{position:fixed;inset:0;z-index:9;background:#f6efe4;transition:opacity .5s;pointer-events:none}
 .zh-wait.zh-gone{opacity:0}
 .zh-page button:focus-visible,.zh-page a:focus-visible{outline:2px solid var(--zh-ink);outline-offset:3px}
-@media (max-width:820px){
-  .zh-page{--zh-u:1px}
+@media (max-width:820px),(max-height:520px){
+  .zh-page{--zh-u:1px;min-height:0}
   .zh-header{padding:14px 16px 12px}
   .zh-r1{grid-template-columns:1fr auto}
   .zh-tabs,.zh-r2,.zh-acct>a:not(:first-child){display:none}
   .zh-brand{font-size:14px}
+  .zh-acct{font-size:11px}
   .zh-main{grid-template-columns:1fr;grid-template-rows:1fr 190px}
-  .zh-stage{cursor:auto}.zh-m{cursor:auto}.zh-ring{display:none}
+  .zh-js .zh-stage,.zh-js .zh-m{cursor:auto}.zh-ring{display:none}
   .zh-intro{left:16px;top:18px;width:calc(100% - 32px)}
-  .zh-intro h2{font-size:17px}
+  .zh-intro h2{font-size:17px;white-space:normal}
   .zh-intro p{display:none}
   .zh-tag{left:16px;bottom:18px}
   .zh-look{font-size:22px;line-height:30px}.zh-win,.zh-roll b{height:30px}
@@ -105,16 +125,14 @@ body{background:#F9F2E9;font-family:Inter,system-ui,sans-serif}
 <div class="zh-page">
   <header class="zh-header">
     <div class="zh-r1">
-      <a class="zh-brand zh-wide" href="#" aria-label="ZUNIA">ZUNIA</a>
-      <nav class="zh-tabs zh-wide" aria-label="Sections"><a class="zh-on" href="#" aria-current="page">Runway</a><a href="#">The Collection</a><a href="#">Totes</a><a href="#">Handbags</a></nav>
+      <a class="zh-brand zh-wide" href="#top" aria-label="ZUNIA">ZUNIA</a>
+      <nav class="zh-tabs zh-wide" aria-label="Sections"><a class="zh-on" href="#zh-stage" aria-current="page">Runway</a><a href="#rail-section">The Collection</a><a href="#rail-section" data-zg-cat="totes">Totes</a><a href="#rail-section" data-zg-cat="handbags">Handbags</a></nav>
       <div class="zh-acct zh-wide">
         <a href="https://wa.me/923209020941?text=Hello%20ZUNIA!%20I%20would%20like%20to%20know%20more%20about%20your%20handbags." target="_blank" rel="noopener">WhatsApp</a>
-        <a href="#" aria-hidden="true" tabindex="-1" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
-        <a href="#" aria-hidden="true" tabindex="-1" aria-label="Saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/></svg></a>
-        <a href="#" aria-hidden="true" tabindex="-1" aria-label="Bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></a>
+        <button type="button" id="zh-saved-btn" class="zh-saved-btn" aria-label="Saved bags"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/></svg><span id="zh-saved-count" class="zh-saved-count" hidden>0</span></button>
       </div>
     </div>
-    <nav class="zh-r2 zh-wide" aria-label="Departments"><a href="#">Collections</a><a href="#rail-section">Totes</a><a href="#rail-section">Handbags</a><a href="#">Our Craft</a><a href="#">Lookbook</a><a href="#">Contact</a></nav>
+    <nav class="zh-r2 zh-wide" aria-label="Departments"><a href="#rail-section">Collections</a><a href="#rail-section">Totes</a><a href="#rail-section">Handbags</a><a href="#contact">Contact</a></nav>
   </header>
   <main class="zh-main">
     <section class="zh-stage" id="zh-stage" aria-label="Runway looks. Drag, scroll or use the arrow keys to change look." tabindex="0">
@@ -134,9 +152,16 @@ body{background:#F9F2E9;font-family:Inter,system-ui,sans-serif}
   </main>
 </div>
 <div class="zh-wait" id="zh-wait"></div>
+<div class="zh-saved-drawer" id="zh-saved-drawer" hidden role="dialog" aria-label="Saved bags">
+  <div class="zh-saved-head"><h2>Saved bags</h2><button type="button" id="zh-saved-close" class="zh-saved-close" aria-label="Close saved bags">&times;</button></div>
+  <p class="zh-saved-note">Saved in this browser only &mdash; there is no ZUNIA account, so saved bags do not sync to your other devices.</p>
+  <ul id="zh-saved-list" class="zh-saved-list"></ul>
+  <p id="zh-saved-empty" class="zh-saved-empty">No bags saved yet. Tap the heart on any bag to save it here.</p>
+</div>
 <script>
 (function(){
 'use strict';
+document.querySelector('.zh-page').classList.add('zh-js'); /* cursor:none is scoped behind this class (Issue 30) */
 var IMG='cutouts-web/';
 var WA='923209020941';
 var LOOKS=[
@@ -147,14 +172,75 @@ var LOOKS=[
   {file:'pr7.png', r:470/640, code:'ZUNIA-10', name:'Black Floral Tote', cat:'Embroidered tote \u00b7 Signature collection'},
   {file:'pr66.png', r:486/640, code:'ZUNIA-11', name:'Woven Stripe Tote', cat:'Embroidered tote \u00b7 Signature collection'}
 ];
-var VARIANTS=[
-  {label:'Original', cls:''},
-  {label:'Black', cls:' zh-sw-black'}
-];
 function waLink(bag,variant){
   var msg=['Hello ZUNIA! I would like to order:','Product: '+bag.name,'Colour: '+variant,'Code: '+bag.code,'Category: '+bag.cat,'Photo: cutouts-web/'+bag.file,'Please share its price, availability and delivery details.'].join('\n');
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
+/* ---- favourites: saved in this browser only (localStorage, no account) ---- */
+var FAV_CATALOG=[
+  {code:'ZUNIA-01',name:'Mirror Work Tote',cat:'Embroidered tote \u00b7 Signature collection',file:'pr1.png'},
+  {code:'ZUNIA-02',name:'Blush Pink Handbag',cat:'Structured handbag \u00b7 Everyday collection',file:'pr8.png'},
+  {code:'ZUNIA-03',name:'Grey Mirror Tote',cat:'Embroidered tote \u00b7 Signature collection',file:'pr2.png'},
+  {code:'ZUNIA-04',name:'White Leather Handbag',cat:'Structured handbag \u00b7 Signature collection',file:'pr9.png'},
+  {code:'ZUNIA-05',name:'Daisy Jute Tote',cat:'Embroidered tote \u00b7 Everyday collection',file:'pr3.png'},
+  {code:'ZUNIA-06',name:'Taupe Bow Handbag',cat:'Structured handbag \u00b7 Everyday collection',file:'pr10.png'},
+  {code:'ZUNIA-07',name:'Maroon Daisy Tote',cat:'Embroidered tote \u00b7 Signature collection',file:'pr4.png'},
+  {code:'ZUNIA-08',name:'Beige Charm Handbag',cat:'Structured handbag \u00b7 Signature collection',file:'pr11.png'},
+  {code:'ZUNIA-09',name:'Tan Floral Tote',cat:'Embroidered tote \u00b7 Everyday collection',file:'pr5.png'},
+  {code:'ZUNIA-10',name:'Black Floral Tote',cat:'Embroidered tote \u00b7 Signature collection',file:'pr7.png'},
+  {code:'ZUNIA-11',name:'Woven Stripe Tote',cat:'Embroidered tote \u00b7 Signature collection',file:'pr66.png'}
+];
+var ZUNIA_FAVS=(function(){
+  var KEY='zunia:favs:v1', set={};
+  try{(JSON.parse(localStorage.getItem(KEY)||'[]')||[]).forEach(function(c){if(typeof c==='string')set[c]=1;});}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(Object.keys(set)));}catch(e){}}
+  function byCode(c){for(var i=0;i<FAV_CATALOG.length;i++)if(FAV_CATALOG[i].code===c)return FAV_CATALOG[i];return null;}
+  function renderSaved(){
+    var count=document.getElementById('zh-saved-count');
+    var btn=document.getElementById('zh-saved-btn');
+    var codes=Object.keys(set);
+    if(count){count.textContent=String(codes.length);count.hidden=codes.length===0;}
+    if(btn)btn.setAttribute('aria-label',codes.length?('Saved bags, '+codes.length+' saved'):'Saved bags');
+    var list=document.getElementById('zh-saved-list'), empty=document.getElementById('zh-saved-empty');
+    if(!list)return;
+    list.innerHTML='';
+    codes.forEach(function(code){
+      var bag=byCode(code); if(!bag)return;
+      var li=document.createElement('li'); li.className='zh-saved-row';
+      li.innerHTML='<img loading="lazy" decoding="async" src="'+IMG+bag.file+'" alt="'+bag.name+'"><div class="zh-saved-info"><div class="zh-saved-name">'+bag.name+'</div><div class="zh-saved-code">'+bag.code+'</div><a class="zh-saved-order" href="'+waLink(bag,'Original')+'" target="_blank" rel="noopener">Order on WhatsApp</a></div><button type="button" class="zh-saved-remove" data-remove-code="'+bag.code+'" aria-label="Remove '+bag.name+' from saved">\u00d7</button>';
+      list.appendChild(li);
+    });
+    if(empty)empty.hidden=codes.length>0;
+  }
+  function sync(){
+    document.querySelectorAll('[data-fav-code]').forEach(function(b){
+      var code=b.getAttribute('data-fav-code'); if(!code)return;
+      var on=!!set[code], bag=byCode(code);
+      var name=b.getAttribute('data-fav-name')||(bag&&bag.name)||'this bag';
+      b.setAttribute('aria-pressed',on?'true':'false');
+      b.setAttribute('aria-label',on?('Remove '+name+' from saved'):('Save '+name));
+      var t=b.querySelector('.zg-fav-text'); if(t)t.textContent=on?'Saved':'Save this bag';
+    });
+    renderSaved();
+  }
+  function toggle(code){ if(!code||!byCode(code))return false; if(set[code])delete set[code]; else set[code]=1; save(); sync(); return !!set[code]; }
+  function remove(code){ if(!code||!set[code])return; delete set[code]; save(); sync(); }
+  return {has:function(c){return !!set[c];},toggle:toggle,remove:remove,all:function(){return Object.keys(set);},sync:sync,catalog:FAV_CATALOG};
+})();
+window.ZUNIA_FAVS=ZUNIA_FAVS;
+/* ---- saved-bags drawer wiring ---- */
+(function(){
+  var savedBtn=document.getElementById('zh-saved-btn');
+  var savedDrawer=document.getElementById('zh-saved-drawer');
+  var savedClose=document.getElementById('zh-saved-close');
+  var savedList=document.getElementById('zh-saved-list');
+  function openSaved(){ if(!savedDrawer)return; ZUNIA_FAVS.sync(); savedDrawer.hidden=false; if(savedClose)savedClose.focus(); }
+  function closeSaved(){ if(!savedDrawer)return; savedDrawer.hidden=true; if(savedBtn)savedBtn.focus(); }
+  if(savedBtn)savedBtn.addEventListener('click',function(){ if(savedDrawer.hidden)openSaved(); else closeSaved(); });
+  if(savedClose)savedClose.addEventListener('click',closeSaved);
+  if(savedList)savedList.addEventListener('click',function(e){ var r=e.target.closest('[data-remove-code]'); if(r)ZUNIA_FAVS.remove(r.getAttribute('data-remove-code')); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&savedDrawer&&!savedDrawer.hidden)closeSaved(); });
+})();
 var KX=[1.2,.744,.496,.346,.235,.15,.085],KF=[1.14,.89,.777,.704,.651,.616,.59],KH=[1.18,.832,.574,.436,.334,.258,.19],
     KB=[0,0,1.5,4,8,12,17],KO=[1,1,1,1,.86,.5,0];
 var N=LOOKS.length,FIRST=1;
@@ -165,25 +251,24 @@ var wrap=function(x,n){return ((x%n)+n)%n};
 var clamp=function(x,a,b){return Math.min(b,Math.max(a,x))};
 var people=LOOKS.map(function(bag,i){
   var e=document.createElement('div');e.className='zh-m';e.dataset.i=i;
-  var img=document.createElement('img');img.src=IMG+bag.file;img.alt=bag.name;img.draggable=false;e.append(img);line.append(e);
+  var img=document.createElement('img');img.src=IMG+bag.file;img.alt=bag.name;img.draggable=false;img.decoding='async';if(i===0)img.setAttribute('fetchpriority','high');e.append(img);line.append(e);
   return {e:e,r:bag.r,f:'',o:''};
 });
 var cards=[];
 LOOKS.forEach(function(bag,li){
-  VARIANTS.forEach(function(v,vi){
-    var i=li*2+vi;
-    var e=document.createElement('article');e.className='zh-card'+(i%2?' zh-alt':'');
-    e.innerHTML='<button class="zh-fav" aria-pressed="false" aria-label="Save '+bag.name+'"><svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.600 4.600 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/></svg></button><span class="zh-shot"><img draggable="false" class="'+v.cls.trim()+'" src="'+IMG+bag.file+'" alt="'+bag.name+' \u2014 '+v.label+'"></span><div class="zh-meta"><h3 class="zh-wide">'+bag.name+'</h3><span>'+v.label+(v.label==='Black'?' \u2014 preview':'')+'</span><a class="zh-add" href="'+waLink(bag,v.label)+'" target="_blank" rel="noopener" aria-label="Order '+bag.name+' ('+v.label+') on WhatsApp"></a></div>';
-    rail.append(e);cards.push(e);
-  });
+  var i=li;
+  var e=document.createElement('article');e.className='zh-card'+(i%2?' zh-alt':'');
+  e.innerHTML='<button class="zh-fav" data-fav-code="'+bag.code+'" data-fav-name="'+bag.name+'" aria-pressed="false" aria-label="Save '+bag.name+'"><svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.600 4.600 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/></svg></button><span class="zh-shot"><img draggable="false" decoding="async" src="'+IMG+bag.file+'" alt="'+bag.name+' \u2014 Original"></span><div class="zh-meta"><h3 class="zh-wide">'+bag.name+'</h3><span>Original</span><a class="zh-add" href="'+waLink(bag,'Original')+'" target="_blank" rel="noopener" aria-label="Order '+bag.name+' (Original) on WhatsApp"></a></div>';
+  rail.append(e);cards.push(e);
 });
 for(var i=0;i<=N;i++){var b=document.createElement('b');b.textContent=String(FIRST+i%N).padStart(2,'0');roll.append(b)}
 rail.addEventListener('click',function(e){
-  var f=e.target.closest('.zh-fav');if(f)f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')!=='true');
+  var f=e.target.closest('.zh-fav');if(f)ZUNIA_FAVS.toggle(f.getAttribute('data-fav-code'));
 });
+ZUNIA_FAVS.sync();
 var W=0,H=0,base=0,cardS=0,side=false,dirty=true,p=0,target=0,last=0,curFront=-1;
 function size(){
-  W=stage.clientWidth;H=stage.clientHeight;base=H*1.2;side=window.innerWidth<=820;
+  W=stage.clientWidth;H=stage.clientHeight;base=H*1.2;side=window.innerWidth<=820||window.innerHeight<=520;
   people.forEach(function(m){m.e.style.width=base*m.r+'px';m.e.style.height=base+'px'});
   cardS=side?160:rail.clientHeight/3;
   cards.forEach(function(c){c.style.height=side?'100%':cardS+'px'});
@@ -256,9 +341,16 @@ stage.addEventListener('keydown',function(e){
   if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();target=Math.round(target)-1}
 });
 function loop(t){frame(t);requestAnimationFrame(loop)}
-Promise.all(LOOKS.map(function(bag){var im=new Image();im.src=IMG+bag.file;return im.decode().catch(function(){})})).then(function(){return document.fonts.ready}).then(function(){
-  size();paint();$('zh-wait').classList.add('zh-gone');
+/* top-nav Totes/Handbags open the ring; href="#rail-section" is the no-JS fallback */
+document.querySelectorAll('.zh-tabs a[data-zg-cat]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    if(window.ZUNIA&&typeof window.ZUNIA.openRing==='function'){e.preventDefault();window.ZUNIA.openRing(a.getAttribute('data-zg-cat'));}
+  });
 });
+var waitDone=false;
+function clearWait(){if(waitDone)return;waitDone=true;size();paint();$('zh-wait').classList.add('zh-gone');}
+setTimeout(clearWait,2500); /* backstop: a slow/blocked fonts load must never leave a blank cream screen */
+Promise.all(LOOKS.map(function(bag){var im=new Image();im.src=IMG+bag.file;return im.decode().catch(function(){})})).then(function(){return document.fonts.ready}).then(clearWait);
 size();requestAnimationFrame(loop);
 })();
 </script>
@@ -300,7 +392,7 @@ size();requestAnimationFrame(loop);
       <div class="zr-progress"><div class="zr-track"><div class="zr-thumb"></div></div></div>
       <div class="zr-foot-right">
         <p class="zr-copy">Handcrafted in small batches.<br>Ordered on WhatsApp. Made to be carried.</p>
-        <a class="zr-shop-link" href="#" data-cat="totes">Shop the Collection <svg class="zr-arrow" viewBox="0 0 15 10" width="15" height="10" aria-hidden="true"><path d="M0 5 H13 M9 1 L13 5 L9 9" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></a>
+        <button type="button" class="zr-shop-link" data-cat="totes">Shop the Collection <svg class="zr-arrow" viewBox="0 0 15 10" width="15" height="10" aria-hidden="true"><path d="M0 5 H13 M9 1 L13 5 L9 9" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></button>
       </div>
     </div>
     <div class="zr-toast" role="status" aria-live="polite"></div>
@@ -309,10 +401,10 @@ size();requestAnimationFrame(loop);
 <style>
   /* ---------- ZUNIA rail section ---------- */
   .zr-section{
-    --rail-top: 270; --rail-sag: 74; --gap: 121; --gs: .42; --start: 113;
+    --rail-top: 270; --rail-sag: 74; --gap: 150; --gs: .38; --start: 113;
     position: relative; width: 100%; height: 92vh; min-height: 620px;
     background: #F9F2E9; color: #3E3A3C; overflow: hidden;
-    font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+    font-family:"Inter",system-ui,-apple-system,'Segoe UI',sans-serif; -webkit-font-smoothing: antialiased;
   }
   .zr-inner{ position: relative; width: 100%; height: 100%; }
   .zr-section button{ font-family: inherit; }
@@ -411,6 +503,15 @@ size();requestAnimationFrame(loop);
     left: calc(var(--gap) * -0.5 * var(--u)); width: calc(var(--gap) * var(--u));
     background: transparent; border: 0; padding: 0; cursor: pointer;
   }
+  .zr-fav-btn{
+    position: absolute; left: calc(var(--bw) * -0.5 * var(--u)); top: calc(14 * var(--u));
+    width: max(24px, calc(24 * var(--u))); height: max(24px, calc(24 * var(--u)));
+    z-index: 2; display: flex; align-items: center; justify-content: center;
+    background: rgba(249,242,233,.88); border: 1px solid #E6D9D2; border-radius: 50%;
+    color: #3E3A3C; cursor: pointer; padding: 0;
+  }
+  .zr-fav-btn svg{width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 1.4}
+  .zr-fav-btn[aria-pressed="true"] svg{fill: #d8a7a0; stroke: #b98179}
 
   /* footer */
   .zr-footer{ position: absolute; left: 0; right: 0; bottom: 0; height: calc(120 * var(--u)); pointer-events: none; }
@@ -431,7 +532,7 @@ size();requestAnimationFrame(loop);
   .zr-shop-link{
     display: inline-flex; align-items: center; gap: calc(9 * var(--u));
     font-size: calc(13.4 * var(--u)); font-weight: 500; color: #3E2F2F; text-decoration: none;
-    border-bottom: 1px solid #3E2F2F; padding-bottom: calc(5 * var(--u));
+    background: none; border: 0; border-bottom: 1px solid #3E2F2F; padding: 0 0 calc(5 * var(--u)); cursor: pointer;
   }
   .zr-arrow{ width: calc(15 * var(--u)); height: calc(10 * var(--u)); }
 
@@ -475,6 +576,8 @@ size();requestAnimationFrame(loop);
     .zr-copy{ font-size: calc(13 * var(--u)); margin-bottom: calc(10 * var(--u)); }
     .zr-shop-link{ font-size: calc(12 * var(--u)); }
   }
+
+  @media (max-height:620px){.zr-section{min-height:0}}
 
   @media (prefers-reduced-motion: reduce){
     .zr-section *, .zr-section *::before, .zr-section *::after{
@@ -535,11 +638,12 @@ size();requestAnimationFrame(loop);
           '<path d="M6 1 C6 5 6 7 6 9.5" stroke="#3E2F2F" stroke-width="1.6" fill="none"></path>' +
           '<circle cx="6" cy="13" r="3.4" fill="none" stroke="#B08D57" stroke-width="1.4"></circle>' +
         '</svg>' +
-        '<img class="zr-bagimg" src="' + IMG_PREFIX + bag.img + '" alt="' + bag.name + '" draggable="false">' +
+        '<img class="zr-bagimg" loading="lazy" decoding="async" src="' + IMG_PREFIX + bag.img + '" alt="' + bag.name + '" draggable="false">' +
         '<span class="zr-tag" style="--tagrot:' + TAG_ROTS[i] + 'deg">' + bag.num + "</span>" +
       "</div></div></div>" +
       '<div class="zr-shadow"></div>' +
-      '<button type="button" class="zr-hit" aria-label="' + bag.name + ", " + bag.code + '"></button>';
+      '<button type="button" class="zr-hit" aria-label="' + bag.name + ", " + bag.code + '"></button>' +
+      '<button type="button" class="zr-fav-btn" data-fav-code="' + bag.code + '" data-fav-name="' + bag.name + '" aria-pressed="false" aria-label="Save ' + bag.name + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/></svg></button>';
     zone.appendChild(g);
     var hit = g.querySelector(".zr-hit");
     hit.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse" && !dragging && !suppressClick) setHover(i); });
@@ -560,10 +664,15 @@ size();requestAnimationFrame(loop);
     pieces.push({ bag: bag, el: g, sway: g.querySelector(".zr-sway"), drop: g.querySelector(".zr-drop"),
                   a: 0, av: 0, off: 0 });
   });
+  zone.addEventListener("click", function(e){
+    var f = e.target.closest ? e.target.closest(".zr-fav-btn") : null;
+    if (f && window.ZUNIA_FAVS) window.ZUNIA_FAVS.toggle(f.getAttribute("data-fav-code"));
+  });
+  if (window.ZUNIA_FAVS) window.ZUNIA_FAVS.sync();
 
   /* ---- layout params ---- */
   var u = 1, W = 0, H = 0, zoneTop = 0, zoneH = 0;
-  var railTop = 270, railSag = 74, gap = 121, gs = 0.42, start = 113;
+  var railTop = 270, railSag = 74, gap = 150, gs = 0.38, start = 113;
   var maxScroll = 0, target = 0, cur = 0, vel = 0;
   var hovered = -1, dragging = false, suppressClick = false, lastPointerType = "mouse";
   var touchTapAt = 0, lastTouchAt = 0;
@@ -611,13 +720,16 @@ size();requestAnimationFrame(loop);
   window.addEventListener("resize", layout);
   layout();
 
-  /* ---- preload bag images ---- */
-  var loaded = 0;
-  BAGS.forEach(function(bag){
-    var im = new Image();
-    im.onload = im.onerror = function(){ loaded++; if (loaded === BAGS.length){ imagesReady = true; maybeStart(); } };
-    im.src = IMG_PREFIX + bag.img;
-  });
+  /* ---- preload bag images (gated: only once the rail nears the viewport) ---- */
+  var loaded = 0, preloadStarted = false;
+  function preloadRail(){
+    if(preloadStarted)return; preloadStarted=true;
+    BAGS.forEach(function(bag){
+      var im = new Image();
+      im.onload = im.onerror = function(){ loaded++; if (loaded === BAGS.length){ imagesReady = true; maybeStart(); } };
+      im.src = IMG_PREFIX + bag.img;
+    });
+  }
 
   /* ---- intro ---- */
   function maybeStart(){ if (inView && imagesReady && !introStarted) startIntro(); }
@@ -655,12 +767,13 @@ size();requestAnimationFrame(loop);
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
       if (en.isIntersecting){
+        preloadRail();
         inView = true; maybeStart();
         if (!failsafeTimer) failsafeTimer = setTimeout(startIntro, 2500);
         io.disconnect();
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.15, rootMargin: "600px 0px" });
   io.observe(section);
 
   /* ---- hover ---- */
@@ -702,17 +815,13 @@ size();requestAnimationFrame(loop);
     if (window.ZUNIA && typeof window.ZUNIA.openRing === "function"){
       window.ZUNIA.openRing(category, code);
     } else {
-      var msg = "Ring opens here: " + category + (code ? " / " + code : "");
-      showToast(msg);
-      if (window.console) console.log("[zr-rail] openRing fallback:", category, code);
+      showToast("Opening the collection\u2026");
     }
   }
   section.querySelectorAll(".zr-catbtn").forEach(function(btn){
     btn.addEventListener("click", function(){ openRing(btn.getAttribute("data-cat")); });
   });
-  section.querySelector(".zr-shop-link").addEventListener("click", function(e){
-    e.preventDefault(); openRing("totes");
-  });
+  section.querySelector(".zr-shop-link").addEventListener("click", function(){ openRing("totes"); });
 
   /* ---- wheel / drag / keys ---- */
   zone.addEventListener("wheel", function(e){
@@ -824,7 +933,7 @@ size();requestAnimationFrame(loop);
 <!-- SECTION: RAIL END -->
 
 <!-- PAGE FOOTER -->
-<footer class="zf-footer">
+<footer class="zf-footer" id="contact">
   <div class="zf-foot-inner">
     <div class="zf-foot-brand">
       <span class="zf-foot-word">ZUNIA</span>
@@ -844,9 +953,9 @@ size();requestAnimationFrame(loop);
 
   <!-- top chrome -->
   <div class="zg-logo zg-chrome"><span class="zg-wordmark">ZUNIA</span><span class="zg-tagline">Carried in gold light.</span></div>
-  <div class="zg-tabs zg-chrome" role="tablist" aria-label="Categories">
-    <button type="button" class="zg-tab zg-caps" data-zg-cat="totes" role="tab" aria-selected="true">Totes (7)</button>
-    <button type="button" class="zg-tab zg-caps" data-zg-cat="handbags" role="tab" aria-selected="false">Handbags (4)</button>
+  <div class="zg-tabs zg-chrome" aria-label="Categories">
+    <button type="button" class="zg-tab zg-caps" data-zg-cat="totes" aria-pressed="true">Totes (7)</button>
+    <button type="button" class="zg-tab zg-caps" data-zg-cat="handbags" aria-pressed="false">Handbags (4)</button>
   </div>
   <button type="button" id="zg-close-overlay" class="zg-round-btn zg-chrome" aria-label="Close">
     <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
@@ -873,14 +982,12 @@ size();requestAnimationFrame(loop);
     <div class="zg-shadow zg-chrome" id="zg-shadow" aria-hidden="true"></div>
     <div class="zg-dots zg-chrome" id="zg-dots" aria-hidden="true"></div>
     <div id="zg-items"></div>
-    <button type="button" id="zg-detail-close" class="zg-round-btn zg-detail-close" aria-label="Close">
-      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-    </button>
     <section class="zg-panel" id="zg-panel" aria-label="Product details">
       <p class="zg-panel-cat zg-caps" id="zg-panel-cat"></p>
       <h2 class="zg-panel-name" id="zg-panel-name"></h2>
       <p class="zg-panel-desc" id="zg-panel-desc"></p>
       <div class="zg-swatches" id="zg-swatches" role="radiogroup" aria-label="Colour"></div>
+      <button type="button" class="zg-panel-fav" id="zg-panel-fav" data-fav-code="" data-fav-name="" aria-pressed="false" aria-label="Save this bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/></svg><span class="zg-fav-text">Save this bag</span></button>
       <p class="zg-preview-note">Colour previews — the same bag, tinted.</p>
       <button type="button" class="zg-wa-btn" id="zg-wa-btn">Order on WhatsApp &rarr;</button>
     </section>
@@ -898,9 +1005,9 @@ size();requestAnimationFrame(loop);
 .zg-wordmark{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:max(22px,calc(30*var(--zg-n)));letter-spacing:.34em;color:#3E2F2F;display:block}
 .zg-tagline{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:max(11px,calc(14*var(--zg-n)));color:var(--zg-gold);letter-spacing:.04em;display:block;margin-top:4px}
 .zg-tabs{position:absolute;left:50%;top:calc(var(--zg-n)*32);transform:translateX(-50%);z-index:20;display:flex;gap:calc(var(--zg-n)*28)}
-.zg-tab{background:none;border:none;border-bottom:1px solid transparent;padding:0 0 4px;cursor:pointer;color:var(--zg-muted)}
+.zg-tab{background:none;border:none;border-bottom:1px solid transparent;padding:6px 0 4px;cursor:pointer;color:var(--zg-muted)}
 .zg-tab:hover{color:var(--zg-ink)}
-.zg-tab[aria-selected="true"]{color:var(--zg-ink);border-bottom-color:var(--zg-gold)}
+.zg-tab[aria-pressed="true"]{color:var(--zg-ink);border-bottom-color:var(--zg-gold)}
 .zg-round-btn{width:max(34px,calc(44*var(--zg-n)));height:max(34px,calc(44*var(--zg-n)));border:1px solid var(--zg-line);border-radius:50%;background:rgba(249,242,233,.7);color:var(--zg-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .zg-round-btn svg{width:36%;height:36%}
 .zg-round-btn:hover{border-color:var(--zg-ink)}
@@ -926,12 +1033,9 @@ size();requestAnimationFrame(loop);
 .zg-dot.zg-active{background:var(--zg-gold)}
 .zg-item{position:absolute;left:0;top:0;width:calc(var(--zg-u)*510);height:calc(var(--zg-u)*510);margin:calc(var(--zg-u)*-255);cursor:pointer;will-change:transform;outline:none}
 .zg-item:focus-visible{outline:2px solid var(--zg-gold);outline-offset:-6px;border-radius:8px}
-.zg-art,.zg-art2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.zg-art img,.zg-art2 img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:url(#zg-clean)}
-.zg-art2{opacity:0}
-.zg-art2.zg-swap{transition:opacity .35s ease}
-.zg-detail-close{position:absolute;left:0;top:0;z-index:300;opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none}
-#zg-ring-overlay.zg-detail .zg-detail-close{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;transition:opacity .35s ease .25s,transform .45s cubic-bezier(.22,1,.36,1) .25s}
+#zg-ring-overlay button:focus-visible{outline:2px solid var(--zg-gold);outline-offset:3px}
+.zg-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.zg-art img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:url(#zg-clean);transition:filter .35s ease}
 .zg-panel{position:absolute;left:calc(var(--zg-u)*905);top:calc(var(--zg-u)*368);width:calc(var(--zg-u)*400);z-index:250;pointer-events:none}
 #zg-ring-overlay.zg-detail .zg-panel{pointer-events:auto}
 .zg-panel>*{opacity:0;transform:translateY(calc(var(--zg-u)*18));transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1)}
@@ -942,14 +1046,18 @@ size();requestAnimationFrame(loop);
 #zg-ring-overlay.zg-detail .zg-panel>*:nth-child(4){transition-delay:.18s}
 #zg-ring-overlay.zg-detail .zg-panel>*:nth-child(5){transition-delay:.24s}
 #zg-ring-overlay.zg-detail .zg-panel>*:nth-child(6){transition-delay:.3s}
+#zg-ring-overlay.zg-detail .zg-panel>*:nth-child(7){transition-delay:.36s}
 .zg-panel-cat{font-size:max(8px,calc(9.5*var(--zg-u)));color:var(--zg-muted)}
 .zg-panel-name{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:calc(var(--zg-u)*34);letter-spacing:-.025em;line-height:1.1;margin:calc(var(--zg-u)*12) 0 calc(var(--zg-u)*14)}
 .zg-panel-desc{font-size:max(12px,calc(14*var(--zg-u)));line-height:1.6;color:var(--zg-muted);max-width:30em;margin:0}
 .zg-swatches{display:flex;gap:calc(var(--zg-u)*12);margin:calc(var(--zg-u)*26) 0 calc(var(--zg-u)*8)}
-.zg-swatch{width:max(18px,calc(24*var(--zg-u)));height:max(18px,calc(24*var(--zg-u)));border-radius:50%;border:1px solid rgba(62,58,60,.18);cursor:pointer;padding:0;position:relative}
+.zg-swatch{width:max(28px,calc(24*var(--zg-u)));height:max(28px,calc(24*var(--zg-u)));border-radius:50%;border:1px solid rgba(62,58,60,.18);cursor:pointer;padding:0;position:relative}
 .zg-swatch::after{content:'';position:absolute;inset:calc(var(--zg-u)*-5);border:1px solid var(--zg-gold);opacity:0;border-radius:50%;transform:scale(.8);transition:transform .3s ease,opacity .3s ease}
 .zg-swatch.zg-selected::after{opacity:.7;transform:scale(1)}
 .zg-preview-note{font-size:11px;color:var(--zg-muted);margin:0 0 calc(var(--zg-u)*22);line-height:1.4}
+.zg-panel-fav{display:inline-flex;align-items:center;gap:8px;margin:0 0 calc(var(--zg-u)*14);padding:9px 16px;border:1px solid var(--zg-line);border-radius:999px;background:rgba(249,242,233,.7);color:var(--zg-ink);font-size:12px;font-weight:500;letter-spacing:.04em;cursor:pointer}
+.zg-panel-fav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;flex:none}
+.zg-panel-fav[aria-pressed="true"] svg{fill:#d8a7a0;stroke:#b98179}
 .zg-wa-btn{display:flex;align-items:center;justify-content:center;width:100%;height:max(48px,calc(var(--zg-u)*52));border-radius:999px;background:var(--zg-wa);color:#fff;font-weight:600;font-size:15px;letter-spacing:.05em;border:none;cursor:pointer;padding:0 18px}
 .zg-wa-btn:hover{filter:brightness(.96)}
 .zg-fly{position:fixed;z-index:1000;pointer-events:none;display:flex;align-items:center;justify-content:center}
@@ -958,7 +1066,7 @@ size();requestAnimationFrame(loop);
   .zg-panel>*{transition:none!important}
   .zg-dots{transition:none}
   .zg-idx-label{transition:none}
-  .zg-art2.zg-swap{transition:none}
+  .zg-art img{transition:none}
 }
 @media (max-width:820px) and (min-height:521px){
   #zg-ring-overlay{--zg-u:min(100vw/600,100vh/1100)}
@@ -979,7 +1087,7 @@ size();requestAnimationFrame(loop);
   .zg-swatches{gap:12px;margin:12px 0 8px}
   .zg-preview-note{margin-bottom:14px}
 }
-@media (max-width:820px) and (max-height:520px){
+@media (max-height:520px){
   #zg-ring-overlay{--zg-u:min(100vw/1440,100vh/900);--zg-n:calc(100vw/1000)}
   .zg-stage{top:50%}
   .zg-panel{left:calc(var(--zg-u)*905);top:calc(var(--zg-u)*330);width:calc(var(--zg-u)*430)}
@@ -995,23 +1103,23 @@ size();requestAnimationFrame(loop);
 var WA_NUMBER='923209020941';
 var IMG_PREFIX='cutouts-web/';
 var PRODUCTS=[
- {code:'ZUNIA-01',name:'Mirror Work Tote',colour:'Cream',hex:'#D0B090',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A cream tote covered in colourful mirror-work embroidery with a matching pouch — a statement piece for festive and everyday looks.',photo:'pr1.png'},
- {code:'ZUNIA-02',name:'Blush Pink Handbag',colour:'Blush Pink',hex:'#D0B090',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A soft blush handbag with a clean structured shape and polished hardware — understated and easy to carry every day.',photo:'pr8.png'},
- {code:'ZUNIA-03',name:'Grey Mirror Tote',colour:'Grey',hex:'#909090',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A grey tote with bold mirror-work embroidery in red, green and gold, complete with a matching pouch.',photo:'pr2.png'},
- {code:'ZUNIA-04',name:'White Leather Handbag',colour:'White',hex:'#D0D0D0',cat:'Structured handbag · Signature collection',kind:'HANDBAG',desc:'A crisp white handbag with gold-tone hardware and a textured finish — elegant, minimal and easy to carry.',photo:'pr9.png'},
- {code:'ZUNIA-05',name:'Daisy Jute Tote',colour:'Brown',hex:'#705030',cat:'Embroidered tote · Everyday collection',kind:'TOTE',desc:'A natural jute tote embroidered with white daisies — light, roomy and made for sunny days.',photo:'pr3.png'},
- {code:'ZUNIA-06',name:'Taupe Bow Handbag',colour:'Taupe',hex:'#B09070',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A taupe handbag with a woven texture, a front bow and tassel ties — soft, structured and quietly elegant.',photo:'pr10.png'},
- {code:'ZUNIA-07',name:'Maroon Daisy Tote',colour:'Maroon',hex:'#701010',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A deep maroon jute tote with daisy and wildflower embroidery — rich colour, handmade feel.',photo:'pr4.png'},
- {code:'ZUNIA-08',name:'Beige Charm Handbag',colour:'Beige',hex:'#D0B090',cat:'Structured handbag · Signature collection',kind:'HANDBAG',desc:'A beige handbag with a heart charm and polished hardware — a soft, feminine everyday companion.',photo:'pr11.png'},
- {code:'ZUNIA-09',name:'Tan Floral Tote',colour:'Tan',hex:'#B09050',cat:'Embroidered tote · Everyday collection',kind:'TOTE',desc:'A warm tan jute tote with daisy and wildflower embroidery — relaxed, roomy and full of colour.',photo:'pr5.png'},
- {code:'ZUNIA-10',name:'Black Floral Tote',colour:'Black',hex:'#101010',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A black tote bursting with colourful embroidered flowers — bold, joyful and impossible to miss.',photo:'pr7.png'},
- {code:'ZUNIA-11',name:'Woven Stripe Tote',colour:'Multicolour',hex:'#101050',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A multicolour woven tote with geometric embroidery in red, blue and green — traditional craft, modern shape.',photo:'pr66.png'}
+ {code:'ZUNIA-01',num:'01',name:'Mirror Work Tote',colour:'Cream',hex:'#D0B090',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A tote covered in colourful mirror-work embroidery with a matching pouch — a statement piece for festive and everyday looks.',photo:'pr1.png'},
+ {code:'ZUNIA-02',num:'02',name:'Blush Pink Handbag',colour:'Blush Pink',hex:'#D0B090',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A handbag with a clean structured shape and polished hardware — understated and easy to carry every day.',photo:'pr8.png'},
+ {code:'ZUNIA-03',num:'03',name:'Grey Mirror Tote',colour:'Grey',hex:'#909090',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A tote with bold mirror-work embroidery in red, green and gold, complete with a matching pouch.',photo:'pr2.png'},
+ {code:'ZUNIA-04',num:'04',name:'White Leather Handbag',colour:'White',hex:'#D0D0D0',cat:'Structured handbag · Signature collection',kind:'HANDBAG',desc:'A handbag with gold-tone hardware and a textured finish — elegant, minimal and easy to carry.',photo:'pr9.png'},
+ {code:'ZUNIA-05',num:'05',name:'Daisy Jute Tote',colour:'Brown',hex:'#705030',cat:'Embroidered tote · Everyday collection',kind:'TOTE',desc:'A natural jute tote embroidered with white daisies — light, roomy and made for sunny days.',photo:'pr3.png'},
+ {code:'ZUNIA-06',num:'06',name:'Taupe Bow Handbag',colour:'Taupe',hex:'#B09070',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A handbag with a woven texture, a front bow and tassel ties — soft, structured and quietly elegant.',photo:'pr10.png'},
+ {code:'ZUNIA-07',num:'07',name:'Maroon Daisy Tote',colour:'Maroon',hex:'#701010',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A jute tote with daisy and wildflower embroidery — rich colour, handmade feel.',photo:'pr4.png'},
+ {code:'ZUNIA-08',num:'08',name:'Beige Charm Handbag',colour:'Beige',hex:'#D0B090',cat:'Structured handbag · Signature collection',kind:'HANDBAG',desc:'A handbag with a heart charm and polished hardware — a soft, feminine everyday companion.',photo:'pr11.png'},
+ {code:'ZUNIA-09',num:'09',name:'Tan Floral Tote',colour:'Tan',hex:'#B09050',cat:'Embroidered tote · Everyday collection',kind:'TOTE',desc:'A jute tote with daisy and wildflower embroidery — relaxed, roomy and full of colour.',photo:'pr5.png'},
+ {code:'ZUNIA-10',num:'10',name:'Black Floral Tote',colour:'Black',hex:'#101010',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A tote bursting with colourful embroidered flowers — bold, joyful and impossible to miss.',photo:'pr7.png'},
+ {code:'ZUNIA-11',num:'11',name:'Woven Stripe Tote',colour:'Multicolour',hex:'#101050',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A woven tote with geometric embroidery — traditional craft, modern shape.',photo:'pr66.png'}
 ];
 var CATS={totes:['ZUNIA-01','ZUNIA-03','ZUNIA-05','ZUNIA-07','ZUNIA-09','ZUNIA-10','ZUNIA-11'],handbags:['ZUNIA-02','ZUNIA-04','ZUNIA-06','ZUNIA-08']};
 var FILTERS={Original:'none',Black:'grayscale(.9) brightness(.55) contrast(1.08)',Mocha:'sepia(.55) saturate(1.05) brightness(.92) hue-rotate(-8deg)',Burgundy:'hue-rotate(-30deg) saturate(1.4) brightness(.8) sepia(.25)'};
 var SWATCH_NAMES=['Original','Black','Mocha','Burgundy'];
 var SWATCH_HEX={Black:'#292727',Mocha:'#9B7863',Burgundy:'#742F3D'};
-var CX=718, CY=418, DROP=110, S0=0.97, TILT=9;
+var CX=718, CY=418, DROP=180, S0=0.97, TILT=9;
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 var overlay=document.getElementById('zg-ring-overlay');
@@ -1020,18 +1128,17 @@ var itemsEl=document.getElementById('zg-items');
 var dotsEl=document.getElementById('zg-dots');
 var shadowEl=document.getElementById('zg-shadow');
 var panel=document.getElementById('zg-panel');
-var detailClose=document.getElementById('zg-detail-close');
 var waBtn=document.getElementById('zg-wa-btn');
 var digitsEl=document.getElementById('zg-idx-digits');
 var kindEl=document.getElementById('zg-idx-kind');
 var tabs=Array.prototype.slice.call(overlay.querySelectorAll('.zg-tab'));
 
-var list=[], N=0, STEP=Math.PI/3, R=411, OMEGA=STEP/4.2;
+var list=[], N=0, STEP=Math.PI/3, R=411, OMEGA=STEP/2.6;
 var base=0, weight=1, fling=0, dragging=false, dragMoved=false, wasDrag=false;
 var lastX=0, lastT=0, vel=0, dragAccum=0;
 var detail=false, dCur=0, dAnim=null, openedIdx=-1, selColour='Original';
 var firstOpenDone=false, entranceStart=null, bounceStart=null;
-var rafId=null, lastFrame=0, returnFocus=null, frontIdx=0, hoverIdx=-1, activeDot=-1;
+var rafId=null, lastFrame=0, returnFocus=null, frontIdx=0, hoverIdx=-1, activeDot=-1, lastShownFront=-1;
 var itemEls=[], dotEls=[], curCategory='totes';
 
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -1042,19 +1149,25 @@ function isPhone(){return window.matchMedia('(max-width: 820px) and (min-height:
 function uPx(){return stage.clientWidth/1440;}
 function detailTarget(){return isPhone()?{x:716,y:300,s:0.86}:{x:470,y:425,s:1.12};}
 function byCode(c){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].code===c)return PRODUCTS[i];return null;}
-function pad(n){return (n<10?'0':'')+n;}
+function pad(n){n=parseInt(n,10)||0;return (n<10?'0':'')+n;}
 
+var pendingRoll=null;
 function setIndex(num,kind){
   var label=pad(num);
-  if(digitsEl.textContent===label){kindEl.textContent=kind;return;}
+  if(digitsEl.textContent===label){kindEl.textContent=kind;digitsEl.style.transform='none';return;}
   kindEl.textContent=kind;
-  if(reduced){digitsEl.textContent=label;return;}
+  if(reduced){digitsEl.textContent=label;digitsEl.style.transform='none';return;}
+  if(pendingRoll){clearTimeout(pendingRoll);pendingRoll=null;}
+  digitsEl.getAnimations().forEach(function(a){a.cancel();});
+  digitsEl.style.transform='none';
   var cur=digitsEl;
-  var anim=cur.animate([{transform:'translateY(0)'},{transform:'translateY(-110%)'}],{duration:700,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
-  setTimeout(function(){
+  var anim=cur.animate([{transform:'translateY(0)'},{transform:'translateY(-110%)'}],{duration:350,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+  pendingRoll=setTimeout(function(){
+    pendingRoll=null;
     cur.textContent=label;
-    cur.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:700,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
-  },300);
+    var anim2=cur.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:350,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+    anim2.onfinish=function(){anim2.cancel();cur.style.transform='none';};
+  },150);
   anim.onfinish=function(){anim.cancel();};
 }
 
@@ -1063,25 +1176,25 @@ function buildRing(category,bagCode){
   list=CATS[category].map(byCode);
   N=list.length; STEP=Math.PI*2/N;
   R=(N===7)?470:411; /* N=7: R raised from 411 so front-adjacent portrait bags (~370px half-width sum) just clear the front piece; N=4 keeps 411 */
-  OMEGA=STEP/4.2;
+  OMEGA=STEP/2.6;
   itemsEl.innerHTML=''; dotsEl.innerHTML=''; itemEls=[]; dotEls=[];
   list.forEach(function(p,i){
     var el=document.createElement('div');
     el.className='zg-item'; el.setAttribute('role','button'); el.setAttribute('tabindex','0');
     el.setAttribute('aria-label',p.name); el.dataset.index=i;
-    el.innerHTML='<div class="zg-art"><img src="'+IMG_PREFIX+p.photo+'" alt="'+p.name+'"></div><div class="zg-art2"><img src="'+IMG_PREFIX+p.photo+'" alt="" aria-hidden="true"></div>';
+    el.innerHTML='<div class="zg-art"><img decoding="async" src="'+IMG_PREFIX+p.photo+'" alt="'+p.name+'"></div>';
     el.addEventListener('click',function(){if(wasDrag)return;openDetail(i);});
     el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(i);}});
-    el.addEventListener('mouseenter',function(){if(window.matchMedia('(hover: hover)').matches){hoverIdx=i;setIndex(i+1,p.kind);}});
-    el.addEventListener('mouseleave',function(){hoverIdx=-1;var f=list[frontIdx];setIndex(frontIdx+1,f.kind);});
+    el.addEventListener('mouseenter',function(){if(window.matchMedia('(hover: hover)').matches){hoverIdx=i;setIndex(p.num,p.kind);}});
+    el.addEventListener('mouseleave',function(){hoverIdx=-1;var f=list[frontIdx];setIndex(f.num,f.kind);});
     itemsEl.appendChild(el); itemEls.push(el);
     var d=document.createElement('span'); d.className='zg-dot'; dotsEl.appendChild(d); dotEls.push(d);
   });
   var startIdx=0;
   if(bagCode){for(var j=0;j<list.length;j++)if(list[j].code===bagCode){startIdx=j;break;}}
-  base=-startIdx*STEP; frontIdx=startIdx; weight=1; fling=0;
-  tabs.forEach(function(t){var on=t.getAttribute('data-zg-cat')===category;t.setAttribute('aria-selected',on?'true':'false');});
-  setIndex(startIdx+1,list[startIdx].kind);
+  base=-startIdx*STEP; frontIdx=startIdx; lastShownFront=startIdx; weight=1; fling=0;
+  tabs.forEach(function(t){var on=t.getAttribute('data-zg-cat')===category;t.setAttribute('aria-pressed',on?'true':'false');});
+  setIndex(list[startIdx].num,list[startIdx].kind);
 }
 
 function waitImages(){
@@ -1172,6 +1285,10 @@ function fillPanel(p){
     sw.appendChild(b);
   });
   waBtn.innerHTML='Order on WhatsApp &rarr;';
+  var favBtn=document.getElementById('zg-panel-fav');
+  favBtn.setAttribute('data-fav-code',p.code);
+  favBtn.setAttribute('data-fav-name',p.name);
+  if(window.ZUNIA_FAVS)window.ZUNIA_FAVS.sync();
   var arts=itemEls[openedIdx].querySelectorAll('img');
   arts.forEach(function(im){im.style.filter='url(#zg-clean)';});
 }
@@ -1181,9 +1298,9 @@ function openDetail(i){
   openedIdx=i; detail=true; selColour='Original';
   fillPanel(list[i]);
   overlay.classList.add('zg-detail');
-  setIndex(i+1,list[i].kind);
+  setIndex(list[i].num,list[i].kind);
   animateBlend(1);
-  setTimeout(function(){detailClose.focus();},320);
+  setTimeout(function(){waBtn.focus();},320);
 }
 function closeDetail(cb){
   if(!detail){if(cb)cb();return;}
@@ -1191,7 +1308,7 @@ function closeDetail(cb){
   overlay.classList.remove('zg-detail');
   animateBlend(0,function(){
     openedIdx=-1;
-    var f=list[frontIdx]; setIndex(frontIdx+1,f.kind);
+    var f=list[frontIdx]; setIndex(f.num,f.kind);
     if(itemEls[frontIdx])itemEls[frontIdx].focus();
     if(cb)cb();
   });
@@ -1203,20 +1320,9 @@ function selectSwatch(name){
   var p=list[openedIdx];
   var item=itemEls[openedIdx];
   var art=item.querySelector('.zg-art img');
-  var art2=item.querySelector('.zg-art2 img');
   var f='url(#zg-clean)'+(FILTERS[name]==='none'?'':' '+FILTERS[name]);
-  art2.style.filter=f;
-  var layer=item.querySelector('.zg-art2');
-  if(reduced){art.style.filter=f;layer.style.opacity='0';}
-  else{
-    layer.classList.add('zg-swap'); layer.style.opacity='1';
-    setTimeout(function(){
-      art.style.filter=f;
-      layer.style.transition='none'; layer.style.opacity='0';
-      setTimeout(function(){layer.style.transition='';},50);
-    },360);
-    bounceStart=performance.now();
-  }
+  art.style.filter=f; /* single layer now: the .35s filter transition crossfades it */
+  if(!reduced)bounceStart=performance.now();
   document.getElementById('zg-panel-name').textContent = name==='Original'?p.name:p.name+' — '+name+' preview';
   item.setAttribute('aria-label',name==='Original'?p.name:p.name+' — '+name+' preview');
   var btns=panel.querySelectorAll('.zg-swatch');
@@ -1250,7 +1356,7 @@ function flyToWhatsApp(){
   fly.className='zg-fly';
   fly.style.left='0px'; fly.style.top='0px'; fly.style.width=w+'px'; fly.style.height=h+'px';
   var img=document.createElement('img');
-  img.src=IMG_PREFIX+p.photo; img.alt='';
+  img.src=IMG_PREFIX+p.photo; img.alt=''; img.decoding='async';
   img.style.filter='url(#zg-clean) drop-shadow(0 10px 14px rgba(90,70,60,.18))'+(FILTERS[selColour]==='none'?'':' '+FILTERS[selColour]);
   fly.appendChild(img); document.body.appendChild(fly);
   var frames=[];
@@ -1273,7 +1379,7 @@ function tick(now){
   rafId=requestAnimationFrame(tick);
   var dtMs=clamp(now-lastFrame,0,50); lastFrame=now;
   var dt=dtMs/1000;
-  if(!document.hidden&&!detail){
+  if(!document.hidden&&!detail&&!reduced){
     if(!dragging){
       base+=OMEGA*dt*weight;
       if(weight<1)weight=Math.min(1,weight+0.8*dt);
@@ -1320,7 +1426,7 @@ function tick(now){
   }
   if(hoverIdx<0&&!detail){
     var f=list[frontIdx];
-    if(digitsEl.textContent!==pad(frontIdx+1))setIndex(frontIdx+1,f.kind);
+    if(frontIdx!==lastShownFront){lastShownFront=frontIdx;setIndex(f.num,f.kind);}
   }
   if(activeDot!==frontIdx){
     activeDot=frontIdx;
@@ -1332,10 +1438,6 @@ function tick(now){
   }
   shadowEl.style.transform='translate('+(shX*up)+'px,'+(shY*up)+'px) scaleX('+shS+')';
   dotsEl.style.opacity=String(1-dCur);
-  if(openedIdx>=0){
-    detailClose.style.left=((tgt.x+205*tgt.s)*up)+'px';
-    detailClose.style.top=((tgt.y-200*tgt.s)*up)+'px';
-  }
 }
 
 /* drag + fling */
@@ -1365,9 +1467,12 @@ function endDrag(){
 window.addEventListener('pointerup',endDrag);
 window.addEventListener('pointercancel',endDrag);
 
-detailClose.addEventListener('click',function(){closeDetail();});
 document.getElementById('zg-close-overlay').addEventListener('click',function(){closeRing();});
 waBtn.addEventListener('click',flyToWhatsApp);
+document.getElementById('zg-panel-fav').addEventListener('click',function(){
+  var code=this.getAttribute('data-fav-code');
+  if(code&&window.ZUNIA_FAVS)window.ZUNIA_FAVS.toggle(code);
+});
 tabs.forEach(function(t){
   t.addEventListener('click',function(){
     var cat=t.getAttribute('data-zg-cat');
