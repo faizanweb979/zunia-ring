@@ -21,6 +21,9 @@ body{background:#F9F2E9;font-family:Inter,system-ui,-apple-system,'Segoe UI',san
 .zf-foot-note{font-size:14px;color:#C9BFAF;margin:20px 0 0;line-height:1.6}
 @media (max-width:820px){.zf-footer{padding:44px 20px 40px}.zf-foot-logo{width:84px;height:84px}.zf-foot-line{font-size:22px}}
 </style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 </head>
 <body id="top">
 <!-- SECTION: HERO START -->
@@ -1046,11 +1049,251 @@ size();requestAnimationFrame(loop);
   .zb-banner-inner{gap:24px}
   .zb-banner-photo{padding:16px}
 }
+
+/* ==== ZUNIA Best Sellers 3D gallery (best-sellers-3d-draft/best-sellers-3d.css) ==== */
+/* ============================================================================
+   ZUNIA — Best Sellers 3D curved gallery (best-sellers-3d.css)
+   DRAFT ONLY. Companion stylesheet for best-sellers-3d-draft/scene.js.
+   Every selector is prefixed `.zb3d-` or scoped under `#best-sellers`.
+   Palette ONLY: champagne gold #B08D57 / warm ivory #F9F2E9 / espresso
+   #3E2F2F / ink #3E3A3C / muted #716D71 / line #E6D9D2.
+   Fonts ONLY: Cormorant Garamond + Inter. No Zestwell fonts/palette.
+   ========================================================================== */
+
+/* ---- gallery / fallback visibility (the fallback contract) ------------- */
+/* Default: gallery hidden, static grid visible (existing .zb-grid rules). */
+.zb3d-gallery { display: none; }
+
+/* Only once the module renders its first frame does it add .zb3d-live:
+   gallery shows, static grid hides. If three.js / WebGL / the CDN fails,
+   .zb3d-live is never added and the grid simply stays. */
+#best-sellers.zb3d-live .zb3d-gallery { display: block; }
+#best-sellers.zb3d-live #zb-grid { display: none; }
+
+/* Belt and braces: the fallback script adds .zb3d-fallback (immediately
+   when WebGL is missing, or after 6 s without __ZB3D_READY). */
+#best-sellers.zb3d-fallback .zb3d-gallery { display: none !important; }
+#best-sellers.zb3d-fallback #zb-grid { display: grid !important; }
+
+/* ---- gallery shell ---------------------------------------------------- */
+.zb3d-gallery {
+  position: relative;
+  margin-top: 8px;
+  border: 1px solid #E6D9D2;
+  border-radius: 16px;
+  background: #F9F2E9;
+  overflow: hidden;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #3E3A3C;
+  outline: none;
+}
+.zb3d-gallery:focus-visible {
+  outline: 2px solid #3E3A3C;
+  outline-offset: 3px;
+}
+
+/* ---- canvas wrap ------------------------------------------------------ */
+.zb3d-canvas-wrap {
+  position: relative;
+  height: 72vh;            /* ~70–80vh desktop per spec */
+  min-height: 420px;
+  max-height: 780px;
+  overflow: hidden;
+  background: #F9F2E9;
+}
+.zb3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;      /* pointer drag walks; page scroll starts outside */
+  cursor: grab;
+}
+.zb3d-canvas:active { cursor: grabbing; }
+
+/* ---- opening veil ----------------------------------------------------- */
+.zb3d-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #F9F2E9;
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity .9s ease, visibility .9s ease;
+}
+.zb3d-veil.zb3d-veil-hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---- prev / next arrows (beside the canvas) --------------------------- */
+.zb3d-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 26px;
+  line-height: 1;
+  color: #3E3A3C;
+  background: rgba(249, 242, 233, .88);
+  border: 1px solid #E6D9D2;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.zb3d-arrow:hover,
+.zb3d-arrow:focus-visible {
+  background: #B08D57;
+  border-color: #B08D57;
+  color: #F9F2E9;
+}
+.zb3d-arrow:focus-visible { outline: 2px solid #3E3A3C; outline-offset: 3px; }
+.zb3d-arrow-prev { left: 14px; }
+.zb3d-arrow-next { right: 14px; }
+
+/* ---- hint line -------------------------------------------------------- */
+.zb3d-hint {
+  margin: 0;
+  padding: 14px 16px 16px;
+  text-align: center;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  color: #716D71;
+}
+
+/* ---- hover pill ------------------------------------------------------- */
+.zb3d-pill {
+  position: absolute;
+  z-index: 5;
+  left: -9999px;
+  top: -9999px;
+  transform: translate(-50%, -50%);
+  padding: 10px 18px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #F9F2E9;
+  background: #3E2F2F;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.zb3d-pill.zb3d-pill-on { opacity: 1; }
+
+/* ---- opening: heading + intro line rise, masked ----------------------- */
+/* Applies ONLY while the gallery is live, so the fallback grid keeps the
+   site's existing .zb-reveal behaviour untouched. The module adds
+   .zb3d-intro-in to the section when the opening runs; the sub staggers
+   60 ms behind the heading. clip-path masks the rise (no wrapper needed). */
+#best-sellers.zb3d-live h2,
+#best-sellers.zb3d-live .zb-best-sub {
+  animation: none !important;
+  opacity: 0;
+  transform: translateY(24px);
+  clip-path: inset(0 0 100% 0);
+  transition:
+    opacity 1s cubic-bezier(.2, .7, .2, 1),
+    transform 1s cubic-bezier(.2, .7, .2, 1),
+    clip-path 1s cubic-bezier(.2, .7, .2, 1);
+}
+#best-sellers.zb3d-live.zb3d-intro-in h2,
+#best-sellers.zb3d-live.zb3d-intro-in .zb-best-sub {
+  opacity: 1;
+  transform: translateY(0);
+  clip-path: inset(0 0 0% 0);
+}
+#best-sellers.zb3d-live.zb3d-intro-in .zb-best-sub { transition-delay: .06s; }
+
+/* ---- small screens ---------------------------------------------------- */
+@media (max-width: 700px) {
+  .zb3d-canvas-wrap {
+    height: 60vh;          /* ~60vh phone per spec */
+    min-height: 340px;
+    max-height: none;
+  }
+  .zb3d-arrow {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    font-size: 22px;
+  }
+  .zb3d-arrow-prev { left: 10px; }
+  .zb3d-arrow-next { right: 10px; }
+  .zb3d-hint { font-size: 12px; padding: 12px 12px 14px; }
+  .zb3d-pill { font-size: 11px; padding: 9px 16px; }
+}
+
+/* ---- reduced motion --------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .zb3d-veil,
+  .zb3d-arrow,
+  .zb3d-pill,
+  #best-sellers.zb3d-live h2,
+  #best-sellers.zb3d-live .zb-best-sub {
+    transition: none !important;
+  }
+  #best-sellers.zb3d-live h2,
+  #best-sellers.zb3d-live .zb-best-sub {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
+/* ==== end Best Sellers 3D gallery CSS ==== */
 </style>
 <section class="zb-best" id="best-sellers" aria-label="Best sellers">
   <div class="zb-best-inner">
     <h2 class="zb-reveal">Best Sellers</h2>
     <p class="zb-best-sub zb-reveal" style="--zb-d:.06s">Four silhouettes at the top of the collection &mdash; order any of them on WhatsApp and we will confirm price, availability and delivery.</p>
+<!-- ============================================================================
+     ZUNIA — Best Sellers 3D curved gallery (fragment.html)
+     DRAFT ONLY. The exact HTML to go inside <section id="best-sellers">,
+     replacing the <div class="zb-grid"> ... </div> block — i.e. INSERT this
+     fragment IMMEDIATELY BEFORE <div class="zb-grid" id="zb-grid"> and
+     leave the grid itself in place as the fallback sibling (do NOT delete
+     or duplicate the grid markup; it already exists in landing.html).
+
+     The existing <h2>Best Sellers</h2> and <p class="zb-best-sub"> stay
+     exactly where they are, above this fragment. scene.js adds the
+     opening-rise classes to them; no markup change is needed there.
+
+     Hooks scene.js expects (ids must match exactly):
+       #zb3d-gallery   gallery region (tabindex=0 so arrow keys work)
+       #zb3d-canvas-wrap  the canvas is appended here by scene.js
+       #zb3d-veil      opening veil (fades 900 ms)
+       #zb3d-prev / #zb3d-next  snap-to-next-bag-slot arrow buttons
+       #zb3d-hint      walk / focus hint line (text swapped by scene.js)
+       #zb3d-pill      "OPEN THE BAG" hover pill (positioned by scene.js)
+     Fallback hooks the integrator/CSS rely on:
+       #best-sellers   the section (gets .zb3d-live / .zb3d-fallback)
+       #zb-grid        the existing static grid (fallback sibling)
+     ========================================================================== -->
+<div class="zb3d-gallery" id="zb3d-gallery" tabindex="0" role="region" aria-label="Best sellers 3D gallery — drag to walk through the collection, click a bag to look closer">
+  <div class="zb3d-canvas-wrap" id="zb3d-canvas-wrap">
+    <div class="zb3d-veil" id="zb3d-veil" aria-hidden="true"></div>
+  </div>
+  <button type="button" class="zb3d-arrow zb3d-arrow-prev" id="zb3d-prev" aria-label="Previous bag">&#8249;</button>
+  <button type="button" class="zb3d-arrow zb3d-arrow-next" id="zb3d-next" aria-label="Next bag">&#8250;</button>
+  <p class="zb3d-hint" id="zb3d-hint">Drag to walk &middot; click a bag to look closer</p>
+  <div class="zb3d-pill" id="zb3d-pill" aria-hidden="true">Open the bag</div>
+</div>
     <div class="zb-grid" id="zb-grid">
       <article class="zb-card zb-reveal" style="--zb-d:.1s">
         <button type="button" class="zb-fav" data-fav-code="ZUNIA-02" data-fav-name="Blush Pink Handbag" aria-pressed="false" aria-label="Save Blush Pink Handbag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.600 4.600 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/></svg></button>
@@ -1828,10 +2071,47 @@ overlay.addEventListener('keydown',function(e){
 window.ZUNIA=window.ZUNIA||{};
 window.ZUNIA.openRing=openRing;
 window.ZUNIA.closeRing=closeRing;
+/* Best Sellers 3D gallery: open the ring with the bag at front AND its
+   detail panel (openDetail needs the ring built first, so it runs here
+   synchronously right after openRing; openRing resets detail=false and
+   buildRing sets frontIdx to the requested bag). */
+window.ZUNIA.openRingDetail=function(category,code){openRing(category,code);openDetail(frontIdx);};
 window.ZUNIA.__ring={get state(){return{category:curCategory,front:frontIdx,detail:detail,opened:openedIdx,colour:selColour};}};
 })();
 </script>
 <!-- SECTION: RING END -->
 
+
+<!-- ZUNIA Best Sellers 3D gallery: bag list (step 4) + fallback watchdog (step 5) + module (step 6) -->
+<script>
+/* DUMMY best-seller picks until real order data exists — swap when real
+   orders come. "Dummy" in code comments only, never in the UI. */
+window.ZB3D_BAGS = [
+  { file: 'pr8.png', ratio: 492/640, code: 'ZUNIA-02', name: 'Blush Pink Handbag',    category: 'handbags' },
+  { file: 'pr1.png', ratio: 447/640, code: 'ZUNIA-01', name: 'Mirror Work Tote',     category: 'totes' },
+  { file: 'pr9.png', ratio: 527/640, code: 'ZUNIA-04', name: 'White Leather Handbag', category: 'handbags' },
+  { file: 'pr7.png', ratio: 470/640, code: 'ZUNIA-10', name: 'Black Floral Tote',    category: 'totes' }
+];
+</script>
+<script>
+(function () {
+  function showFallback() {
+    var s = document.getElementById('best-sellers');
+    if (s) s.classList.add('zb3d-fallback');
+  }
+  /* (a) No WebGL at all -> fallback immediately. */
+  var ok = false;
+  try {
+    var c = document.createElement('canvas');
+    ok = !!(c.getContext('webgl') || c.getContext('experimental-webgl'));
+  } catch (e) { ok = false; }
+  if (!ok) { showFallback(); return; }
+  /* (b) CDN / module / init failure -> the module never sets the flag. */
+  setTimeout(function () {
+    if (!window.__ZB3D_READY) showFallback();
+  }, 6000);
+})();
+</script>
+<script type="module" src="best-sellers-3d-draft/scene.js"></script>
 </body>
 </html>
