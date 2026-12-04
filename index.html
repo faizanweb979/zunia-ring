@@ -43,23 +43,23 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 
 /* ---------- edge chrome (n units) ---------- */
 .logo{
-  position:absolute;left:calc(46 * var(--n));top:calc(30 * var(--n));
-  width:max(150px, calc(220 * var(--n)));flex:none;z-index:20;
+  position:absolute;left:calc(46 * var(--n));top:calc(20 * var(--n));
+  width:max(120px, calc(160 * var(--n)));flex:none;z-index:20;
 }
 .logo img{display:block;width:100%;height:auto}
 .tagline{
-  position:absolute;left:50%;top:calc(37 * var(--n));
+  position:absolute;left:50%;top:calc(27 * var(--n));
   transform:translateX(-50%);text-align:center;white-space:nowrap;
   padding-left:.32em;z-index:20;
   font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
   font-size:max(13px, calc(16 * var(--n)));letter-spacing:.04em;color:#B08D57;
-  text-transform:none;
+  text-transform:uppercase;
 }
 .nav{
-  position:absolute;right:calc(39 * var(--n));top:calc(32 * var(--n));
-  display:flex;align-items:center;gap:calc(16 * var(--n));z-index:20;
+  position:absolute;right:calc(39 * var(--n));top:calc(20 * var(--n));
+  display:flex;align-items:center;gap:calc(12 * var(--n));z-index:20;
 }
-.nav .menu-link{font-size:max(9px, calc(9.5 * var(--n)))}
+.nav .menu-link{font-size:max(8px, calc(8 * var(--n)))}
 .wa-btn{
   width:max(40px, calc(52 * var(--n)));height:max(40px, calc(52 * var(--n)));
   border:0;border-radius:50%;
@@ -294,10 +294,10 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 @media (max-width:820px) and (min-height:521px){
   :root{--u:min(100vw / 600, 100vh / 1100)}
   .tagline,.label-left,.label-right,.label-vert,.menu-link{display:none}
-  .logo{left:20px;top:22px;width:150px}
+  .logo{left:20px;top:16px;width:120px}
   .cat-filter{top:84px;gap:8px}
   .cat-btn{padding:8px 14px}
-  .nav{right:20px;top:18px}
+  .nav{right:20px;top:14px}
   .stage{top:45%}
   .ghost{font-size:calc(250 * var(--u));top:calc(150 * var(--u))}
   .index{left:20px;bottom:26px}
