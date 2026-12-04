@@ -1212,7 +1212,6 @@ var nameEl=document.getElementById('zg-idx-name'); /* Item 5: front bag's name u
 var tabs=Array.prototype.slice.call(overlay.querySelectorAll('.zg-tab'));
 
 var list=[], N=0, STEP=Math.PI/3, R=411, OMEGA=STEP/2.6;
-var autoPaused=false, stageHover=false; /* Item 9: auto-turn pauses while the pointer hovers the ring, and stays paused after the first real interaction (per open) */
 var base=0, weight=1, fling=0, dragging=false, dragMoved=false, wasDrag=false;
 var lastX=0, lastT=0, vel=0, dragAccum=0;
 var detail=false, dCur=0, dAnim=null, openedIdx=-1, selColour='Original';
@@ -1321,7 +1320,6 @@ function runEntrance(){
 function openRing(category,bagCode){
   category=(category==='handbags')?'handbags':'totes';
   returnFocus=document.activeElement;
-  autoPaused=false; stageHover=false; /* Item 9: fresh auto-turn session on every open */
   detail=false; dCur=0; openedIdx=-1; selColour='Original';
   overlay.classList.remove('zg-detail');
   overlay.getAnimations().forEach(function(a){a.cancel();}); /* cancel a close fade still running */
@@ -1476,7 +1474,7 @@ function tick(now){
   rafId=requestAnimationFrame(tick);
   var dtMs=clamp(now-lastFrame,0,50); lastFrame=now;
   var dt=dtMs/1000;
-  if(!document.hidden&&!detail&&!reduced&&!autoPaused&&!stageHover){
+  if(!document.hidden&&!detail&&!reduced){
     if(!dragging){
       base+=OMEGA*dt*weight;
       if(weight<1)weight=Math.min(1,weight+0.8*dt);
@@ -1540,11 +1538,8 @@ function tick(now){
 }
 
 /* drag + fling */
-stage.addEventListener('pointerenter',function(){stageHover=true;}); /* Item 9: pause while hovering the ring */
-stage.addEventListener('pointerleave',function(){stageHover=false;});
 stage.addEventListener('pointerdown',function(e){
   if(detail||e.button!==0&&e.pointerType==='mouse')return;
-  autoPaused=true; /* Item 9: first real interaction takes the ring off auto-turn for this open */
   dragging=true; dragMoved=false; dragAccum=0; vel=0; lastX=e.clientX; lastT=performance.now();
   stage.classList.add('zg-dragging');
 });

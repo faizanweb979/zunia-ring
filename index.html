@@ -611,8 +611,6 @@ let dragging = false;
 let dragMoved = false;
 let dragStartX = 0, dragStartAngle = 0, lastX = 0, lastT = 0;
 let lastFrame = performance.now();
-let hoverPause = false;   // auto-turn holds while the pointer hovers the ring
-let pauseUntil = 0;       // auto-turn holds until this time (set on pointer-up / wheel)
 
 function uPx() { return stage.offsetWidth / 1440; }
 function ringPose(i, th) {
@@ -918,18 +916,16 @@ function applyVariant(i, vi) {
 
 /* ---------- drag / fling / click ---------- */
 const HERO = document.getElementById("hero");
-HERO.addEventListener("pointerleave", () => { hoverPause = false; });
 HERO.addEventListener("pointerdown", e => {
   if (detail.open) return;
   if (e.target.closest(".panel, .close, .nav, .logo, .index, .scroll-hint, .cat-filter")) return;
-  dragging = true; dragMoved = false; hoverPause = false;
+  dragging = true; dragMoved = false;
   dragStartX = lastX = e.clientX;
   dragStartAngle = angle;
   lastT = performance.now();
   HERO.setPointerCapture(e.pointerId);
 });
 HERO.addEventListener("pointermove", e => {
-  if (e.pointerType === "mouse" && !dragging && !detail.open) hoverPause = pointNearRing(e.clientX, e.clientY);
   if (!dragging) return;
   const now = performance.now();
   const dx = e.clientX - dragStartX;
@@ -941,14 +937,6 @@ HERO.addEventListener("pointermove", e => {
   angle = newAngle;
   lastX = e.clientX; lastT = now;
 });
-function pointNearRing(x, y) {
-  for (let i = 0; i < N; i++) {
-    if (slotOf[i] < 0) continue;
-    const r = items[i].el.getBoundingClientRect();
-    if (x >= r.left - 24 && x <= r.right + 24 && y >= r.top - 24 && y <= r.bottom + 24) return true;
-  }
-  return false;
-}
 function nearestItem(x, y) {
   // Hit-test by nearest item CENTRE within a radius. The ring pieces
   // overlap, so elementFromPoint returns the topmost piece, not the bag
@@ -967,9 +955,6 @@ function nearestItem(x, y) {
 function endDrag(e, isClick) {
   if (!dragging) return;
   dragging = false;
-  // the ring stays still for a beat after the buyer lets go, so the
-  // target does not slide away from under the finger
-  pauseUntil = performance.now() + 6000;
   if (isClick && !dragMoved) {
     const i = nearestItem(e.clientX, e.clientY);
     if (i >= 0) openDetail(i, items[i].el);
@@ -1009,7 +994,6 @@ hero.addEventListener("wheel", e => {
   e.preventDefault();
   angle += e.deltaY * 0.0016;
   vel = 0;
-  pauseUntil = performance.now() + 1500;
 }, { passive: false });
 let videoTouchY = null;
 hero.addEventListener("touchstart", e => {
@@ -1031,12 +1015,7 @@ function frame(now) {
   const dt = Math.min(0.05, (now - lastFrame) / 1000);
   lastFrame = now;
   if (!dragging && !detail.open) {
-    // auto-turn pauses while the pointer hovers the ring, and for 6 s
-    // after the buyer lets go (pauseUntil), so the target never moves
-    // under the finger; otherwise it eases back to full speed
-    const paused = hoverPause || now < pauseUntil;
-    const targetVel = paused ? 0 : AUTO;
-    vel += (targetVel - vel) * (1 - Math.exp(-dt * (paused ? 3 : 1.8)));
+    vel += (AUTO - vel) * (1 - Math.exp(-dt * 1.8));
     angle += vel * dt;
   }
   // detail blend
