@@ -51,13 +51,13 @@ body{background:#F9F2E9;font-family:Inter,system-ui,-apple-system,'Segoe UI',san
 .zh-tabs a:hover,.zh-tabs .zh-on{color:var(--zh-ink)}
 .zh-acct{justify-self:end;display:flex;align-items:center;gap:calc(16*var(--zh-u));font-size:max(12px,calc(14*var(--zh-u)));font-weight:500;letter-spacing:.12em;text-transform:uppercase}
 .zh-acct svg{width:calc(17*var(--zh-u));height:calc(17*var(--zh-u));fill:none;stroke:currentColor;stroke-width:1.5}
-.zh-acct>a{padding:15px 0} /* R-05: header WhatsApp link >=44px tall */
 .zh-r2{display:flex;justify-content:center;gap:calc(60*var(--zh-u));margin-top:calc(17*var(--zh-u));font-size:max(12px,calc(14.5*var(--zh-u)));font-weight:500;letter-spacing:.14em}
 .zh-r2 a{transition:color .2s}.zh-r2 a:hover{color:var(--zh-mid)}
 @keyframes zh-favpop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
 .zh-fav-pop>svg{animation:zh-favpop .3s ease} /* Item 12a: heart pop on toggle (hero card, rail + ring panel hearts share this class) */
 .zh-saved-btn{position:relative;display:flex;align-items:center;justify-content:center;padding:0;min-width:44px;min-height:44px} /* R-05 */
-.zh-saved-count{position:absolute;top:calc(-7*var(--zh-u));right:calc(-9*var(--zh-u));min-width:calc(17*var(--zh-u));height:calc(17*var(--zh-u));padding:0 3px;border-radius:999px;background:#7A5A2E; /* R-03: white count on dark gold */color:#fff;font-size:max(10px,calc(12*var(--zh-u)));font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.zh-saved-btn svg{width:28px;height:28px} /* FIX 2026-12-07: header heart 28px desktop (was calc(17*var(--zh-u)) = ~13.6px @1280 via .zh-acct svg) */
+.zh-saved-count{position:absolute;top:0;right:0; /* FIX 2026-12-07: was top calc(-7*var(--zh-u)) / right calc(-9*var(--zh-u)) — badge floated far above the small heart; now sits tight on the heart's top-right corner, overlapping its edge */min-width:calc(17*var(--zh-u));height:calc(17*var(--zh-u));padding:0 3px;border-radius:999px;background:#7A5A2E; /* R-03: white count on dark gold */color:#fff;font-size:max(10px,calc(12*var(--zh-u)));font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;letter-spacing:0}
 .zh-saved-count[hidden]{display:none}
 @keyframes zh-countpop{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
 .zh-saved-count.zh-count-pop{animation:zh-countpop .35s cubic-bezier(.65,0,.35,1)} /* Item 12b: badge count scale-pop on change */
@@ -108,9 +108,10 @@ body{background:#F9F2E9;font-family:Inter,system-ui,-apple-system,'Segoe UI',san
   .zh-page{--zh-u:1px;min-height:0}
   .zh-header{padding:10px 16px 9px}
   .zh-r1{grid-template-columns:1fr auto}
-  .zh-tabs,.zh-r2,.zh-acct>a:not(:first-child){display:none}
+  .zh-tabs,.zh-r2{display:none}
   .zh-brand{width:120px}
   .zh-acct{font-size:12px}
+  .zh-saved-btn svg{width:26px;height:26px} /* FIX 2026-12-07: header heart 26px on phone (was 17px) */
 }
 </style>
 <div class="zh-page">
@@ -119,7 +120,6 @@ body{background:#F9F2E9;font-family:Inter,system-ui,-apple-system,'Segoe UI',san
       <a class="zh-brand" href="#top" aria-label="ZUNIA"><img src="cutouts-web/zunia-lockup.jpg" width="1200" height="420" alt="ZUNIA — Style Your Everyday"> <!-- R-17 --></a>
       <nav class="zh-tabs zh-wide" aria-label="Sections"><a class="zh-on" href="#rail-section">The Collection</a><a href="#rail-section" data-zg-cat="totes">Totes</a><a href="#rail-section" data-zg-cat="handbags">Handbags</a></nav>
       <div class="zh-acct zh-wide">
-        <a href="https://wa.me/923209020941?text=Hello%20ZUNIA!%20I%20would%20like%20to%20know%20more%20about%20your%20handbags." target="_blank" rel="noopener">WhatsApp</a>
         <button type="button" id="zh-saved-btn" class="zh-saved-btn" aria-label="Saved bags"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/></svg><span id="zh-saved-count" class="zh-saved-count" hidden>0</span></button>
         <button type="button" class="zh-burger" id="zh-burger" aria-label="Menu" aria-expanded="false" aria-controls="zh-mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
@@ -214,7 +214,7 @@ body{background:#F9F2E9;font-family:Inter,system-ui,-apple-system,'Segoe UI',san
 .zhc-dot[aria-selected="true"]::before{background:var(--zhc-gold);transform:scale(1.35)}
 .zhc-fav{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border:1px solid #E6D9D2;border-radius:999px;
   background:rgba(249,242,233,.7);color:var(--zhc-ink);font-size:14px;font-weight:500;letter-spacing:.04em}
-.zhc-fav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;flex:none}
+.zhc-fav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;flex:none} /* FIX 2026-12-07: was 15px */
 .zhc-fav[aria-pressed="true"] svg{fill:#d8a7a0;stroke:#b98179}
 .zhc-fav-count{display:none!important} /* integration: stub pill hidden; real badge is header #zh-saved-count */
 .zh-page .zhc-order{color:#fff} /* integration: beats shared .zh-page a{color:inherit} (white text on green button) */
@@ -231,9 +231,11 @@ body{background:#F9F2E9;font-family:Inter,system-ui,-apple-system,'Segoe UI',san
 .zhc-hero.zhc-pending .zhc-word,.zhc-hero.zhc-pending .zhc-bag,.zhc-hero.zhc-pending .zhc-arrow,.zhc-hero.zhc-pending .zhc-panel{opacity:0}
 @media (max-width:700px){
   .zhc-hero{min-height:560px}
-  .zhc-arrow{width:44px;height:44px;margin-top:-22px}
-  .zhc-arrow-prev{left:10px}
-  .zhc-arrow-next{right:10px}
+  .zhc-arrow{width:36px;height:36px;margin-top:-18px} /* FIX 2026-12-07: was 44px — smaller visible circle so the bigger bag clears the arrows on phone; hit area stays 44px via ::after inset:-4px */
+  .zhc-arrow svg{width:22px;height:22px}
+  .zhc-arrow::after{inset:-4px}
+  .zhc-arrow-prev{left:6px}
+  .zhc-arrow-next{right:6px}
   .zhc-panel{bottom:10px;width:calc(100% - 20px);padding:12px 14px 14px;border-radius:14px}
   .zhc-panel-title{font-size:20px}
   .zhc-nav{gap:6px}
@@ -248,7 +250,8 @@ body{background:#F9F2E9;font-family:Inter,system-ui,-apple-system,'Segoe UI',san
      arrows onto the panel, and the hero is wider than the viewport here
      (pre-existing header overflow), so the word clipped. */
   .zhc-hero{min-height:480px} /* hero then = viewport - header; panel bottom = viewport - 10 */
-  .zhc-panel{padding:10px 12px 12px}
+  .zhc-panel{padding:10px 10px 12px} /* FIX 2026-12-07: was 10px 12px — frees 4px so title+dots+22px-heart fav fit one row at 320px */
+  .zhc-nav{gap:4px} /* FIX 2026-12-07: was 6px — frees 6px in the same row; dots stay 24px hit areas */
   .zhc-panel-head{gap:8px} /* title + dots + fav fit on one row again */
   .zhc-panel-title{font-size:18px}
   .zhc-fav{padding:9px 12px}
@@ -272,7 +275,7 @@ var SLIDES=[
   {code:'ZUNIA-04',name:'White Leather Handbag',file:'pr9.png',w:527,h:640,colour:'White',category:'Structured handbag',collection:'Signature collection',type:'Handbag',cat:'Structured handbag \u00b7 Signature collection',deep:'#4E4239',mid:'#7E6E60',pale:'#EEE7DE'},
   {code:'ZUNIA-10',name:'Black Floral Tote',file:'pr7.png',w:470,h:640,colour:'Black',category:'Embroidered tote',collection:'Signature collection',type:'Tote',cat:'Embroidered tote \u00b7 Signature collection',deep:'#241A1A',mid:'#3E2F2F',pale:'#E9DED7'}
 ];
-var N=SLIDES.length, SIDE_SCALE=0.596774, DUR=1400, REST=2000, FIRST_DELAY=3000;
+var N=SLIDES.length, SIDE_SCALE=0.596774, DUR=2000, REST=2000, FIRST_DELAY=3000;
 var hero=document.getElementById('zhc-hero'), bg=document.getElementById('zhc-bg'),
     word=document.getElementById('zhc-word'), stage=document.getElementById('zhc-stage'),
     panel=document.getElementById('zhc-panel'), orderBtn=document.getElementById('zhc-order'),
@@ -301,13 +304,13 @@ function mod(n,m){return ((n%m)+m)%m;}
 function wrapDelta(d){var v=mod(d+2,N)-2; return v===-2?2:v;} /* (-2,2]; +2/-2 are the same far bag, keep +2 so it never teleports across mid-drag */
 function nearestWhole(){return Math.round(pos);}
 
-/* ---------- cubic-bezier(0.51,0,0,0.98): JS evaluation + inverse (24-iteration bisection) ---------- */
+/* ---------- cubic-bezier(0.33,0,0.1,1): JS evaluation + inverse (24-iteration bisection) ---------- */
 function bezPoint(t,a1,a2){var u=1-t;return 3*u*u*t*a1+3*u*t*t*a2+t*t*t;}
 function ease(x){ /* x in [0,1] -> eased y; solve x(t)=x by bisection */
   if(x<=0)return 0; if(x>=1)return 1;
   var lo=0,hi=1,t=0.5,i;
-  for(i=0;i<24;i++){t=(lo+hi)/2; if(bezPoint(t,0.51,0)<x)lo=t;else hi=t;}
-  return bezPoint(t,0,0.98);
+  for(i=0;i<24;i++){t=(lo+hi)/2; if(bezPoint(t,0.33,0)<x)lo=t;else hi=t;}
+  return bezPoint(t,0.1,1);
 }
 function invEase(y){ /* y in [0,1] -> x; bisection on the monotone ease() */
   if(y<=0)return 0; if(y>=1)return 1;
@@ -321,7 +324,7 @@ function invEase(y){ /* y in [0,1] -> x; bisection on the monotone ease() */
    centre bag is sized by HEIGHT: bagH = groundY - bagTop, capped so the WIDEST
    slide (pr9, aspect 0.82344) never exceeds maxW; width = bagH * true aspect.
    Ground line = bag bottom = heroH - panelH - gap. Bag top overlaps the lower
-   38% of the word. Step scales with width: min(776*W/1440, 0.56*W). */
+   50% of the word. Step scales with width: min(776*W/1440, 0.56*W). */
 var MAX_ASPECT=0.82344; /* pr9.png 527/640, widest of the four */
 function computeGeo(){
   var W=hero.clientWidth||window.innerWidth, H=hero.clientHeight||window.innerHeight;
@@ -331,7 +334,7 @@ function computeGeo(){
   /* Word fit: measure the text itself (canvas), NOT scrollWidth — the word
      element spans the full hero width, so scrollWidth is never below clientWidth
      and a scrollWidth-based loop would shrink the word to nothing. */
-  var fs=Math.min(W*0.30,H*0.42);
+  var fs=Math.min(W*0.30,H*0.34); /* FIX 2026-12-07: was H*0.42 — smaller word frees vertical room for a bigger bag */
   var ctx=null; try{ctx=document.createElement('canvas').getContext('2d');}catch(e){}
   function wordW(f){if(!ctx)return f*3.2;ctx.font='600 '+f+'px "Cormorant Garamond",Georgia,serif';return ctx.measureText('ZUNIA').width;}
   /* P1 FIX 2026-12-06: below 360px the hero is wider than the viewport
@@ -344,12 +347,20 @@ function computeGeo(){
   while(wordW(fs)+fs*lsAllow>fitW*0.94&&fs>40&&guard++<12){fs*=0.94;}
   word.style.fontSize=fs+'px';
   var wordH=word.offsetHeight||fs;
-  var wordTop=(narrow?0.09:0.11)*H, wordBottom=wordTop+wordH;
+  var wordTop=(narrow?0.06:0.08)*H, wordBottom=wordTop+wordH; /* FIX 2026-12-07: was 0.09/0.11 — word sits higher */
   word.style.top=Math.round(wordTop)+'px';
-  var bagTop=wordBottom-wordH*0.38;
+  var bagTop=wordBottom-wordH*0.50; /* FIX 2026-12-07: was 0.38 — bag covers the lower half of the word */
   var availH=groundY-bagTop;
-  var maxW=narrow?0.60*W:0.44*W;
+  var maxW=narrow?0.75*W:0.58*W; /* FIX 2026-12-07: was 0.60/0.44 — widest-slide width cap raised so the cap stops binding early on tablet/phone */
   var bagH=Math.max(110,Math.min(availH,maxW/MAX_ASPECT));
+  /* FIX 2026-12-07 (cap-bound tiers — phone/tablet): when the width cap binds,
+     the bag's real top (groundY - bagH) sits BELOW the word-derived bagTop, so
+     the word would float above the bag instead of sitting behind it (was a
+     70px gap at 390, 82px at 768). Pull the word down to meet the real bag
+     top, keeping the 50% overlap. When availH binds this is a no-op
+     (groundY - bagH == bagTop by construction), so desktop is untouched. */
+  var realBagTop=groundY-bagH;
+  if(realBagTop>bagTop){wordTop=realBagTop-wordH*0.50;wordBottom=wordTop+wordH;word.style.top=Math.round(wordTop)+'px';bagTop=realBagTop;}
   geo={W:W,H:H,cx:W/2,step:Math.max(120,Math.min(776*(W/1440),0.56*W)),bagH:bagH,
        groundY:groundY,rise:bagH*0.20,wordTop:wordTop,wordBottom:wordBottom};
   /* P1 FIX 2026-12-06: below 360px centre the arrows on the bag zone
@@ -2076,7 +2087,7 @@ var TOTAL_FRAMES = 48;
 .zg-swatch.zg-selected::after{opacity:.7;transform:scale(1)}
 .zg-preview-note{font-size:13px;color:var(--zg-muted);margin:0 0 calc(var(--zg-u)*22);line-height:1.4}
 .zg-panel-fav{display:inline-flex;align-items:center;gap:8px;margin:0 0 calc(var(--zg-u)*14);padding:9px 16px;min-height:44px; /* R-05 */border:1px solid var(--zg-line);border-radius:999px;background:rgba(249,242,233,.7);color:var(--zg-ink);font-size:14px;font-weight:500;letter-spacing:.04em;cursor:pointer}
-.zg-panel-fav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;flex:none}
+.zg-panel-fav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;flex:none} /* FIX 2026-12-07: was 15px */
 .zg-panel-fav[aria-pressed="true"] svg{fill:#d8a7a0;stroke:#b98179}
 .zg-wa-btn{display:flex;align-items:center;justify-content:center;width:100%;height:max(48px,calc(var(--zg-u)*52));border-radius:999px;background:var(--zg-wa);color:#fff;font-weight:600;font-size:16px;letter-spacing:.05em;border:none;cursor:pointer;padding:0 18px}
 .zg-wa-btn:hover{filter:brightness(.96)}
