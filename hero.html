@@ -26,8 +26,9 @@
   --ink:#3E3A3C;
   --muted:#716D71;
   --gold:#B08D57;
-  --wa:#25D366;
-  --wa-dark:#1fbf5f;
+  --gold-text:#7A5A2E; /* R-03: text gold, 5.68:1 on ivory */
+  --wa:#075E54; /* R-03: white on #075E54 = 7.67:1 */
+  --wa-dark:#064E46; /* R-03 */
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,sans-serif;
   --zh-u:min(calc(100vw/1600),calc(100vh/900));
@@ -81,7 +82,7 @@ video{display:block}
   font-weight:600;
   letter-spacing:.34em;
   text-transform:uppercase;
-  color:var(--gold);
+  color:var(--gold-text); /* R-03 */
   display:flex;
   align-items:center;
   gap:14px;
@@ -296,7 +297,7 @@ body.hi-interacted #waFloat::after{animation:none}
   <section id="hero">
     <header class="zh-header">
       <div class="zh-r1">
-        <a class="zh-brand" href="landing.html" aria-label="ZUNIA — back to the collection"><img src="cutouts-web/zunia-lockup.jpg" alt="ZUNIA — Style Your Everyday"></a>
+        <a class="zh-brand" href="landing.html" aria-label="ZUNIA — back to the collection"><img src="cutouts-web/zunia-lockup.jpg" width="1200" height="420" alt="ZUNIA — Style Your Everyday"> <!-- R-17 --></a>
         <nav class="zh-tabs zh-wide" aria-label="Sections"><a href="landing.html#rail-section">The Collection</a><a href="landing.html#rail-section">Totes</a><a href="landing.html#rail-section">Handbags</a></nav>
         <div class="zh-acct zh-wide">
           <a href="https://wa.me/923209020941?text=Hello%20ZUNIA!%20I%20would%20like%20to%20know%20more%20about%20your%20handbags." target="_blank" rel="noopener">WhatsApp</a>

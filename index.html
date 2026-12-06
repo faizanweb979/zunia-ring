@@ -12,6 +12,7 @@
 :root{
   --sheet: url("cutouts-web/zunia-sprite.webp");
   --bg:#F9F2E9;
+  --gold-text:#7A5A2E; /* R-03: text gold, 5.68:1 on ivory */
   --ghost:#EFE3D0;
   --ink:#3E3A3C;
   --muted:#716D71;
@@ -33,7 +34,7 @@ body{
 a{color:var(--ink);text-decoration:none}
 button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:pointer}
 .caps{
-  font-size:max(9px, calc(10.5 * var(--n)));
+  font-size:max(11px, calc(10.5 * var(--n))); /* R-06: >=11px */
   font-weight:500;
   letter-spacing:.32em;
   text-transform:uppercase;
@@ -52,30 +53,30 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
   transform:translateX(-50%);text-align:center;white-space:nowrap;
   padding-left:.32em;z-index:20;
   font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
-  font-size:max(13px, calc(16 * var(--n)));letter-spacing:.04em;color:#B08D57;
+  font-size:max(13px, calc(16 * var(--n)));letter-spacing:.04em;color:var(--gold-text); /* R-03 */
   text-transform:uppercase;
 }
 .nav{
   position:absolute;right:calc(39 * var(--n));top:calc(20 * var(--n));
   display:flex;align-items:center;gap:calc(12 * var(--n));z-index:20;
 }
-.nav .menu-link{font-size:max(8px, calc(8 * var(--n)))}
+.nav .menu-link{font-size:max(12px, calc(12 * var(--n)));padding:15px 0} /* R-06: MENU >=12px; R-05: ~44px tall */
 .wa-btn{
-  width:max(40px, calc(52 * var(--n)));height:max(40px, calc(52 * var(--n)));
+  width:max(44px, calc(52 * var(--n)));height:max(44px, calc(52 * var(--n))); /* R-05 */
   border:0;border-radius:50%;
-  display:grid;place-items:center;background:#25D366;color:#fff;
-  box-shadow:0 4px 14px rgba(37,211,102,.45);
+  display:grid;place-items:center;background:#075E54;color:#fff; /* R-03: white on #075E54 = 7.67:1 */
+  box-shadow:0 4px 14px rgba(7,94,84,.45); /* R-03 */
   transition:transform .2s ease,background-color .2s ease;
 }
 .wa-btn svg{width:52%;height:52%}
-.wa-btn:hover{background:#1fbf5f;transform:scale(1.06)}
+.wa-btn:hover{background:#064E46;transform:scale(1.06)}
 .label-left{position:absolute;left:calc(46 * var(--n));top:calc(131 * var(--n));z-index:20}
 .label-right{position:absolute;right:calc(38 * var(--n));top:calc(132 * var(--n));text-align:right;z-index:20}
 .label-vert{
-  position:absolute;left:calc(26 * var(--n));top:calc(447 * var(--n));
-  width:0;display:flex;justify-content:center;white-space:nowrap;
-  transform:translateY(-50%) rotate(-90deg);
-  font-size:max(8px, calc(9 * var(--n)));z-index:20;
+  position:absolute;left:calc(26 * var(--n));top:50%;
+  transform:translateY(-50%) rotate(180deg); /* R-11: writing-mode instead of a rotate transform, so the box measures its real length */
+  writing-mode:vertical-rl;
+  font-size:max(11px, calc(11 * var(--n)));z-index:20;
 }
 .index{
   position:absolute;left:calc(46 * var(--n));bottom:calc(52 * var(--n));
@@ -90,7 +91,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
   width:1px;height:calc(28 * var(--n));background:var(--ink);opacity:.45;
   margin:0 calc(20 * var(--n));flex:none;
 }
-.index .labels{position:relative;min-width:16em;font-size:max(8px, calc(9.5 * var(--n)))}
+.index .labels{position:relative;min-width:16em;font-size:max(11px, calc(11 * var(--n)))} /* R-06: .lbl >=11px */
 .index .labels .idx-name{
   font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
   font-size:max(13px, calc(17 * var(--n)));letter-spacing:.02em;text-transform:none;white-space:nowrap;
@@ -107,7 +108,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
   gap:calc(14 * var(--n));z-index:20;
 }
 .scroll-hint svg{width:calc(11 * var(--n));min-width:8px;flex:none}
-.scroll-hint span{font-size:max(8px, calc(9.5 * var(--n)))}
+.scroll-hint span{font-size:max(11px, calc(11 * var(--n)))} /* R-06 */
 
 /* ---------- stage (u units) ---------- */
 .stage{
@@ -163,7 +164,6 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
   transition:opacity .4s ease;
 }
 .detail-video video{width:100%;height:100%;object-fit:contain;display:block}
-#bagOverlay{position:absolute;pointer-events:none;will-change:left,top,width,height,filter;display:none}
 .hero.detail.has-video .detail-video{opacity:1}
 .hero.detail.has-video .item.open .art,.hero.detail.has-video .item.open .art2{opacity:0 !important}
 .video-bar{position:absolute;left:12%;right:12%;bottom:calc(-16 * var(--u));height:2px;background:var(--line);border-radius:2px;overflow:hidden}
@@ -171,7 +171,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 .close{
   position:absolute;z-index:300;
   width:calc(44 * var(--u));height:calc(44 * var(--u));
-  min-width:34px;min-height:34px;
+  min-width:44px;min-height:44px; /* R-05 */
   border:1px solid var(--line);border-radius:50%;
   background:rgba(249,242,233,.7);
   display:grid;place-items:center;
@@ -197,7 +197,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 .hero.detail .panel>*:nth-child(3){transition-delay:.12s}
 .hero.detail .panel>*:nth-child(4){transition-delay:.18s}
 .hero.detail .panel>*:nth-child(5){transition-delay:.24s}
-.p-cat{font-size:max(8px, calc(9.5 * var(--u)));color:var(--muted)}
+.p-cat{font-size:max(11px, calc(11 * var(--u)));color:var(--muted)} /* R-06: panel category >=11px */
 .p-name{
   font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;
   font-size:calc(40 * var(--u));
@@ -224,12 +224,12 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
   width:100%;min-height:calc(56 * var(--u));
   font-size:max(11px, calc(12.5 * var(--u)));font-weight:600;
   letter-spacing:.18em;text-transform:uppercase;line-height:1.4;
-  color:#fff;background:#25D366;border:0;border-radius:999px;
+  color:#fff;background:#075E54;border:0;border-radius:999px; /* R-03 */
   padding:calc(14 * var(--u)) calc(20 * var(--u));
-  box-shadow:0 6px 18px rgba(37,211,102,.4);
+  box-shadow:0 6px 18px rgba(7,94,84,.4); /* R-03 */
   transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1),background-color .2s ease;
 }
-.order:hover{background:#1fbf5f}
+.order:hover{background:#064E46}
 .hero.detail .panel .order:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .order svg{width:calc(20 * var(--u));height:calc(20 * var(--u));min-width:18px;min-height:18px;flex:none}
 
@@ -239,10 +239,10 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
   transform:translateX(-50%);display:flex;gap:calc(10 * var(--n));z-index:20;
 }
 .cat-btn{
-  font-size:max(9px, calc(9.5 * var(--n)));font-weight:500;letter-spacing:.18em;
+  font-size:max(12px, calc(12 * var(--n)));font-weight:500;letter-spacing:.18em; /* R-06: filter >=12px */
   text-transform:uppercase;color:var(--muted);
   border:1px solid var(--line);border-radius:999px;background:rgba(249,242,233,.7);
-  padding:calc(8 * var(--n)) calc(16 * var(--n));cursor:pointer;white-space:nowrap;
+  padding:calc(8 * var(--n)) calc(16 * var(--n));cursor:pointer;white-space:nowrap;min-height:44px; /* R-05 */
   transition:color .2s ease,border-color .2s ease,background-color .2s ease;
 }
 .cat-btn:hover{color:var(--ink);border-color:var(--ink)}
@@ -251,7 +251,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 /* ---------- saved bags (same localStorage key + drawer as landing.html) ---------- */
 .saved-btn{
   position:relative;
-  width:max(40px, calc(52 * var(--n)));height:max(40px, calc(52 * var(--n)));
+  width:max(44px, calc(52 * var(--n)));height:max(44px, calc(52 * var(--n))); /* R-05 */
   border:1px solid var(--line);border-radius:50%;
   display:grid;place-items:center;background:rgba(249,242,233,.85);color:var(--ink);
   transition:transform .2s ease,border-color .2s ease;
@@ -261,7 +261,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 .saved-count{
   position:absolute;top:-4px;right:-4px;
   min-width:17px;height:17px;padding:0 3px;border-radius:999px;
-  background:#B08D57;color:#fff;font-size:11px;font-weight:600;line-height:1;
+  background:#7A5A2E;color:#fff;font-size:11px;font-weight:600;line-height:1; /* R-03 */
   display:flex;align-items:center;justify-content:center;
 }
 .saved-count[hidden]{display:none}
@@ -271,7 +271,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 .zv-saved-drawer.zv-open{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .45s cubic-bezier(.2,.9,.3,1)}
 .zv-saved-head{display:flex;justify-content:space-between;align-items:center}
 .zv-saved-head h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;letter-spacing:.08em}
-.zv-saved-close{font-size:24px;line-height:1;width:36px;height:36px;border:1px solid #E6D9D2;border-radius:50%;background:#fff;color:#3E3A3C;cursor:pointer}
+.zv-saved-close{font-size:24px;line-height:1;width:44px;height:44px; /* R-05 */border:1px solid #E6D9D2;border-radius:50%;background:#fff;color:#3E3A3C;cursor:pointer}
 .zv-saved-note{font-size:14px;line-height:1.6;color:#716D71;margin:12px 0 16px}
 .zv-saved-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .zv-saved-row{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #EDE3D3;border-radius:12px;padding:10px}
@@ -279,19 +279,19 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 .zv-saved-info{flex:1;min-width:0}
 .zv-saved-name{font-weight:600;font-size:15px}
 .zv-saved-code{font-size:13px;color:#716D71;margin-top:2px;letter-spacing:.06em}
-.zv-saved-order{display:inline-block;margin-top:6px;background:#25D366;color:#fff;font-size:13px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:999px}
-.zv-saved-remove{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #E6D9D2;background:none;font-size:16px;line-height:1;cursor:pointer;color:#3E3A3C}
+.zv-saved-order{display:inline-block;margin-top:6px;background:#075E54; /* R-03 */color:#fff;font-size:13px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:999px}
+.zv-saved-remove{flex:none;width:44px;height:44px; /* R-05 */border-radius:50%;border:1px solid #E6D9D2;background:none;font-size:16px;line-height:1;cursor:pointer;color:#3E3A3C}
 .zv-saved-empty{font-size:15px;color:#716D71;line-height:1.6;margin:8px 0 0}
 @media (prefers-reduced-motion:reduce){.zv-saved-drawer{transition:none}}
 
 /* ---------- panel favourite (same as landing ring panel) ---------- */
-.panel-fav{display:inline-flex;align-items:center;gap:8px;margin:calc(18 * var(--u)) 0 0;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(249,242,233,.7);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:.04em;cursor:pointer}
+.panel-fav{display:inline-flex;align-items:center;gap:8px;margin:calc(18 * var(--u)) 0 0;padding:9px 16px;min-height:44px; /* R-05 */border:1px solid var(--line);border-radius:999px;background:rgba(249,242,233,.7);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:.04em;cursor:pointer}
 .panel-fav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;flex:none}
 .panel-fav[aria-pressed="true"] svg{fill:#d8a7a0;stroke:#b98179}
 .hero.detail .panel>*:nth-child(6){transition-delay:.3s}
 .hero.detail .panel>*:nth-child(7){transition-delay:.36s}
 /* ---------- panel "See the story" link — ZUNIA-02 only ---------- */
-.panel-story{display:block;margin:calc(16 * var(--u)) 0 0;color:#B08D57;text-decoration:none;font-size:max(11px, calc(12 * var(--u)));font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.panel-story{display:block;margin:calc(16 * var(--u)) 0 0;padding:15px 0;color:var(--gold-text); /* R-03/R-05: ~44px tall */text-decoration:none;font-size:max(11px, calc(12 * var(--u)));font-weight:600;letter-spacing:.18em;text-transform:uppercase}
 .panel-story:hover{color:#3E2F2F;text-decoration:underline}
 .panel-story[hidden]{display:none}
 
@@ -311,7 +311,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
   .scroll-hint{left:auto;right:20px;bottom:34px;transform:none}
   .scroll-hint span{display:none}
   .panel{left:calc(50% - 270 * var(--u));top:calc(585 * var(--u));width:calc(540 * var(--u))}
-  .p-cat{font-size:9px}
+  .p-cat{font-size:11px} /* R-06: phone override was shrinking the panel category back to 9px */
   .p-name{font-size:24px}
   .p-desc{font-size:13px;line-height:1.5}
   .swatches{gap:12px;margin:12px 0 14px}
@@ -348,7 +348,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
 </svg>
 
 <div class="hero" id="hero">
-  <a class="logo" id="logo" href="landing.html" data-base="" aria-label="ZUNIA — Style Your Everyday"><img src="cutouts-web/zunia-lockup.jpg" alt="ZUNIA — Style Your Everyday"></a>
+  <a class="logo" id="logo" href="landing.html" data-base="" aria-label="ZUNIA — Style Your Everyday"><img src="cutouts-web/zunia-lockup.jpg" width="1200" height="420" alt="ZUNIA — Style Your Everyday"> <!-- R-17 --></a>
   <div class="tagline caps" id="tagline" data-base="translateX(-50%)">Carried in gold light.</div>
   <nav class="nav" id="nav" data-base="">
     <a class="menu-link caps" href="landing.html" id="menuLink">MENU</a>
@@ -362,7 +362,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
   </nav>
   <div class="label-left caps" id="labelLeft" data-base="">THE COLLECTION — 11 STYLES</div>
   <div class="label-right caps" id="labelRight" data-base="">HANDCRAFTED<br>TIMELESS DESIGN</div>
-  <div class="label-vert caps" id="labelVert" data-base="translateY(-50%) rotate(-90deg)">DESIGNED TO COMPLETE EVERY LOOK</div>
+  <div class="label-vert caps" id="labelVert" data-base="translateY(-50%) rotate(180deg)"> <!-- R-11: data-base matches the new transform (entrance animation) -->DESIGNED TO COMPLETE EVERY LOOK</div>
   <div class="cat-filter" id="catFilter" data-base="translateX(-50%)" role="group" aria-label="Filter by category">
     <button type="button" class="cat-btn" data-cat="all" aria-pressed="true">All (11)</button>
     <button type="button" class="cat-btn" data-cat="totes" aria-pressed="false">Totes (7)</button>
@@ -381,7 +381,6 @@ button{font-family:inherit;color:var(--ink);background:none;border:0;cursor:poin
     </button>
     <div class="detail-video" id="detailVideoWrap">
       <video id="detailVideo" muted playsinline preload="metadata" disablepictureinpicture></video>
-      <img id="bagOverlay" alt="" draggable="false">
       <div class="video-bar"><span id="videoBarFill"></span></div>
     </div>
     <div class="panel" id="panel">
@@ -462,6 +461,8 @@ const PRODUCTS = [
 ];
 const state = PRODUCTS.map(p => ({ ...p, variant: 0 }));
 
+/* R-17: intrinsic cutout sizes (all W x 640) for width/height on saved-row imgs */
+const PHOTO_W = {"cutouts-web/pr1.png":447,"cutouts-web/pr2.png":444,"cutouts-web/pr3.png":511,"cutouts-web/pr4.png":494,"cutouts-web/pr5.png":499,"cutouts-web/pr7.png":470,"cutouts-web/pr8.png":492,"cutouts-web/pr9.png":527,"cutouts-web/pr10.png":516,"cutouts-web/pr11.png":486,"cutouts-web/pr66.png":486};
 /* ---------- favourites: saved in this browser only (localStorage, no account) ---------- */
 /* Same key (zunia:favs:v1) and same drawer behaviour as landing.html, so a bag
    saved on one page shows as saved on the other. */
@@ -487,7 +488,7 @@ const ZUNIA_FAVS = (function () {
     codes.forEach(code => {
       const bag = byCode(code); if (!bag) return;
       const li = document.createElement("li"); li.className = "zv-saved-row";
-      li.innerHTML = '<img loading="lazy" decoding="async" src="' + bag.photo + '" alt="' + bag.name + '"><div class="zv-saved-info"><div class="zv-saved-name">' + bag.name + '</div><div class="zv-saved-code">' + bag.code + '</div><a class="zv-saved-order" href="' + waLinkFor(bag) + '" target="_blank" rel="noopener">Order on WhatsApp</a></div><button type="button" class="zv-saved-remove" data-remove-code="' + bag.code + '" aria-label="Remove ' + bag.name + ' from saved">\u00d7</button>';
+      li.innerHTML = '<img loading="lazy" decoding="async" width="' + (PHOTO_W[bag.photo] || 480) + '" height="640" src="' + bag.photo + '" alt="' + bag.name + '"><div class="zv-saved-info"><div class="zv-saved-name">' + bag.name + '</div><div class="zv-saved-code">' + bag.code + '</div><a class="zv-saved-order" href="' + waLinkFor(bag) + '" target="_blank" rel="noopener">Order on WhatsApp</a></div><button type="button" class="zv-saved-remove" data-remove-code="' + bag.code + '" aria-label="Remove ' + bag.name + ' from saved">\u00d7</button>';
       list.appendChild(li);
     });
     if (empty) empty.hidden = codes.length > 0;
@@ -662,9 +663,8 @@ function frontIndex() {
 
 /* ---------- detail animation video (scroll-scrub) ---------- */
 // ONE shared model-only video (background removed, pink bag erased) for
-// every bag. The clicked bag is overlaid on the model's hand (see
-// BAG_TRACK) from its cutout PNG, so the bag — and its swatch colour —
-// always match the open product. "*" is the default (empty = no video,
+// every bag. No bag is overlaid on the video — the original video already
+// shows the real pink bag (R-16: the cutout-overlay experiment was removed). "*" is the default (empty = no video,
 // static art shows, order unlocked immediately).
 const DETAIL_VIDEOS = {
   "ZUNIA-02": "videos/zunia-02.mp4",
@@ -721,7 +721,6 @@ function setupDetailVideo(i) {
   // (The cutout-overlay experiment is removed — a flat product photo
   // pasted on the moving model looked fake: toy-sized totes, a giant
   // poster-like bag in the hold-up, and double handles.)
-  bagOverlay.style.display = "none";
   setOrderLocked(true);
   if (reduced) {
     // no autoplay intro: the whole video is scroll-driven
@@ -743,44 +742,8 @@ videoEl.addEventListener("error", () => {
   setOrderLocked(false);
   if (scrollHintText) scrollHintText.textContent = "DRAG TO EXPLORE";
 });
-const bagOverlay = document.getElementById("bagOverlay");
-// BAG_TRACK: pink-bag bbox per ~0.25s, fractions of the 720x1280 frame.
-// Filled from video-edit/track.json; empty until then (overlay stays hidden).
-const BAG_TRACK = [{"t": 0.0, "x": 0.22, "y": 0.538, "w": 0.164, "h": 0.178}, {"t": 0.25, "x": 0.226, "y": 0.543, "w": 0.157, "h": 0.179}, {"t": 0.5, "x": 0.233, "y": 0.549, "w": 0.148, "h": 0.18}, {"t": 0.75, "x": 0.23, "y": 0.548, "w": 0.145, "h": 0.184}, {"t": 1.0, "x": 0.215, "y": 0.545, "w": 0.15, "h": 0.189}, {"t": 1.25, "x": 0.196, "y": 0.542, "w": 0.161, "h": 0.193}, {"t": 1.5, "x": 0.185, "y": 0.543, "w": 0.171, "h": 0.195}, {"t": 1.75, "x": 0.188, "y": 0.543, "w": 0.174, "h": 0.196}, {"t": 2.0, "x": 0.205, "y": 0.545, "w": 0.17, "h": 0.199}, {"t": 2.25, "x": 0.226, "y": 0.549, "w": 0.161, "h": 0.202}, {"t": 2.5, "x": 0.243, "y": 0.556, "w": 0.152, "h": 0.204}, {"t": 2.75, "x": 0.25, "y": 0.56, "w": 0.147, "h": 0.204}, {"t": 3.0, "x": 0.0, "y": 0.087, "w": 1.0, "h": 0.814}, {"t": 3.25, "x": 0.0, "y": 0.087, "w": 1.0, "h": 0.814}, {"t": 3.5, "x": 0.0, "y": 0.087, "w": 1.0, "h": 0.814}, {"t": 3.75, "x": 0.0, "y": 0.087, "w": 1.0, "h": 0.814}, {"t": 4.0, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 4.25, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 4.5, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 4.75, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 5.0, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 5.25, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 5.5, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 5.75, "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"t": 6.0, "x": 0.055, "y": 0.626, "w": 0.631, "h": 0.374}, {"t": 6.25, "x": 0.068, "y": 0.619, "w": 0.625, "h": 0.381}, {"t": 6.5, "x": 0.078, "y": 0.577, "w": 0.648, "h": 0.423}, {"t": 6.75, "x": 0.075, "y": 0.5, "w": 0.699, "h": 0.485}, {"t": 7.0, "x": 0.073, "y": 0.441, "w": 0.75, "h": 0.516}, {"t": 7.25, "x": 0.074, "y": 0.405, "w": 0.777, "h": 0.515}, {"t": 7.5, "x": 0.062, "y": 0.381, "w": 0.804, "h": 0.514}, {"t": 7.75, "x": 0.039, "y": 0.357, "w": 0.838, "h": 0.534}, {"t": 7.958, "x": 0.021, "y": 0.349, "w": 0.861, "h": 0.544}];
-function trackBoxAt(t) {
-  const n = BAG_TRACK.length;
-  if (!n) return null;
-  if (t <= BAG_TRACK[0].t) return BAG_TRACK[0];
-  const last = BAG_TRACK[n - 1];
-  if (t >= last.t) return last;
-  for (let k = 0; k < n - 1; k++) {
-    const a = BAG_TRACK[k], b = BAG_TRACK[k + 1];
-    if (t >= a.t && t <= b.t) {
-      const f = (t - a.t) / Math.max(1e-6, b.t - a.t);
-      return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, w: a.w + (b.w - a.w) * f, h: a.h + (b.h - a.h) * f };
-    }
-  }
-  return last;
-}
-function updateBagOverlay(t) {
-  const bb = trackBoxAt(t);
-  if (!videoActive || !bb || !bagOverlay.naturalWidth) { bagOverlay.style.display = "none"; return; }
-  const ar = bagOverlay.naturalWidth / bagOverlay.naturalHeight;
-  const frameAr = 720 / 1280;
-  let iw = bb.w, ih = iw * frameAr / ar;
-  if (ih > bb.h) { ih = bb.h; iw = ih * ar / frameAr; }
-  // Overscan 1.16x + shift up 0.04x bbox height: the warped overlay cutout
-  // is sized to the video bag, and the track bbox is a smoothed estimate —
-  // without the overscan, thin cream slivers of the erased pink bag show
-  // at the edges (measured 14-18% uncovered, 1-2% with these factors).
-  iw *= 1.16; ih *= 1.16;
-  const cx = bb.x + bb.w / 2, cy = bb.y + bb.h / 2 - 0.04 * bb.h;
-  bagOverlay.style.display = "block";
-  bagOverlay.style.left = ((cx - iw / 2) * 100).toFixed(2) + "%";
-  bagOverlay.style.top = ((cy - ih / 2) * 100).toFixed(2) + "%";
-  bagOverlay.style.width = (iw * 100).toFixed(2) + "%";
-  bagOverlay.style.height = (ih * 100).toFixed(2) + "%";
-}
+/* R-16: the dead overlay element + tracking data + overlay helpers removed —
+   the cutout-overlay experiment is gone; the video already shows the real pink bag. */
 function variantFilter(vi) { return vi === 0 ? "" : `url(#clean) ${VARIANTS[vi].filter}`; }
 function scrubBy(dy) {
   if (!videoActive || !videoReady) return;
@@ -905,7 +868,6 @@ function applyVariant(i, vi) {
   const f = variantFilter(vi);
   p.variant = vi;
   fillPanel(i);
-  bagOverlay.style.filter = f;
   if (reduced) {
     it.art.style.filter = f;
     it.art2.style.filter = f;
@@ -1113,7 +1075,6 @@ function frame(now) {
       videoBarFill.style.width = (clamp01(videoEl.currentTime / dur) * 100).toFixed(1) + "%";
       // order unlocks only once the video's last second has finished
       if (orderLocked && videoEl.currentTime >= dur - 0.1) setOrderLocked(false);
-      updateBagOverlay(videoEl.currentTime);
     }
   }
   dotsEl.style.opacity = String(1 - d);
