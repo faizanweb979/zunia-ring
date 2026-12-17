@@ -460,14 +460,78 @@ const PRODUCTS = [
   { col: 0, row: 2, code: "ZUNIA-11", photo: "cutouts-web/pr66.png", colour: "Multicolour", hex: "#101050", name: "Woven Stripe Tote",    label: "WOVEN",  cat: "Embroidered tote · Signature collection",
     desc: "A multicolour woven tote with geometric embroidery in red, blue and green — traditional craft, modern shape." },
 ];
-const state = PRODUCTS.map(p => ({ ...p, variant: 0 }));
+/* ---------- new categories (2026-12-17): ?cat=gg|pe|dior builds the wheel
+   from that category's colours instead of the 11 products. Each colour is
+   one wheel position with its own cutout photo (sprite:false — individual
+   PNGs, not sprite cells), colour name and hex. Hexes are medians sampled
+   from the cutout PNGs (opaque pixels only). PE: light blue / blush /
+   dark brown / cream exist ONLY in the group shot, so the group shot is
+   one wheel item plus the 3 singles. */
+const CATEGORIES = {
+  gg: { label: "QUILTED MARBLE", count: "7 COLOURS", items: [
+    { code: "ZUNIA-19", photo: "cutouts-web/cat-gg-lavender.png", colour: "Lavender", hex: "#B69DA1", name: "Quilted Marble Bag", label: "LAVENDER", cat: "Quilted handbag · Everyday collection", desc: "A quilted handbag with a marbled finish and silver-tone hardware — shown here in Lavender.", sprite: false },
+    { code: "ZUNIA-19", photo: "cutouts-web/cat-gg-mint.png", colour: "Mint", hex: "#98A391", name: "Quilted Marble Bag", label: "MINT", cat: "Quilted handbag · Everyday collection", desc: "A quilted handbag with a marbled finish and silver-tone hardware — shown here in Mint.", sprite: false },
+    { code: "ZUNIA-19", photo: "cutouts-web/cat-gg-cream.png", colour: "Cream", hex: "#CDBDA5", name: "Quilted Marble Bag", label: "CREAM", cat: "Quilted handbag · Everyday collection", desc: "A quilted handbag with a marbled finish and silver-tone hardware — shown here in Cream.", sprite: false },
+    { code: "ZUNIA-19", photo: "cutouts-web/cat-gg-maroon.png", colour: "Maroon", hex: "#543031", name: "Quilted Marble Bag", label: "MAROON", cat: "Quilted handbag · Everyday collection", desc: "A quilted handbag with a marbled finish and silver-tone hardware — shown here in Maroon.", sprite: false },
+    { code: "ZUNIA-19", photo: "cutouts-web/cat-gg-tan.png", colour: "Tan", hex: "#A56B41", name: "Quilted Marble Bag", label: "TAN", cat: "Quilted handbag · Everyday collection", desc: "A quilted handbag with a marbled finish and silver-tone hardware — shown here in Tan.", sprite: false },
+    { code: "ZUNIA-19", photo: "cutouts-web/cat-gg-black.png", colour: "Black", hex: "#262726", name: "Quilted Marble Bag", label: "BLACK", cat: "Quilted handbag · Everyday collection", desc: "A quilted handbag with a marbled finish and silver-tone hardware — shown here in Black.", sprite: false },
+    { code: "ZUNIA-19", photo: "cutouts-web/cat-gg-magenta.png", colour: "Magenta", hex: "#652341", name: "Quilted Marble Bag", label: "MAGENTA", cat: "Quilted handbag · Everyday collection", desc: "A quilted handbag with a marbled finish and silver-tone hardware — shown here in Magenta.", sprite: false }
+  ]},
+  pe: { label: "PERRY ELLIS", count: "7 COLOURS", items: [
+    { code: "ZUNIA-20", photo: "cutouts-web/cat-pe-group.png", colour: "All colours", hex: "#BB8F67", name: "Perry Ellis Shoulder", label: "ALL COLOURS", cat: "Shoulder bag · Everyday collection", desc: "The full colour range together — light blue, yellow, blush, dark brown and cream.", sprite: false },
+    { code: "ZUNIA-20", photo: "cutouts-web/cat-pe-yellow.png", colour: "Yellow", hex: "#AD7A1A", name: "Perry Ellis Shoulder", label: "YELLOW", cat: "Shoulder bag · Everyday collection", desc: "A glossy shoulder bag with a single strap and gold-tone nameplate — shown here in Yellow.", sprite: false },
+    { code: "ZUNIA-20", photo: "cutouts-web/cat-pe-white.png", colour: "White", hex: "#DBD9D5", name: "Perry Ellis Shoulder", label: "WHITE", cat: "Shoulder bag · Everyday collection", desc: "A glossy shoulder bag with a single strap and gold-tone nameplate — shown here in White.", sprite: false },
+    { code: "ZUNIA-20", photo: "cutouts-web/cat-pe-red.png", colour: "Red", hex: "#7A1921", name: "Perry Ellis Shoulder", label: "RED", cat: "Shoulder bag · Everyday collection", desc: "A glossy shoulder bag with a single strap and gold-tone nameplate — shown here in Red.", sprite: false }
+  ]},
+  dior: { label: "DIOR TOTE", count: "5 COLOURS", items: [
+    { code: "ZUNIA-12", photo: "cutouts-web/cat-dior-cream.png", colour: "Cream Woven", hex: "#D1C3AB", name: "Dior Tote", label: "CREAM WOVEN", cat: "Structured tote · Everyday collection", desc: "A structured tote with long handles and gold-tone hardware — shown here in woven Cream.", sprite: false },
+    { code: "ZUNIA-12", photo: "cutouts-web/cat-dior-cream-plain.png", colour: "Cream Plain", hex: "#D6CFBF", name: "Dior Tote", label: "CREAM PLAIN", cat: "Structured tote · Everyday collection", desc: "A structured tote with long thin handles and gold-tone hardware — shown here in plain Cream.", sprite: false },
+    { code: "ZUNIA-12", photo: "cutouts-web/cat-dior-brown.png", colour: "Brown", hex: "#8A512E", name: "Dior Tote", label: "BROWN", cat: "Structured tote · Everyday collection", desc: "A structured tote with long handles and gold-tone hardware — shown here in Brown.", sprite: false },
+    { code: "ZUNIA-12", photo: "cutouts-web/cat-dior-black.png", colour: "Black", hex: "#202021", name: "Dior Tote", label: "BLACK", cat: "Structured tote · Everyday collection", desc: "A structured tote with long handles and gold-tone hardware — shown here in Black.", sprite: false },
+    { code: "ZUNIA-12", photo: "cutouts-web/cat-dior-red.png", colour: "Red", hex: "#742428", name: "Dior Tote", label: "RED", cat: "Structured tote · Everyday collection", desc: "A structured tote with long handles and gold-tone hardware — shown here in Red.", sprite: false }
+  ]}
+};
+const CAT_PARAM = (new URLSearchParams(location.search)).get("cat");
+const CAT = CAT_PARAM && CATEGORIES[CAT_PARAM] ? CATEGORIES[CAT_PARAM] : null;
+const ACTIVE = CAT ? CAT.items : PRODUCTS;
+if (CAT) {
+  /* category ring: the totes/handbags filter does not apply inside one
+     category, and the chrome labels name the category, not the 11-bag set. */
+  const cf = document.getElementById("catFilter");
+  if (cf) cf.style.display = "none";
+  const ll = document.getElementById("labelLeft");
+  if (ll) ll.textContent = "THE " + CAT.label + " — " + CAT.count;
+  document.title = "ZUNIA — " + CAT.items[0].name;
+}
+const state = ACTIVE.map(p => ({ ...p, variant: 0 }));
 
 /* R-17: intrinsic cutout sizes (all W x 640) for width/height on saved-row imgs */
-const PHOTO_W = {"cutouts-web/pr1.png":447,"cutouts-web/pr2.png":444,"cutouts-web/pr3.png":511,"cutouts-web/pr4.png":494,"cutouts-web/pr5.png":499,"cutouts-web/pr7.png":470,"cutouts-web/pr8.png":492,"cutouts-web/pr9.png":527,"cutouts-web/pr10.png":516,"cutouts-web/pr11.png":486,"cutouts-web/pr66.png":486};
+const PHOTO_W = {"cutouts-web/pr1.png":447,"cutouts-web/pr2.png":444,"cutouts-web/pr3.png":511,"cutouts-web/pr4.png":494,"cutouts-web/pr5.png":499,"cutouts-web/pr7.png":470,"cutouts-web/pr8.png":492,"cutouts-web/pr9.png":527,"cutouts-web/pr10.png":516,"cutouts-web/pr11.png":486,"cutouts-web/pr66.png":486,
+/* NEW CATEGORIES 2026-12-17: width at 640 height, measured from cutouts-new/*.png. All 29 cutouts measured. */
+"cutouts-web/cat-gg-black.png":509,"cutouts-web/cat-gg-cream.png":530,"cutouts-web/cat-gg-group.png":1447,"cutouts-web/cat-gg-lavender.png":518,"cutouts-web/cat-gg-magenta.png":526,"cutouts-web/cat-gg-maroon.png":529,"cutouts-web/cat-gg-mint.png":536,"cutouts-web/cat-gg-tan.png":509,"cutouts-web/cat-pe-group.png":1878,"cutouts-web/cat-pe-red.png":501,"cutouts-web/cat-pe-white.png":690,"cutouts-web/cat-pe-yellow.png":498,"cutouts-web/cat-dior-black.png":479,"cutouts-web/cat-dior-brown.png":470,"cutouts-web/cat-dior-cream.png":449,"cutouts-web/cat-dior-cream-plain.png":462,"cutouts-web/cat-dior-red.png":477,"cutouts-web/cat-s1-pink-dclasp.png":519,"cutouts-web/cat-s2-ar-tote.png":486,"cutouts-web/cat-s3-green-dclasp.png":416,"cutouts-web/cat-s4-chain-tote.png":363,"cutouts-web/cat-s5-purple-velvet.png":508,"cutouts-web/cat-s6-forever-young.png":476,"cutouts-web/cat-s7-ck-tote.png":495,"cutouts-web/cat-s8-blush-croc.png":378,"cutouts-web/cat-s9-pink-bow.png":446,"cutouts-web/cat-s10-jimmy-choo.png":365,"cutouts-web/cat-s11-chloe-pom.png":413,"cutouts-web/cat-s12-chloe-gold.png":364,"cutouts-web/cat-s13-marc-tote.png":485};
 /* ---------- favourites: saved in this browser only (localStorage, no account) ---------- */
 /* Same key (zunia:favs:v1) and same drawer behaviour as landing.html, so a bag
    saved on one page shows as saved on the other. */
-const FAV_CATALOG = PRODUCTS.map(p => ({ code: p.code, name: p.name, cat: p.cat, photo: p.photo }));
+const FAV_CATALOG = PRODUCTS.map(p => ({ code: p.code, name: p.name, cat: p.cat, photo: p.photo })).concat([
+  /* NEW CATEGORIES 2026-12-17: one entry per code (rail card photo); category
+     colours share their category code, so saving any colour saves the category. */
+  { code: "ZUNIA-12", name: "Dior Tote", cat: "Structured tote · Everyday collection", photo: "cutouts-web/cat-dior-cream.png" },
+  { code: "ZUNIA-13", name: "AR Charm Tote", cat: "Structured tote · Everyday collection", photo: "cutouts-web/cat-s2-ar-tote.png" },
+  { code: "ZUNIA-14", name: "Beige Chain Tote", cat: "Structured tote · Everyday collection", photo: "cutouts-web/cat-s4-chain-tote.png" },
+  { code: "ZUNIA-15", name: "Charles & Keith Tote", cat: "Structured tote · Everyday collection", photo: "cutouts-web/cat-s7-ck-tote.png" },
+  { code: "ZUNIA-16", name: "Blush Croc Tote", cat: "Structured tote · Everyday collection", photo: "cutouts-web/cat-s8-blush-croc.png" },
+  { code: "ZUNIA-17", name: "Chloé Pom Tote", cat: "Structured tote · Everyday collection", photo: "cutouts-web/cat-s11-chloe-pom.png" },
+  { code: "ZUNIA-18", name: "Marc Jacobs Tote", cat: "Structured tote · Everyday collection", photo: "cutouts-web/cat-s13-marc-tote.png" },
+  { code: "ZUNIA-19", name: "Quilted Marble Bag", cat: "Quilted handbag · Everyday collection", photo: "cutouts-web/cat-gg-group.png" },
+  { code: "ZUNIA-20", name: "Perry Ellis Shoulder", cat: "Shoulder bag · Everyday collection", photo: "cutouts-web/cat-pe-group.png" },
+  { code: "ZUNIA-21", name: "Pink D-Clasp Bag", cat: "Structured handbag · Everyday collection", photo: "cutouts-web/cat-s1-pink-dclasp.png" },
+  { code: "ZUNIA-22", name: "Green D-Clasp Bag", cat: "Structured handbag · Everyday collection", photo: "cutouts-web/cat-s3-green-dclasp.png" },
+  { code: "ZUNIA-23", name: "Purple Velvet Bag", cat: "Structured handbag · Everyday collection", photo: "cutouts-web/cat-s5-purple-velvet.png" },
+  { code: "ZUNIA-24", name: "Forever Young Bag", cat: "Structured handbag · Everyday collection", photo: "cutouts-web/cat-s6-forever-young.png" },
+  { code: "ZUNIA-25", name: "Pink Bow Handbag", cat: "Structured handbag · Everyday collection", photo: "cutouts-web/cat-s9-pink-bow.png" },
+  { code: "ZUNIA-26", name: "Jimmy Choo Bag", cat: "Structured handbag · Everyday collection", photo: "cutouts-web/cat-s10-jimmy-choo.png" },
+  { code: "ZUNIA-27", name: "Gold Chloé Shoulder", cat: "Structured handbag · Everyday collection", photo: "cutouts-web/cat-s12-chloe-gold.png" }
+]);
 const ZUNIA_FAVS = (function () {
   const KEY = "zunia:favs:v1", set = {};
   try { (JSON.parse(localStorage.getItem(KEY) || "[]") || []).forEach(c => { if (typeof c === "string") set[c] = 1; }); } catch (e) {}
@@ -575,8 +639,19 @@ const items = state.map((p, i) => {
   el.setAttribute("role", "button");
   el.setAttribute("tabindex", "0");
   el.innerHTML = '<div class="art"></div><div class="art2"></div>';
-  el.querySelector(".art").style.backgroundPosition = pos(p.col, p.row);
-  el.querySelector(".art2").style.backgroundPosition = pos(p.col, p.row);
+  if (p.sprite === false) {
+    /* category colour: individual cutout PNG, not a sprite cell — contain
+       letterboxes the landscape group shots inside the square piece. */
+    const bg = "url(" + p.photo + ")";
+    [el.querySelector(".art"), el.querySelector(".art2")].forEach(a => {
+      a.style.backgroundImage = bg;
+      a.style.backgroundSize = "contain";
+      a.style.backgroundPosition = "center";
+    });
+  } else {
+    el.querySelector(".art").style.backgroundPosition = pos(p.col, p.row);
+    el.querySelector(".art2").style.backgroundPosition = pos(p.col, p.row);
+  }
   el.setAttribute("aria-label", p.name);
   el.addEventListener("pointerenter", () => { if (!detail.open) showIndex(i); });
   el.addEventListener("pointerleave", () => { if (!detail.open) showIndex(frontIndex()); });
@@ -586,7 +661,7 @@ const items = state.map((p, i) => {
   ringEl.appendChild(el);
   return { el, art: el.querySelector(".art"), art2: el.querySelector(".art2") };
 });
-const dots = Array.from({ length: PRODUCTS.length }, () => {
+const dots = Array.from({ length: ACTIVE.length }, () => {
   const d = document.createElement("span");
   d.className = "dot";
   dotsEl.appendChild(d);
@@ -609,7 +684,7 @@ function showIndex(i) {
 }
 
 /* ---------- ring motion ---------- */
-const N = PRODUCTS.length;
+const N = ACTIVE.length;
 let STEP = (Math.PI * 2) / N;         // angle between neighbouring pieces (recomputed when a category filter shrinks the ring)
 const TURN = 42.9;                 // seconds per full revolution (one piece every 3.9 s)
 const AUTO = (Math.PI * 2) / TURN; // rad/s, front pieces travel left -> right
@@ -634,15 +709,15 @@ function ringPose(i, th) {
 }
 const catOf = p => p.cat.indexOf("Embroidered tote") === 0 ? "totes" : "handbags";
 let filterCat = "all";
-let slotOf = PRODUCTS.map((_, i) => i); // product index -> ring slot (-1 = filtered out of the ring)
+let slotOf = ACTIVE.map((_, i) => i); // product index -> ring slot (-1 = filtered out of the ring)
 let ringCount = N;
 function slotAngle(i) { return angle + slotOf[i] * STEP; }
 function applyFilter(cat) {
   if (detail.open) return;
   filterCat = cat;
-  slotOf = PRODUCTS.map(() => -1);
+  slotOf = ACTIVE.map(() => -1);
   let k = 0;
-  PRODUCTS.forEach((p, i) => { if (cat === "all" || catOf(p) === cat) slotOf[i] = k++; });
+  ACTIVE.forEach((p, i) => { if (cat === "all" || catOf(p) === cat) slotOf[i] = k++; });
   ringCount = k;
   STEP = (Math.PI * 2) / ringCount;
   // snap the first bag of the category to the front (slot 0 sits at angle 0)
@@ -794,6 +869,8 @@ function displayName(p) {
   // the product name already carries its true colour ("Tan Floral Tote"),
   // so only append the variant when it differs from the true colour
   const v = variantName(p);
+  // category wheel: each position IS a colour, so the colour always shows
+  if (CAT) return `${p.name} · ${v}`;
   return v === p.colour ? p.name : `${p.name} · ${v}`;
 }
 function fillPanel(i) {

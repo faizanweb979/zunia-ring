@@ -645,12 +645,23 @@ window.__zhc={go:go,goToIndex:goToIndex,getPos:function(){return pos;},getCurren
 'use strict';
 /* ---- responsive cutouts (item 7): AVIF -> WebP -> PNG fallback, 320w phones / full desktop ----
    Global (window.zPic) so the rail + ring scripts below can use it too. */
-window.IMG_W = { 'pr1.png':447, 'pr2.png':444, 'pr3.png':511, 'pr4.png':494, 'pr5.png':499, 'pr7.png':470, 'pr8.png':492, 'pr9.png':527, 'pr10.png':516, 'pr11.png':486, 'pr66.png':486 };
+window.IMG_W = { 'pr1.png':447, 'pr2.png':444, 'pr3.png':511, 'pr4.png':494, 'pr5.png':499, 'pr7.png':470, 'pr8.png':492, 'pr9.png':527, 'pr10.png':516, 'pr11.png':486, 'pr66.png':486,
+  /* NEW CATEGORIES 2026-12-17: width at 640 height, measured from cutouts-new/*.png (rembg bbox crop). cat-gg-group / cat-pe-group are landscape — the rail caps their display width, see BAGS. All 29 cutouts measured. */
+  'cat-gg-group.png':1447, 'cat-pe-group.png':1878, 'cat-dior-cream.png':449, 'cat-s1-pink-dclasp.png':519, 'cat-s2-ar-tote.png':486, 'cat-s3-green-dclasp.png':416, 'cat-s4-chain-tote.png':363, 'cat-s5-purple-velvet.png':508, 'cat-s6-forever-young.png':476, 'cat-s7-ck-tote.png':495, 'cat-s8-blush-croc.png':378, 'cat-s9-pink-bow.png':446, 'cat-s10-jimmy-choo.png':365, 'cat-s11-chloe-pom.png':413, 'cat-s12-chloe-gold.png':364, 'cat-s13-marc-tote.png':485 };
 /* FIX 2026-12-07 (Job 3): hires dimensions — the -hires WebP/AVIF files are the same
    crop at higher resolution (all aspect ratios match the old W x 640 PNGs, so no squash).
    Generated pr*-hires.avif with alpha (colour + alphaextract streams, libaom-av1 crf 30). */
-window.IMG_H = { 'pr1.png':[943,1350], 'pr2.png':[923,1331], 'pr3.png':[982,1229], 'pr4.png':[946,1225], 'pr5.png':[972,1246], 'pr7.png':[957,1304], 'pr8.png':[809,1052], 'pr9.png':[758,921], 'pr10.png':[788,978], 'pr11.png':[751,988], 'pr66.png':[999,1316] };
+window.IMG_H = { 'pr1.png':[943,1350], 'pr2.png':[923,1331], 'pr3.png':[982,1229], 'pr4.png':[946,1225], 'pr5.png':[972,1246], 'pr7.png':[957,1304], 'pr8.png':[809,1052], 'pr9.png':[758,921], 'pr10.png':[788,978], 'pr11.png':[751,988], 'pr66.png':[999,1316],
+  /* NEW CATEGORIES 2026-12-17: true cutout pixel dims, measured from cutouts-new/*.png. All 29 cutouts measured. */
+  'cat-gg-group.png':[1194,528], 'cat-pe-group.png':[1312,447], 'cat-dior-cream.png':[659,940], 'cat-s1-pink-dclasp.png':[579,714], 'cat-s2-ar-tote.png':[584,769], 'cat-s3-green-dclasp.png':[744,1144], 'cat-s4-chain-tote.png':[531,937], 'cat-s5-purple-velvet.png':[510,642], 'cat-s6-forever-young.png':[642,864], 'cat-s7-ck-tote.png':[768,993], 'cat-s8-blush-croc.png':[593,1004], 'cat-s9-pink-bow.png':[640,918], 'cat-s10-jimmy-choo.png':[680,1193], 'cat-s11-chloe-pom.png':[626,969], 'cat-s12-chloe-gold.png':[766,1348], 'cat-s13-marc-tote.png':[826,1089] };
 window.zPic = function(file, cls, extraAttrs){ /* returns <picture> markup; file like 'pr1.png' */
+  /* NEW CATEGORIES 2026-12-17: cat-* cutouts ship as PNG only (no -320/-hires
+     AVIF/WebP variants), so serve the PNG directly. object-fit:contain keeps
+     the landscape group shots undistorted inside the portrait piece box. */
+  if (file.indexOf('cat-') === 0){
+    var hd = window.IMG_H[file] || [480, 640];
+    return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'width="' + hd[0] + '" height="' + hd[1] + '" src="cutouts-web/' + file + '" style="object-fit:contain" ' + (extraAttrs || '') + '>';
+  }
   var base = file.replace(/\.png$/, ''), w = window.IMG_W[file] || 480;
   var hd = window.IMG_H[file] || [w, 640]; /* hires real dimensions */
   var sizes = '(max-width: 700px) 320px, ' + w + 'px';
@@ -678,7 +689,26 @@ var FAV_CATALOG=[
   {code:'ZUNIA-08',name:'Beige Charm Handbag',cat:'Structured handbag \u00b7 Signature collection',file:'pr11.png'},
   {code:'ZUNIA-09',name:'Tan Floral Tote',cat:'Embroidered tote \u00b7 Everyday collection',file:'pr5.png'},
   {code:'ZUNIA-10',name:'Black Floral Tote',cat:'Embroidered tote \u00b7 Signature collection',file:'pr7.png'},
-  {code:'ZUNIA-11',name:'Woven Stripe Tote',cat:'Embroidered tote \u00b7 Signature collection',file:'pr66.png'}
+  {code:'ZUNIA-11',name:'Woven Stripe Tote',cat:'Embroidered tote \u00b7 Signature collection',file:'pr66.png'},
+  /* NEW CATEGORIES 2026-12-17 (ZUNIA-12..27): one entry per rail card. GG/PE/Dior
+     are categories (their colours live on index.html?cat=); the 13 singles are
+     one-colour bags. file = the rail card image. */
+  {code:'ZUNIA-12',name:'Dior Tote',cat:'Structured tote \u00b7 Everyday collection',file:'cat-dior-cream.png'},
+  {code:'ZUNIA-13',name:'AR Charm Tote',cat:'Structured tote \u00b7 Everyday collection',file:'cat-s2-ar-tote.png'},
+  {code:'ZUNIA-14',name:'Beige Chain Tote',cat:'Structured tote \u00b7 Everyday collection',file:'cat-s4-chain-tote.png'},
+  {code:'ZUNIA-15',name:'Charles & Keith Tote',cat:'Structured tote \u00b7 Everyday collection',file:'cat-s7-ck-tote.png'},
+  {code:'ZUNIA-16',name:'Blush Croc Tote',cat:'Structured tote \u00b7 Everyday collection',file:'cat-s8-blush-croc.png'},
+  {code:'ZUNIA-17',name:'Chloé Pom Tote',cat:'Structured tote \u00b7 Everyday collection',file:'cat-s11-chloe-pom.png'},
+  {code:'ZUNIA-18',name:'Marc Jacobs Tote',cat:'Structured tote \u00b7 Everyday collection',file:'cat-s13-marc-tote.png'},
+  {code:'ZUNIA-19',name:'Quilted Marble Bag',cat:'Quilted handbag \u00b7 Everyday collection',file:'cat-gg-group.png'},
+  {code:'ZUNIA-20',name:'Perry Ellis Shoulder',cat:'Shoulder bag \u00b7 Everyday collection',file:'cat-pe-group.png'},
+  {code:'ZUNIA-21',name:'Pink D-Clasp Bag',cat:'Structured handbag \u00b7 Everyday collection',file:'cat-s1-pink-dclasp.png'},
+  {code:'ZUNIA-22',name:'Green D-Clasp Bag',cat:'Structured handbag \u00b7 Everyday collection',file:'cat-s3-green-dclasp.png'},
+  {code:'ZUNIA-23',name:'Purple Velvet Bag',cat:'Structured handbag \u00b7 Everyday collection',file:'cat-s5-purple-velvet.png'},
+  {code:'ZUNIA-24',name:'Forever Young Bag',cat:'Structured handbag \u00b7 Everyday collection',file:'cat-s6-forever-young.png'},
+  {code:'ZUNIA-25',name:'Pink Bow Handbag',cat:'Structured handbag \u00b7 Everyday collection',file:'cat-s9-pink-bow.png'},
+  {code:'ZUNIA-26',name:'Jimmy Choo Bag',cat:'Structured handbag \u00b7 Everyday collection',file:'cat-s10-jimmy-choo.png'},
+  {code:'ZUNIA-27',name:'Gold Chloé Shoulder',cat:'Structured handbag \u00b7 Everyday collection',file:'cat-s12-chloe-gold.png'}
 ];
 var ZUNIA_FAVS=(function(){
   var KEY='zunia:favs:v1', set={}, prevCount=-1; /* prevCount: Item 12b — badge pops only on a real count change, never on first render */
@@ -796,8 +826,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(clearWait);
   <div class="zr-inner">
     <h2 class="zr-headline">Our Collection</h2>
     <div class="zr-catbtns">
-      <button type="button" class="zr-catbtn" data-cat="totes"><span class="zr-catbtn-full">Shop Totes &mdash; 7 styles</span><span class="zr-catbtn-short">Totes &mdash; 7</span></button>
-      <button type="button" class="zr-catbtn" data-cat="handbags"><span class="zr-catbtn-full">Shop Handbags &mdash; 4 styles</span><span class="zr-catbtn-short">Handbags &mdash; 4</span></button>
+      <button type="button" class="zr-catbtn" data-cat="totes"><span class="zr-catbtn-full">Shop Totes &mdash; 14 styles</span><span class="zr-catbtn-short">Totes &mdash; 14</span></button>
+      <button type="button" class="zr-catbtn" data-cat="handbags"><span class="zr-catbtn-full">Shop Handbags &mdash; 13 styles</span><span class="zr-catbtn-short">Handbags &mdash; 13</span></button>
     </div>
 
     <div class="zr-rail-zone" tabindex="0" role="region" aria-label="Collection rail — scroll sideways to browse the bags">
@@ -813,8 +843,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(clearWait);
         <path class="zr-rail-main" fill="none" stroke="url(#zr-rail-grad)"></path>
         <path class="zr-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
       </svg>
-      <div class="zr-grouplabel" data-group="totes">TOTES &mdash; 7 STYLES</div>
-      <div class="zr-grouplabel" data-group="handbags">HANDBAGS &mdash; 4 STYLES</div>
+      <div class="zr-grouplabel" data-group="totes">TOTES &mdash; 14 STYLES</div>
+      <div class="zr-grouplabel" data-group="handbags">HANDBAGS &mdash; 13 STYLES</div>
       <!-- garments injected by JS -->
     </div>
 
@@ -880,7 +910,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(clearWait);
   .zr-grouplabel{
     position: absolute; top: 0; left: 0; transform: translate(-50%, -100%);
     font-size:max(12px,calc(13 * var(--u))); font-weight: 600; letter-spacing: .18em; color: #6E6258; /* R-03: 5.32:1 on ivory (was 3.53:1) */
-    white-space: nowrap; pointer-events: none; z-index: 2;
+    white-space: nowrap; pointer-events: none; z-index: 2; transition: opacity .3s ease; /* fade when hidden by the frame loop on label collision */
   }
 
   /* garments */
@@ -1032,12 +1062,35 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(clearWait);
     { code:"ZUNIA-09", num:"09", name:"Tan Floral Tote",       cat:"Embroidered tote \u00b7 Everyday collection",   img:"pr5.png",  w:499, category:"totes" },
     { code:"ZUNIA-10", num:"10", name:"Black Floral Tote",     cat:"Embroidered tote \u00b7 Signature collection", img:"pr7.png",  w:470, category:"totes" },
     { code:"ZUNIA-11", num:"11", name:"Woven Stripe Tote",     cat:"Embroidered tote \u00b7 Signature collection", img:"pr66.png", w:486, category:"totes" },
+    /* NEW CATEGORIES 2026-12-17 — totes (ZUNIA-12..18). catKey = multi-colour
+       category (tap opens index.html?cat=…); single = one-colour bag (tap
+       shows the no-colours toast, no navigation). w = width at 640 height,
+       measured from cutouts-new/*.png. */
+    { code:"ZUNIA-12", num:"12", name:"Dior Tote",              cat:"Structured tote \u00b7 Everyday collection",     img:"cat-dior-cream.png", w:449, category:"totes", catKey:"dior" },
+    { code:"ZUNIA-13", num:"13", name:"AR Charm Tote",   cat:"Structured tote \u00b7 Everyday collection",     img:"cat-s2-ar-tote.png", w:486, category:"totes", single:true },
+    { code:"ZUNIA-14", num:"14", name:"Beige Chain Tote",      cat:"Structured tote \u00b7 Everyday collection",     img:"cat-s4-chain-tote.png", w:363, category:"totes", single:true },
+    { code:"ZUNIA-15", num:"15", name:"Charles & Keith Tote", cat:"Structured tote \u00b7 Everyday collection", img:"cat-s7-ck-tote.png", w:495, category:"totes", single:true },
+    { code:"ZUNIA-16", num:"16", name:"Blush Croc Tote",       cat:"Structured tote \u00b7 Everyday collection",     img:"cat-s8-blush-croc.png", w:378, category:"totes", single:true },
+    { code:"ZUNIA-17", num:"17", name:"Chloé Pom Tote",  cat:"Structured tote \u00b7 Everyday collection",     img:"cat-s11-chloe-pom.png", w:413, category:"totes", single:true },
+    { code:"ZUNIA-18", num:"18", name:"Marc Jacobs Tote",  cat:"Structured tote \u00b7 Everyday collection",     img:"cat-s13-marc-tote.png", w:485, category:"totes", single:true },
     { code:"ZUNIA-02", num:"02", name:"Blush Pink Handbag",    cat:"Structured handbag \u00b7 Everyday collection", img:"pr8.png",  w:492, category:"handbags" },
     { code:"ZUNIA-04", num:"04", name:"White Leather Handbag", cat:"Structured handbag \u00b7 Signature collection", img:"pr9.png", w:527, category:"handbags" },
     { code:"ZUNIA-06", num:"06", name:"Taupe Bow Handbag",     cat:"Structured handbag \u00b7 Everyday collection", img:"pr10.png", w:516, category:"handbags" },
-    { code:"ZUNIA-08", num:"08", name:"Beige Charm Handbag",   cat:"Structured handbag \u00b7 Signature collection", img:"pr11.png", w:486, category:"handbags" }
+    { code:"ZUNIA-08", num:"08", name:"Beige Charm Handbag",   cat:"Structured handbag \u00b7 Signature collection", img:"pr11.png", w:486, category:"handbags" },
+    /* NEW CATEGORIES 2026-12-17 — handbags (ZUNIA-19..27). Group shots are
+       landscape (true w640 1447 for GG) — w capped at 640 so the card never
+       overlaps its neighbours; zPic object-fit:contain letterboxes it. */
+    { code:"ZUNIA-19", num:"19", name:"Quilted Marble Bag", cat:"Quilted handbag \u00b7 Everyday collection",    img:"cat-gg-group.png", w:640, category:"handbags", catKey:"gg" },
+    { code:"ZUNIA-20", num:"20", name:"Perry Ellis Shoulder", cat:"Shoulder bag \u00b7 Everyday collection",      img:"cat-pe-group.png", w:640, category:"handbags", catKey:"pe" },
+    { code:"ZUNIA-21", num:"21", name:"Pink D-Clasp Bag",  cat:"Structured handbag \u00b7 Everyday collection", img:"cat-s1-pink-dclasp.png", w:519, category:"handbags", single:true },
+    { code:"ZUNIA-22", num:"22", name:"Green D-Clasp Bag", cat:"Structured handbag \u00b7 Everyday collection", img:"cat-s3-green-dclasp.png", w:416, category:"handbags", single:true },
+    { code:"ZUNIA-23", num:"23", name:"Purple Velvet Bag", cat:"Structured handbag \u00b7 Everyday collection", img:"cat-s5-purple-velvet.png", w:508, category:"handbags", single:true },
+    { code:"ZUNIA-24", num:"24", name:"Forever Young Bag", cat:"Structured handbag \u00b7 Everyday collection", img:"cat-s6-forever-young.png", w:476, category:"handbags", single:true },
+    { code:"ZUNIA-25", num:"25", name:"Pink Bow Handbag",      cat:"Structured handbag \u00b7 Everyday collection", img:"cat-s9-pink-bow.png", w:446, category:"handbags", single:true },
+    { code:"ZUNIA-26", num:"26", name:"Jimmy Choo Bag", cat:"Structured handbag \u00b7 Everyday collection", img:"cat-s10-jimmy-choo.png", w:365, category:"handbags", single:true },
+    { code:"ZUNIA-27", num:"27", name:"Gold Chloé Shoulder",   cat:"Structured handbag \u00b7 Everyday collection", img:"cat-s12-chloe-gold.png", w:364, category:"handbags", single:true }
   ];
-  var TAG_ROTS = [-5, 4, -3, 6, -4, 3, -6, 4, -3, 5, -4];
+  var TAG_ROTS = [-5, 4, -3, 6, -4, 3, -6, 4, -3, 5, -4, -5, 4, -3, 6, -4, 3, -6, 4, -3, 5, -4, 6, -5, 3, -4, 5];
   var BAG_H = 640;
   var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var TOUCH = window.matchMedia("(hover: none)").matches;
@@ -1089,13 +1142,13 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(clearWait);
       // mouse click that follows a touch tap is ignored via touchTapAt.
       if (e.pointerType === "touch" && !dragging && dragMoved <= 6){
         touchTapAt = performance.now();
-        if (hovered !== i) setHover(i); else openRing(bag.category, bag.code);
+        if (hovered !== i) setHover(i); else onBagTap(bag);
       }
     });
     hit.addEventListener("click", function(e){
       if (suppressClick){ suppressClick = false; return; }
       if (performance.now() - touchTapAt < 1000) return; // emulated click after a touch tap
-      openRing(bag.category, bag.code);
+      onBagTap(bag);
     });
     pieces.push({ bag: bag, el: g, sway: g.querySelector(".zr-sway"), drop: g.querySelector(".zr-drop"),
                   a: 0, av: 0, off: 0 });
@@ -1149,7 +1202,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(clearWait);
     pHi.setAttribute("stroke-width", (1.1 * u).toFixed(2));
     pShadow.setAttribute("transform", "translate(0 " + (4 * u).toFixed(2) + ")");
     pHi.setAttribute("transform", "translate(0 " + (-1.3 * u).toFixed(2) + ")");
-    maxScroll = Math.max(0, (2 * start + 10 * gap) * u - W);
+    maxScroll = Math.max(0, (2 * start + (BAGS.length - 1) * gap) * u - W); /* was hardcoded 10 gaps for 11 bags; 27 bags = 26 gaps */
     target = Math.max(0, Math.min(target, maxScroll));
     cur = Math.max(0, Math.min(cur, maxScroll));
   }
@@ -1163,7 +1216,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(clearWait);
     BAGS.forEach(function(bag){
       var im = new Image();
       im.onload = im.onerror = function(){ loaded++; if (loaded === BAGS.length){ imagesReady = true; maybeStart(); } };
-      im.src = IMG_PREFIX + bag.img.replace('.png','-'+IMG_W[bag.img]+'.avif');
+      im.src = bag.img.indexOf('cat-') === 0 ? IMG_PREFIX + bag.img : IMG_PREFIX + bag.img.replace('.png','-'+IMG_W[bag.img]+'.avif'); /* cat-* ship as PNG only, no AVIF variant */
     });
   }
 
@@ -1238,6 +1291,14 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(clearWait);
     toastEl.classList.add("zr-show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toastEl.classList.remove("zr-show"); }, 2600);
+  }
+  /* NEW CATEGORIES 2026-12-17: category cards open their ring page
+     (index.html?cat=…); single-colour bags show the no-colours toast and
+     stay put; the original 11 keep opening the in-page ring overlay. */
+  function onBagTap(bag){
+    if (bag.catKey){ window.location.href = 'index.html?cat=' + bag.catKey; return; }
+    if (bag.single){ showToast('Is bag ke mazeed colours filhal available nahi hn'); return; }
+    openRing(bag.category, bag.code);
   }
   function openRing(category, code){
     if (window.ZUNIA && typeof window.ZUNIA.openRing === "function"){
@@ -1346,7 +1407,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(clearWait);
       p.el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
     });
     // group labels scroll with the rail (clamped so they never clip off-screen)
-    [["totes", 0], ["handbags", 7]].forEach(function(pair){
+    var labelPos = {};
+    [["totes", 0], ["handbags", 14]].forEach(function(pair){ /* handbags anchor was 7; 7 new totes pushed the first handbag to index 14 */
       var lbl = groupLabels[pair[0]];
       var x = (start + pair[1] * gap) * u - cur;
       var lw = lbl.offsetWidth || 0;
@@ -1358,10 +1420,26 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(clearWait);
       } else {
         lx = Math.max(lw / 2 + 6, Math.min(x, W - lw / 2 - 6));
       }
-      lbl.style.left = lx.toFixed(2) + "px";
+      labelPos[pair[0]] = { lbl: lbl, lx: lx, lw: lw };
+    });
+    /* 27 bags: at deep scroll BOTH group anchors sit off-screen left, so both
+       labels clamp to the left edge and print on top of each other. When they
+       would collide, hide the earlier group's label — every bag on screen
+       then belongs to the later group. (Precedent: the handbags label is
+       already hidden on <=340px screens for the same collision.) The
+       is-loading guard owns opacity until the intro runs, so don't touch it. */
+    if (!section.classList.contains("is-loading")) {
+      var lt = labelPos.totes, lh = labelPos.handbags;
+      var collide = Math.abs(lt.lx - lh.lx) < (lt.lw + lh.lw) / 2 + 4;
+      lt.lbl.style.opacity = collide ? "0" : "1";
+      lh.lbl.style.opacity = "1";
+    }
+    Object.keys(labelPos).forEach(function(k){
+      var o = labelPos[k];
+      o.lbl.style.left = o.lx.toFixed(2) + "px";
       // Top from the CLAMPED x: railY dives for off-screen anchors (t² > 1),
       // which would otherwise pull the label up into the headline.
-      lbl.style.top = (railY(lx) - 8 * u - zoneTop).toFixed(2) + "px";
+      o.lbl.style.top = (railY(o.lx) - 8 * u - zoneTop).toFixed(2) + "px";
     });
     if (maxScroll > 0) thumb.style.left = ((cur / maxScroll) * 42).toFixed(2) + "%";
     else thumb.style.left = "0%";
@@ -1914,15 +1992,15 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(clearWait);
   <!-- top chrome -->
   <div class="zg-logo zg-chrome"><span class="zg-wordmark">ZUNIA</span><span class="zg-tagline">Carried in gold light.</span></div>
   <div class="zg-tabs zg-chrome" aria-label="Categories">
-    <button type="button" class="zg-tab zg-caps" data-zg-cat="totes" aria-pressed="true">Totes (7)</button>
-    <button type="button" class="zg-tab zg-caps" data-zg-cat="handbags" aria-pressed="false">Handbags (4)</button>
+    <button type="button" class="zg-tab zg-caps" data-zg-cat="totes" aria-pressed="true">Totes (14)</button>
+    <button type="button" class="zg-tab zg-caps" data-zg-cat="handbags" aria-pressed="false">Handbags (13)</button>
   </div>
   <button type="button" id="zg-close-overlay" class="zg-round-btn zg-chrome" aria-label="Close">
     <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
   </button>
 
   <!-- side chrome -->
-  <div class="zg-side-left zg-caps zg-chrome">The Collection — 11 Pieces</div>
+  <div class="zg-side-left zg-caps zg-chrome">The Collection — 27 Pieces</div>
   <div class="zg-side-right zg-caps zg-chrome">Order on WhatsApp<br>No Prices — Ask Us</div>
   <div class="zg-vert zg-caps zg-chrome">Handcrafted Handbags — Carried in Gold Light</div>
 
@@ -2076,9 +2154,28 @@ var PRODUCTS=[
  {code:'ZUNIA-08',num:'08',name:'Beige Charm Handbag',colour:'Beige',hex:'#D0B090',cat:'Structured handbag · Signature collection',kind:'HANDBAG',desc:'A handbag with a heart charm and polished hardware — a soft, feminine everyday companion.',photo:'pr11.png'},
  {code:'ZUNIA-09',num:'09',name:'Tan Floral Tote',colour:'Tan',hex:'#B09050',cat:'Embroidered tote · Everyday collection',kind:'TOTE',desc:'A jute tote with daisy and wildflower embroidery — relaxed, roomy and full of colour.',photo:'pr5.png'},
  {code:'ZUNIA-10',num:'10',name:'Black Floral Tote',colour:'Black',hex:'#101010',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A tote bursting with colourful embroidered flowers — bold, joyful and impossible to miss.',photo:'pr7.png'},
- {code:'ZUNIA-11',num:'11',name:'Woven Stripe Tote',colour:'Multicolour',hex:'#101050',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A woven tote with geometric embroidery — traditional craft, modern shape.',photo:'pr66.png'}
+ {code:'ZUNIA-11',num:'11',name:'Woven Stripe Tote',colour:'Multicolour',hex:'#101050',cat:'Embroidered tote · Signature collection',kind:'TOTE',desc:'A woven tote with geometric embroidery — traditional craft, modern shape.',photo:'pr66.png'},
+ /* NEW CATEGORIES 2026-12-17 (ZUNIA-12..27). GG/PE show their group photo here
+    (colour Multicolour); their real colours live on index.html?cat=. Hexes are
+    medians sampled from the cutout PNGs where cut, else from the source photo. */
+ {code:'ZUNIA-12',num:'12',name:'Dior Tote',colour:'Cream Woven',hex:'#D1C3AB',cat:'Structured tote · Everyday collection',kind:'TOTE',desc:'A structured tote with long handles and gold-tone hardware — clean, roomy and easy to carry every day.',photo:'cat-dior-cream.png'},
+ {code:'ZUNIA-13',num:'13',name:'AR Charm Tote',colour:'Cream',hex:'#F2E9E2',cat:'Structured tote · Everyday collection',kind:'TOTE',desc:'A small structured tote with a gold-tone charm and polished hardware.',photo:'cat-s2-ar-tote.png'},
+ {code:'ZUNIA-14',num:'14',name:'Beige Chain Tote',colour:'Beige',hex:'#CAAB86',cat:'Structured tote · Everyday collection',kind:'TOTE',desc:'A tote with chain-detailed handles and a structured shape.',photo:'cat-s4-chain-tote.png'},
+ {code:'ZUNIA-15',num:'15',name:'Charles & Keith Tote',colour:'Black',hex:'#252627',cat:'Structured tote · Everyday collection',kind:'TOTE',desc:'A tote in dark denim and black leather with gold-tone lettering.',photo:'cat-s7-ck-tote.png'},
+ {code:'ZUNIA-16',num:'16',name:'Blush Croc Tote',colour:'Blush',hex:'#D4B6AC',cat:'Structured tote · Everyday collection',kind:'TOTE',desc:'A tote with a croc-embossed finish in soft blush.',photo:'cat-s8-blush-croc.png'},
+ {code:'ZUNIA-17',num:'17',name:'Chloé Pom Tote',colour:'Beige',hex:'#DBC6AD',cat:'Structured tote · Everyday collection',kind:'TOTE',desc:'A tote with a fluffy pom charm and polished hardware.',photo:'cat-s11-chloe-pom.png'},
+ {code:'ZUNIA-18',num:'18',name:'Marc Jacobs Tote',colour:'Beige',hex:'#D5B897',cat:'Structured tote · Everyday collection',kind:'TOTE',desc:'A tote set with two matching pouches — roomy and ready for every day.',photo:'cat-s13-marc-tote.png'},
+ {code:'ZUNIA-19',num:'19',name:'Quilted Marble Bag',colour:'Multicolour',hex:'#846359',cat:'Quilted handbag · Everyday collection',kind:'HANDBAG',desc:'A quilted handbag with a marbled finish and silver-tone hardware — available in 7 colours.',photo:'cat-gg-group.png'},
+ {code:'ZUNIA-20',num:'20',name:'Perry Ellis Shoulder',colour:'Multicolour',hex:'#BB8F67',cat:'Shoulder bag · Everyday collection',kind:'HANDBAG',desc:'A glossy shoulder bag with a single strap and gold-tone nameplate — available in several colours.',photo:'cat-pe-group.png'},
+ {code:'ZUNIA-21',num:'21',name:'Pink D-Clasp Bag',colour:'Pink',hex:'#F1C7CD',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A shoulder bag with a gold-tone clasp and a soft pink finish.',photo:'cat-s1-pink-dclasp.png'},
+ {code:'ZUNIA-22',num:'22',name:'Green D-Clasp Bag',colour:'Green',hex:'#0A3223',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A structured handbag in deep green with gold-tone hardware.',photo:'cat-s3-green-dclasp.png'},
+ {code:'ZUNIA-23',num:'23',name:'Purple Velvet Bag',colour:'Purple',hex:'#A85D7D',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A handbag in soft purple velvet with gold-tone hardware.',photo:'cat-s5-purple-velvet.png'},
+ {code:'ZUNIA-24',num:'24',name:'Forever Young Bag',colour:'Cream',hex:'#F1E4D7',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A handbag in cream with a gold chain detail and polished hardware.',photo:'cat-s6-forever-young.png'},
+ {code:'ZUNIA-25',num:'25',name:'Pink Bow Handbag',colour:'Pink',hex:'#EED6E2',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A handbag with a big soft bow in blush pink.',photo:'cat-s9-pink-bow.png'},
+ {code:'ZUNIA-26',num:'26',name:'Jimmy Choo Bag',colour:'Grey',hex:'#A19C92',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A chain-strap bag with an embossed floral finish in silver grey.',photo:'cat-s10-jimmy-choo.png'},
+ {code:'ZUNIA-27',num:'27',name:'Gold Chloé Shoulder',colour:'Gold',hex:'#C3A376',cat:'Structured handbag · Everyday collection',kind:'HANDBAG',desc:'A shoulder bag in gold with a chain strap and gold-tone nameplate.',photo:'cat-s12-chloe-gold.png'}
 ];
-var CATS={totes:['ZUNIA-01','ZUNIA-03','ZUNIA-05','ZUNIA-07','ZUNIA-09','ZUNIA-10','ZUNIA-11'],handbags:['ZUNIA-02','ZUNIA-04','ZUNIA-06','ZUNIA-08']};
+var CATS={totes:['ZUNIA-01','ZUNIA-03','ZUNIA-05','ZUNIA-07','ZUNIA-09','ZUNIA-10','ZUNIA-11','ZUNIA-12','ZUNIA-13','ZUNIA-14','ZUNIA-15','ZUNIA-16','ZUNIA-17','ZUNIA-18'],handbags:['ZUNIA-02','ZUNIA-04','ZUNIA-06','ZUNIA-08','ZUNIA-19','ZUNIA-20','ZUNIA-21','ZUNIA-22','ZUNIA-23','ZUNIA-24','ZUNIA-25','ZUNIA-26','ZUNIA-27']};
 var FILTERS={Original:'none',Black:'grayscale(.9) brightness(.55) contrast(1.08)',Mocha:'sepia(.55) saturate(1.05) brightness(.92) hue-rotate(-8deg)',Burgundy:'hue-rotate(-30deg) saturate(1.4) brightness(.8) sepia(.25)'};
 var SWATCH_NAMES=['Original','Black','Mocha','Burgundy'];
 var SWATCH_HEX={Black:'#292727',Mocha:'#9B7863',Burgundy:'#742F3D'};
@@ -2337,7 +2434,7 @@ function flyToWhatsApp(){
   fly.className='zg-fly';
   fly.style.left='0px'; fly.style.top='0px'; fly.style.width=w+'px'; fly.style.height=h+'px';
   var img=document.createElement('img');
-  img.src=IMG_PREFIX+p.photo.replace('.png','-320.webp'); img.alt=''; img.decoding='async';
+  img.src = p.photo.indexOf('cat-')===0 ? IMG_PREFIX+p.photo : IMG_PREFIX+p.photo.replace('.png','-320.webp'); img.alt=''; img.decoding='async'; /* cat-* ship as PNG only, no -320.webp variant */
   img.width=320; img.height=Math.round(320*640/(window.IMG_W[p.photo]||480)); /* R-17: -320 variant is 320w */
   img.style.filter='url(#zg-clean) drop-shadow(0 10px 14px rgba(90,70,60,.18))'+(FILTERS[selColour]==='none'?'':' '+FILTERS[selColour]);
   fly.appendChild(img); document.body.appendChild(fly);
